@@ -1274,6 +1274,8 @@ export default {
         if (b.type === "pauta") return medir(await generate(env, "pauta", book, cors));
         return json({ error: "bad_type" }, 400, cors);
       }
+      // estado (sync do classic.html) so na raiz: rota desconhecida nunca grava no banco
+      if (rota !== "/") return json({ error: "rota_desconhecida" }, 404, cors);
       const key = url.searchParams.get("key") || "default";
       if (req.method === "GET") {
         const row = await env.DB.prepare("SELECT data FROM state WHERE id=?").bind(key).first();

@@ -169,3 +169,10 @@ test("8. pagina invalida ou inexistente", async () => {
   assert.equal((await chama("/ler/pagina", {})).status, 400);
   assert.equal((await chama("/ler/pagina", { r: 999999 })).status, 404);
 });
+
+test("9. rota desconhecida da 404 e nao grava nada no banco (antes caia no sync e gravava em state)", async () => {
+  db.exec("CREATE TABLE IF NOT EXISTS state (id TEXT PRIMARY KEY, data TEXT, updated_at INTEGER)");
+  const r = await chama("/rota-que-nao-existe", { livro: "x" });
+  assert.equal(r.status, 404);
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM state").get().n, 0);
+});
