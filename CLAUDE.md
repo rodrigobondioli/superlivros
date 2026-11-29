@@ -137,7 +137,7 @@ São dois comandos separados: mexeu em `index.html` → `git push`. Mexeu em `wo
 - **Banco de teste sem deploy:** cabeçalho `X-IA: claude|gemini` + `X-Index-Key` (o mesmo segredo do `/indexar`) força o provedor. Sem a chave certa, é ignorado.
 - A tela espera 130 s no conselho (230 s com ⚡): o tempo do Claude mais a refeita no Gemini.
 
-Rotas: `/council` `/brief` `/mente` `/cast` `/orient` `/verdict` `/ask` `/librarian` `/gen` + GET/POST na raiz (estado no D1). Pautas: `GET /pautas?dias=14`, `POST /pautas/filtro`, `POST /pautas/gerar` (cobrada), `POST /pautas/status`, mais o handler `scheduled` (cron diário). Dinorá: `POST /trechos` (ver abaixo).
+Rotas: `/council` `/brief` `/mente` `/cast` `/orient` `/verdict` `/ask` `/librarian` `/gen` + GET/POST na raiz (estado no D1). Pautas: `GET /pautas?dias=14`, `POST /pautas/filtro`, `POST /pautas/gerar` (cobrada), `POST /pautas/status`, mais o handler `scheduled` (cron diário). Dinorá: `POST /trechos` (ver abaixo). Leitor: `POST /ler/indice`, `POST /ler/pagina` (ver "Leitor").
 
 **`POST /trechos` — material bruto pra Dinorá** (app.heydinora.com, servidor a servidor). Nenhuma IA escreve: só devolve trechos.
 - Acesso: cabeçalho `X-Dinora-Key` = secret `DINORA_KEY` (sem ou errada → 403). Pula o portão de origem (vem sem `Origin`), mantém `BODY_MAX`, grava no `log` com rota `/trechos` e tem limite próprio de **300 por dia** na `rl` (chave `dinora`, janela diária UTC → 429).
@@ -175,9 +175,20 @@ Todo dia às 6h de São Paulo (`crons = ["0 9 * * *"]`) o `scheduled` sorteia **
 - No front, texto do modelo entra só por `textContent` (ao contrário do conselho). Copiar manda `gancho + insight + "— livro, autor"`. Descartada some da lista mas fica no banco.
 - **Ler o log do cron** (terminal interativo): `... FROM log WHERE rota='cron:pautas'`.
 
+## Leitor (livro inteiro, original | tradução)
+
+Botão lima "📖 Ler o livro" na gaveta (`lrCtaHTML`, logo abaixo do `bkhero`) abre `#lr` em tela cheia. Cada trecho do índice é uma página (~1.800 caracteres).
+- `POST /ler/indice {livro}` → `{rs}`: rowids na ordem do livro (`rowidsDoLivro`, a mesma consulta do `trechosPautas`). Sem `TRECHOS` ou livro escaneado → `rs: []` e a tela diz "PDF escaneado".
+- `POST /ler/pagina {r, ant, traduzir}` → `{txt, ingles, trad, trad_erro?}`. Tira do começo de `r` a sobreposição com o fim de `ant` (`tiraSobreposicao`; nos dados reais acha 100% dos pares). Inglês por contagem de palavras comuns.
+- Só portão de origem, fora da `CUSTA`: ler é de graça. A tradução nova chama o Flash, grava na tabela `traducao` do banco `TRECHOS` (cache eterno por rowid), tem limite de 400/hora por IP (`rl`, chave `ler:<ip>`) e vai pro `log` como `/ler/traduz`. Cache não conta no limite nem no log.
+- Front: original na hora, depois a tradução, e já pré-carrega a próxima com tradução. Posição em `slos_leitura` `{hash:{i,n,ts}}` (no backup), letra em `slos_lerfs` (14–28), tradução ligada em `slos_lertrad`. O `lrRender` só reescreve a coluna que mudou (`lrPoe`), pra não apagar a seleção quando a tradução chega.
+- **Marca-texto:** com o leitor aberto (e só aí) escuta `selectionchange`. Seleção de 3+ caracteres dentro de **uma** `.lrtxt` (cada coluna tem `data-lado="orig"|"trad"`) mostra o botão flutuante "✎ marcar" (`#lrmkbtn`, `mousedown` com `preventDefault` pra não perder a seleção). Grava em `slos_marcas` `{hash:[{id, r, pg, lado, txt, ts}]}` (no backup), sem duplicar `r`+`lado`+`txt`. `mkPinta` pinta as marcas da página como `<mark data-mk>`: acha o `txt` exato, senão regex com `\s+` entre as palavras; todo o resto passa por `esc`. Clicar numa marca → "desmarcar" (`#lrdesbtn`); Esc fecha o botão antes de fechar o leitor.
+- **Gaveta:** acordeão "Marcações · N" (`mkSecaoHTML`) depois do "Melhor conselho": abrir no livro (`abrirLeitor(idx, rowid)`), copiar (`“texto” — título, autor (pág. X)`), apagar, copiar todas. Fechar o leitor e apagar chamam `gavetaAtualiza()`, que re-renderiza a gaveta guardando a rolagem e o que estava digitado.
+- Testes: `testes/leitor-motor.test.mjs`, `testes/leitor-front.test.mjs` e `testes/marcas-front.test.mjs`.
+
 ## Estado do usuário
 
-Tudo em `localStorage`, 9 chaves com prefixo `slos_`. Sem conta, sem servidor. Gravação passa por `lsSet()`, que avisa na tela se a cota estourar. Tem backup/restaurar em JSON na lateral.
+Tudo em `localStorage`, 11 chaves no backup (`LS_KEYS`) com prefixo `slos_`. Sem conta, sem servidor. Gravação passa por `lsSet()`, que avisa na tela se a cota estourar. Tem backup/restaurar em JSON na lateral.
 
 **Não existe sync no `index.html`** — o `classic.html` tem o padrão pronto (raiz do Worker, `SYNC_KEY`, debounce 800ms, merge ao carregar). Portar é fácil; o difícil é decidir a semântica de merge de projetos e conversas.
 

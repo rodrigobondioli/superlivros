@@ -298,6 +298,53 @@
   .ghostlime:hover{background:var(--lime);color:#0f0f10}
   .ghostlime b{font-weight:800}
   .callbtn{margin:0 0 2px}
+  /* ===== LEITOR ===== */
+  .lrcta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 2px}
+  .lrabre{border:0;background:var(--lime);color:#0f0f10;font-weight:700;font-size:14px;padding:10px 18px;border-radius:10px;cursor:pointer;font-family:inherit}.lrabre:hover{filter:brightness(1.04)}
+  .lrpos{font-size:12.5px;color:var(--mut)}
+  .lr{position:fixed;inset:0;z-index:90;background:var(--bg);display:none;flex-direction:column;--lrfs:19px}.lr.on{display:flex}
+  .lrtop{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .lrtit{flex:1;min-width:0}.lrtit b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lrtit span{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lrb{flex:0 0 auto;border:1px solid var(--line2);background:transparent;color:var(--mut);font-size:13px;font-family:inherit;height:34px;min-width:34px;padding:0 11px;border-radius:9px;cursor:pointer}
+  .lrb:hover{border-color:var(--lime);color:var(--lime)}.lrb.on{border-color:var(--lime);color:var(--lime)}.lrb:disabled{opacity:.35;cursor:default;border-color:var(--line2);color:var(--mut)}
+  .lrabas{display:none;flex:0 0 auto;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .lrabas button{flex:1;border:0;background:transparent;color:var(--mut);font-size:13px;font-family:inherit;padding:8px;border-radius:8px;cursor:pointer}.lrabas button.on{background:var(--panel3);color:var(--txt);font-weight:600}
+  .lrbody{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}
+  .lrbody.so1{grid-template-columns:minmax(0,820px);justify-content:center}
+  .lrcol{min-height:0;overflow-y:auto;padding:30px 44px 70px}
+  .lrbody:not(.so1) .lrcol.tr{border-left:1px solid var(--line)}
+  .lrbody.so1 .lrcol.tr{display:none}
+  .lrlab{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:700;margin:0 auto 14px;max-width:660px}
+  .lrtxt{font-family:Georgia,'Times New Roman',serif;font-size:var(--lrfs);line-height:1.72;white-space:pre-line;text-wrap:pretty;color:#e6e6e8;max-width:660px;margin:0 auto;overflow-wrap:break-word}
+  .lrcol.tr .lrtxt{color:#f1f1f3}
+  .lrmsg{font-size:14px;color:var(--mut);line-height:1.6;max-width:660px;margin:0 auto}.lrmsg a{color:var(--lime);cursor:pointer;text-decoration:underline}
+  .lrmsg.vivo::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:8px;animation:pls 1.1s infinite ease-in-out;vertical-align:middle}
+  .lrfoot{flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);background:var(--panel)}
+  .lrprog{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+  .lrbar{height:14px;display:flex;align-items:center;cursor:pointer}.lrbar i{display:block;height:5px;width:100%;border-radius:99px;background:var(--line2);overflow:hidden}.lrbar i b{display:block;height:100%;background:var(--lime);border-radius:99px}
+  .lrpag{font-size:12px;color:var(--mut);text-align:center;font-variant-numeric:tabular-nums}
+  .lrtxt mark{background:rgba(231,249,154,.26);color:#fbfdf0;border-radius:3px;padding:0 1px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .lrtxt mark:hover{background:rgba(231,249,154,.38)}
+  .lrflt{position:fixed;z-index:95;display:none;transform:translate(-50%,-100%);font-family:inherit;font-weight:700;font-size:13px;padding:7px 13px;border-radius:9px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.55);white-space:nowrap;user-select:none;-webkit-user-select:none}
+  .lrflt.on{display:block}.lrflt.baixo{transform:translate(-50%,0)}
+  .lrmk{background:var(--lime);color:#0f0f10;border:0}.lrmk:hover{filter:brightness(1.05)}
+  .lrdes{background:#4a1618;color:#ffd6d8;border:1px solid #7a2a2d}.lrdes:hover{background:#5c1c1f}
+  .mklist{display:flex;flex-direction:column;gap:16px}
+  .mktx{font-family:Georgia,'Times New Roman',serif;font-size:15.5px;line-height:1.6;color:#e6e6e8;border-left:3px solid var(--lime);padding:2px 0 2px 13px;white-space:pre-line;overflow-wrap:break-word}
+  .mkmeta{font-size:12px;color:var(--faint);margin:7px 0 0 16px;display:flex;flex-wrap:wrap;gap:4px 12px}
+  .mkmeta a,.mkall a{color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:2px}.mkmeta a:hover,.mkall a:hover{color:var(--lime)}
+  .mkmeta a.ok,.mkall a.ok{color:var(--lime);text-decoration:none}
+  .mkall{margin:18px 0 4px 16px;font-size:12px}
+  .mkvazio{font-size:13.5px;color:var(--mut);line-height:1.6}
+  @media(max-width:820px){
+    .lrbody,.lrbody.so1{grid-template-columns:1fr}
+    .lrcol{padding:20px 18px 60px}
+    .lrbody:not(.so1) .lrcol.tr{border-left:0}
+    .lrfs{display:none}
+    .lr.duas .lrabas{display:flex}
+    .lr.duas[data-aba="orig"] .lrcol.tr,.lr.duas[data-aba="trad"] .lrcol.or{display:none}
+    .lrtop{padding:8px 10px;gap:7px}.lrfoot{padding:8px 10px;gap:9px}
+  }
   .seclab{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);font-weight:700;margin:24px 0 12px;padding-top:22px;border-top:1px solid var(--line)}
   .seclab.nb{border-top:0;padding-top:0;margin-top:0}
   .acc-h{cursor:pointer;display:flex;align-items:center;user-select:none;transition:color .12s}
@@ -533,6 +580,7 @@
 </div>
 
 <div class="ov" id="ov" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet"></div></div>
+<div class="lr" id="lr" role="dialog" aria-modal="true" aria-label="Leitor"></div>
 
 <div class="modal" id="pmodal"><div class="card">
   <h3 id="pmtitle">Novo projeto</h3>
@@ -574,6 +622,7 @@ const VERDICT_URL = 'https://broad-heart-33a0.rodrigobondioli.workers.dev/verdic
 const ASK_URL = 'https://broad-heart-33a0.rodrigobondioli.workers.dev/ask';
 const LIBRARIAN_URL = 'https://broad-heart-33a0.rodrigobondioli.workers.dev/librarian';
 const PAUTAS_URL = 'https://broad-heart-33a0.rodrigobondioli.workers.dev/pautas';
+const LER_URL = 'https://broad-heart-33a0.rodrigobondioli.workers.dev/ler';
 const GROUPS=[
   {name:'Negócio & Estratégia', cats:['Negócios & Estratégia','Growth & Aquisição','One Person Business','Founder-led Growth']},
   {name:'Produto & Design', cats:['Design','UX, UI & Produto']},
@@ -608,7 +657,7 @@ function closeSidebar(){document.getElementById('side').classList.remove('open')
 /* ===== ESTANTE ===== */
 let favs={}, favOnly=false, wishOnly=false, query='', sel={type:'all'}, expanded={}, wishlist=[];
 /* ===== gravacao local: avisa quando a cota do navegador estoura ===== */
-const LS_KEYS=['slos_projects','slos_active','slos_favs','slos_wishlist','slos_userlib','slos_bookchat','slos_booknotes','slos_conselho','slos_view'];
+const LS_KEYS=['slos_projects','slos_active','slos_favs','slos_wishlist','slos_userlib','slos_bookchat','slos_booknotes','slos_conselho','slos_view','slos_marcas','slos_leitura'];
 let lsAvisou=false;
 function lsSet(k,v){
   try{localStorage.setItem(k,v);return true;}
@@ -752,6 +801,8 @@ function unpin(pid,id,ev){if(ev)ev.stopPropagation();const p=projects.find(x=>x.
 function pinToggle(id,pid){const p=projects.find(x=>x.id===pid);const mente=MENTES.find(m=>m.id===id);if(!p||!mente)return;if(!p.pinned)p.pinned=[];const i=p.pinned.indexOf(id);if(i>=0){p.pinned.splice(i,1);toast('Desafixado de '+p.nome+'.');}else{p.pinned.push(id);toast('📌 Fixado em '+p.nome+' — sempre na mesa desse projeto.');if(active===pid&&mesa.length&&!mesa.some(m=>m.id===id)){mesa.push(mente);renderMesaHead();renderThread();}}persistP();renderBookSheet();renderProjects();}
 function bookByTitle(t){const n=norm(t);return BOOKS.findIndex(b=>norm(b.titulo)===n||norm(b.titulo).slice(0,26)===n.slice(0,26));}
 let curBookIdx=null, bookBusy2=false, resumoOpen=false;
+let marcasOpen=false;
+function toggleMarcas(){marcasOpen=!marcasOpen;const b=document.getElementById('accMarcasBody');const h=document.getElementById('accMarcasHead');if(b)b.hidden=!marcasOpen;if(h)h.classList.toggle('acc-open',marcasOpen);}
 function toggleResumo(){resumoOpen=!resumoOpen;const b=document.getElementById('accResumoBody');const h=document.getElementById('accResumoHead');if(b)b.hidden=!resumoOpen;if(h)h.classList.toggle('acc-open',resumoOpen);}
 /* ===== o melhor conselho do autor (sanfona da gaveta) ===== */
 let conselhoOpen=false, conselhoBusy=false, conselhoErro='';
@@ -785,7 +836,7 @@ function bookChats(){try{return JSON.parse(localStorage.getItem('slos_bookchat')
 function saveBookChats(o){lsSet('slos_bookchat',JSON.stringify(o));}
 function bookNotes(){try{return JSON.parse(localStorage.getItem('slos_booknotes')||'{}')}catch(e){return {}}}
 function saveBookNotes(o){lsSet('slos_booknotes',JSON.stringify(o));}
-function openBook(idx){curBookIdx=idx;resumoOpen=false;conselhoOpen=false;conselhoBusy=false;conselhoErro='';bqImgs=[];renderBookSheet();document.getElementById('ov').classList.add('on');document.getElementById('sheet').scrollTop=0;}
+function openBook(idx){curBookIdx=idx;resumoOpen=false;marcasOpen=false;conselhoOpen=false;conselhoBusy=false;conselhoErro='';bqImgs=[];renderBookSheet();document.getElementById('ov').classList.add('on');document.getElementById('sheet').scrollTop=0;}
 function renderBookSheet(){
   const idx=curBookIdx,b=BOOKS[idx],s=document.getElementById('sheet');const mente=menteForBook(b);
   const chats=bookChats()[b.hash]||[];
@@ -812,9 +863,11 @@ function renderBookSheet(){
   s.innerHTML=`<button class="x" onclick="closeSheet()">✕</button>
     <div class="sheetscroll" id="sheetscroll"><div class="sheetin">
       <div class="bkhero"><img src="${b.cover||''}" alt=""><div><div class="h2">${esc(b.titulo)}</div><div class="au">${esc(b.autor)}</div><span class="catg">${esc(b.cat)}</span></div></div>
+      ${lrCtaHTML(idx)}
       ${mente?pinSectionHTML(mente.id):''}
       ${rich}
       ${consHTML}
+      ${mkSecaoHTML(b)}
       <div class="seclab">Conversar com ${esc(primeiro)}</div>
       <div class="bqthread" id="bqthread">${chatHTML}</div>
     </div></div>
@@ -843,6 +896,251 @@ async function askBook(){
 function addNote(){const b=BOOKS[curBookIdx];const inp=document.getElementById('bninput');const t=(inp.value||'').trim();if(!t)return;const all=bookNotes();const arr=all[b.hash]||[];arr.unshift({text:t,ts:Date.now()});all[b.hash]=arr;saveBookNotes(all);inp.value='';renderBookSheet();toast('Anotação salva.');}
 function delNote(i){const b=BOOKS[curBookIdx];const all=bookNotes();const arr=all[b.hash]||[];arr.splice(i,1);all[b.hash]=arr;saveBookNotes(all);renderBookSheet();}
 function closeSheet(){document.getElementById('ov').classList.remove('on');}
+
+/* ===== LEITOR: o livro inteiro, pagina a pagina (cada trecho do indice e uma pagina), original | traducao =====
+   /ler/indice da os rowids na ordem do livro; /ler/pagina da o texto sem a sobreposicao e, se pedir, a traducao (cache no motor).
+   Posicao em slos_leitura {hash:{i,n,ts}}; fonte em slos_lerfs; traducao ligada em slos_lertrad. */
+const lrIdx={},lrPag={},lrVoando={};
+let lrB=null,lrRs=[],lrI=0,lrEstado='',lrErro='',lrSeq=0,lrAba='trad';
+function lrLeitura(){try{return JSON.parse(localStorage.getItem('slos_leitura')||'{}')||{};}catch(e){return {};}}
+function lrFs(){const v=parseInt(localStorage.getItem('slos_lerfs'),10);return v>=14&&v<=28?v:19;}
+function lrTradOn(){return localStorage.getItem('slos_lertrad')!=='0';}
+function lrPct(i,n){return n?Math.round((i+1)/n*100):0;}
+function lrCtaHTML(idx){
+  const b=BOOKS[idx];if(!b||!b.hash)return '';
+  const p=lrLeitura()[b.hash];
+  return `<div class="lrcta" id="lrcta"><button class="lrabre" onclick="abrirLeitor(${idx})">📖 ${p?'Continuar lendo':'Ler o livro'}</button>${p&&p.n?`<span class="lrpos">parou na pág. ${p.i+1} de ${p.n} · ${lrPct(p.i,p.n)}%</span>`:''}</div>`;
+}
+function lrMotivo(e){return e&&e.name==='AbortError'?'demorou demais':String((e&&e.message)||e||'erro');}
+async function lrPost(rota,body,ms){
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),ms);
+  try{const r=await fetch(LER_URL+rota,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal});if(!r.ok)throw new Error('http '+r.status);return await r.json();}
+  finally{clearTimeout(t);}
+}
+/* uma pagina, com ou sem traducao; cache por rowid na memoria e uma busca por vez por (pagina, traduzir) */
+function lrBuscaPag(i,traduzir){
+  const r=lrRs[i];if(r==null)return Promise.resolve(null);
+  const c=lrPag[r];
+  if(c&&(!traduzir||!c.ingles||c.trad))return Promise.resolve(c);
+  const k=r+':'+(traduzir?1:0);
+  if(lrVoando[k])return lrVoando[k];
+  const ant=i>0?lrRs[i-1]:0;
+  return lrVoando[k]=lrPost('/pagina',{r,ant,traduzir:!!traduzir},traduzir?60000:20000).then(j=>{
+    const velho=lrPag[r]||{};
+    return lrPag[r]={txt:String(j.txt||''),ingles:!!j.ingles,trad:String(j.trad||velho.trad||''),trad_erro:j.trad?'':(traduzir?String(j.trad_erro||''):(velho.trad_erro||''))};
+  }).catch(e=>{
+    if(traduzir&&lrPag[r]){lrPag[r].trad_erro=lrMotivo(e);return lrPag[r];}
+    throw e;
+  }).finally(()=>{delete lrVoando[k];});
+}
+function lrMonta(){
+  const el=document.getElementById('lr'),b=lrB;
+  el.style.setProperty('--lrfs',lrFs()+'px');
+  el.innerHTML=`<div class="lrtop">
+      <button class="lrb" onclick="lrFecha()" title="Fechar (Esc)" aria-label="Fechar">✕</button>
+      <div class="lrtit"><b>${esc(b.titulo)}</b><span>${esc(b.autor||'')}</span></div>
+      <button class="lrb lrfs" onclick="lrFonte(-1)" title="Letra menor" aria-label="Letra menor">A−</button>
+      <button class="lrb lrfs" onclick="lrFonte(1)" title="Letra maior" aria-label="Letra maior">A+</button>
+      <button class="lrb" id="lrtradbtn" onclick="lrTrocaTrad()">Tradução</button>
+    </div>
+    <div class="lrabas"><button data-a="orig" onclick="lrTrocaAba('orig')">Original</button><button data-a="trad" onclick="lrTrocaAba('trad')">Tradução</button></div>
+    <div class="lrbody" id="lrbody">
+      <div class="lrcol or" id="lrcolor" onscroll="lrRolou()"><div class="lrlab">Original</div><div id="lrorig"></div></div>
+      <div class="lrcol tr" id="lrcoltr" onscroll="lrRolou()"><div class="lrlab">Tradução</div><div id="lrtrad"></div></div>
+    </div>
+    <button class="lrflt lrmk" id="lrmkbtn" onmousedown="event.preventDefault()" onclick="lrMarcar()">✎ marcar</button>
+    <button class="lrflt lrdes" id="lrdesbtn" onmousedown="event.preventDefault()" onclick="lrDesmarcar()">desmarcar</button>
+    <div class="lrfoot">
+      <button class="lrb" id="lrant" onclick="lrVai(-1)" title="Página anterior (←)" aria-label="Página anterior">‹ anterior</button>
+      <div class="lrprog"><div class="lrbar" id="lrbar" onclick="lrPula(event)" title="Ir para um ponto do livro"><i><b id="lrfill" style="width:0"></b></i></div><div class="lrpag" id="lrpag"></div></div>
+      <button class="lrb" id="lrprox" onclick="lrVai(1)" title="Próxima página (→)" aria-label="Próxima página">próxima ›</button>
+    </div>`;
+  el.onclick=lrClique;
+}
+function lrRender(){
+  const el=document.getElementById('lr');if(!el||!lrB)return;
+  const n=lrRs.length,r=lrRs[lrI],c=r!=null?lrPag[r]:null;
+  const origEl=document.getElementById('lrorig'),tradEl=document.getElementById('lrtrad');
+  const orig={set innerHTML(h){lrPoe(origEl,h);}},trad={set innerHTML(h){lrPoe(tradEl,h);}};
+  const mks=c?mkDoLivro(lrB.hash).filter(m=>m.r===r):[];
+  const tradOn=lrTradOn(),duas=lrEstado==='ok'&&tradOn&&(!c||c.ingles);
+  document.getElementById('lrbody').classList.toggle('so1',!duas);
+  el.classList.toggle('duas',duas);el.dataset.aba=lrAba;
+  el.querySelectorAll('.lrabas button').forEach(x=>x.classList.toggle('on',x.dataset.a===lrAba));
+  const tb=document.getElementById('lrtradbtn');tb.classList.toggle('on',tradOn);tb.setAttribute('aria-pressed',tradOn?'true':'false');
+  if(lrEstado==='carregando'){orig.innerHTML='<div class="lrmsg vivo">Abrindo o livro…</div>';}
+  else if(lrEstado==='vazio'){orig.innerHTML='<div class="lrmsg">Este livro está sem texto inteiro no índice (PDF escaneado). Dá pra conversar com ele e ler o resumo na gaveta, mas não dá pra ler aqui.</div>';}
+  else if(lrEstado==='erro'){orig.innerHTML=`<div class="lrmsg">Não consegui abrir o livro (${esc(lrErro)}). <a onclick="abrirLeitor(lrB._idx)">tentar de novo</a></div>`;}
+  else if(c){orig.innerHTML=`<div class="lrtxt" data-lado="orig">${mkPinta(c.txt,mks.filter(m=>m.lado==='orig'))}</div>`;}
+  else if(lrErro){orig.innerHTML=`<div class="lrmsg">Não consegui abrir esta página (${esc(lrErro)}). <a onclick="lrMostra(lrI)">tentar de novo</a></div>`;}
+  else orig.innerHTML='<div class="lrmsg vivo">Carregando a página…</div>';
+  if(duas){
+    if(c&&c.trad)trad.innerHTML=`<div class="lrtxt" data-lado="trad">${mkPinta(c.trad,mks.filter(m=>m.lado==='trad'))}</div>`;
+    else if(c&&c.trad_erro&&!lrVoando[r+':1'])trad.innerHTML=`<div class="lrmsg">A tradução não veio (${esc(lrMotivoTrad(c.trad_erro))}). <a onclick="lrTraduz()">tentar de novo</a></div>`;
+    else trad.innerHTML='<div class="lrmsg vivo">Traduzindo…</div>';
+  }else trad.innerHTML='';
+  const ok=lrEstado==='ok'&&n>0;
+  document.getElementById('lrant').disabled=!ok||lrI<=0;
+  document.getElementById('lrprox').disabled=!ok||lrI>=n-1;
+  document.getElementById('lrfill').style.width=(ok?lrPct(lrI,n):0)+'%';
+  document.getElementById('lrpag').textContent=ok?`pág. ${lrI+1} de ${n} · ${lrPct(lrI,n)}%`:'';
+}
+function lrMotivoTrad(c){return {limite:'muitas traduções nesta hora, tenta mais tarde',tempo_esgotado:'demorou demais',rede:'sem conexão com o tradutor',vazio:'veio vazia'}[c]||c;}
+async function abrirLeitor(idx,naPagina){
+  const b=BOOKS[idx];if(!b||!b.hash)return;
+  document.removeEventListener('selectionchange',lrSelMuda);document.addEventListener('selectionchange',lrSelMuda);lrFlutFecha();
+  lrB=Object.assign({_idx:idx},b);lrRs=lrIdx[b.hash]||[];lrI=0;lrErro='';lrEstado=lrIdx[b.hash]?'ok':'carregando';const meu=++lrSeq;
+  if(innerWidth<=820)lrAba=lrTradOn()?'trad':'orig';
+  lrMonta();document.getElementById('lr').classList.add('on');lrRender();
+  if(!lrIdx[b.hash]){
+    try{const j=await lrPost('/indice',{livro:b.hash},20000);lrIdx[b.hash]=Array.isArray(j.rs)?j.rs:[];}
+    catch(e){if(meu!==lrSeq)return;lrEstado='erro';lrErro=lrMotivo(e);lrRender();return;}
+    if(meu!==lrSeq)return;
+  }
+  lrRs=lrIdx[b.hash];
+  if(!lrRs.length){lrEstado='vazio';lrRender();return;}
+  lrEstado='ok';
+  const p=lrLeitura()[b.hash],alvo=naPagina!=null?lrRs.indexOf(naPagina):-1;
+  lrMostra(alvo>=0?alvo:(p?Math.max(0,Math.min(p.i|0,lrRs.length-1)):0));
+}
+async function lrMostra(i){
+  if(lrEstado!=='ok'||!lrRs.length)return;
+  lrI=Math.max(0,Math.min(i,lrRs.length-1));lrErro='';const meu=++lrSeq;lrFlutFecha();
+  const a=lrLeitura();a[lrB.hash]={i:lrI,n:lrRs.length,ts:Date.now()};lsSet('slos_leitura',JSON.stringify(a));
+  ['lrcolor','lrcoltr'].forEach(id=>{const x=document.getElementById(id);if(x)x.scrollTop=0;});
+  lrRender();
+  let c=lrPag[lrRs[lrI]];
+  if(!c){
+    try{c=await lrBuscaPag(lrI,false);}
+    catch(e){if(meu===lrSeq){lrErro=lrMotivo(e);lrRender();}return;}
+    if(meu!==lrSeq)return;lrRender();
+  }
+  const tradOn=lrTradOn();
+  if(tradOn&&c.ingles&&!c.trad)await lrTraduz(meu);
+  if(meu===lrSeq&&lrI+1<lrRs.length)lrBuscaPag(lrI+1,tradOn).catch(()=>{});   // a proxima ja vem pronta
+}
+async function lrTraduz(meu){
+  meu=meu||lrSeq;const i=lrI,c=lrPag[lrRs[i]];if(!c)return;
+  c.trad_erro='';const p=lrBuscaPag(i,true);lrRender();
+  await p.catch(()=>{});
+  if(meu===lrSeq||lrI===i)lrRender();
+}
+function lrVai(d){if(lrEstado==='ok')lrMostra(lrI+d);}
+function lrPula(ev){if(lrEstado!=='ok')return;const r=ev.currentTarget.getBoundingClientRect();const f=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));lrMostra(Math.min(lrRs.length-1,Math.floor(f*lrRs.length)));}
+function lrFonte(d){const v=Math.max(14,Math.min(28,lrFs()+d*2));lsSet('slos_lerfs',String(v));document.getElementById('lr').style.setProperty('--lrfs',v+'px');}
+function lrTrocaTrad(){lsSet('slos_lertrad',lrTradOn()?'0':'1');if(innerWidth<=820)lrAba=lrTradOn()?'trad':'orig';if(lrEstado==='ok')lrMostra(lrI);else lrRender();}
+function lrTrocaAba(a){lrAba=a;lrRender();}
+function lrFecha(){
+  document.getElementById('lr').classList.remove('on');lrSeq++;
+  document.removeEventListener('selectionchange',lrSelMuda);lrFlutFecha();
+  const h=lrB&&lrB.hash;lrB=null;
+  gavetaAtualiza(h);
+}
+/* re-renderiza a gaveta do livro (se aberta nele) sem perder a rolagem nem o que estava digitado */
+function gavetaAtualiza(hash){
+  const ov=document.getElementById('ov');if(!ov||!ov.classList.contains('on')||curBookIdx==null)return;
+  const b=BOOKS[curBookIdx];if(!b||(hash&&b.hash!==hash)||!document.getElementById('lrcta'))return;
+  const sc=document.getElementById('sheetscroll'),y=sc?sc.scrollTop:0,inp=document.getElementById('bqinput'),v=inp?inp.value:'';
+  renderBookSheet();
+  const sc2=document.getElementById('sheetscroll');if(sc2)sc2.scrollTop=y;
+  const inp2=document.getElementById('bqinput');if(inp2&&v)inp2.value=v;
+}
+
+/* ===== MARCA-TEXTO: slos_marcas = {hash:[{id, r, pg, lado:'orig'|'trad', txt, ts}]} ===== */
+function mkTodas(){try{const o=JSON.parse(localStorage.getItem('slos_marcas')||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+function mkDoLivro(h){const a=mkTodas()[h];return Array.isArray(a)?a.filter(m=>m&&m.txt):[];}
+function mkSalva(h,arr){const t=mkTodas();if(arr.length)t[h]=arr;else delete t[h];lsSet('slos_marcas',JSON.stringify(t));}
+function mkNorm(t){return String(t||'').replace(/\s+/g,' ').trim();}
+function mkId(m){return String((m&&m.id)||'').replace(/[^a-z0-9]/gi,'');}
+function lrPoe(el,h){if(el&&el._h!==h){el._h=h;el.innerHTML=h;}}
+/* acha cada marca no texto (exato; senao palavra a palavra com \s+ no meio) e escapa todo o resto */
+function mkPinta(texto,marcas){
+  texto=String(texto||'');const faixas=[];
+  (marcas||[]).forEach(m=>{
+    let ini=texto.indexOf(m.txt),fim=ini>=0?ini+m.txt.length:-1;
+    if(ini<0){
+      const pal=mkNorm(m.txt).split(' ').filter(Boolean).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+      if(pal.length){const x=new RegExp(pal.join('\\s+')).exec(texto);if(x){ini=x.index;fim=ini+x[0].length;}}
+    }
+    if(ini>=0&&fim>ini)faixas.push({ini,fim,id:mkId(m)});
+  });
+  faixas.sort((a,b)=>a.ini-b.ini);
+  let out='',pos=0;
+  faixas.forEach(f=>{if(f.ini<pos)return;out+=esc(texto.slice(pos,f.ini))+`<mark data-mk="${f.id}">${esc(texto.slice(f.ini,f.fim))}</mark>`;pos=f.fim;});
+  return out+esc(texto.slice(pos));
+}
+/* a selecao vale se cair inteira dentro de UMA coluna de texto do leitor */
+function lrSelecao(){
+  const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount)return null;
+  const rg=s.getRangeAt(0),no=n=>n&&(n.nodeType===1?n:n.parentElement);
+  const a=no(rg.startContainer),b=no(rg.endContainer);
+  const ca=a&&a.closest('#lr .lrtxt[data-lado]'),cb=b&&b.closest('#lr .lrtxt[data-lado]');
+  const txt=mkNorm(s.toString());
+  if(!ca||ca!==cb||txt.length<3)return null;
+  return {s,rg,lado:ca.dataset.lado,txt};
+}
+function lrFlutPoe(btn,rect){
+  const x=Math.max(60,Math.min(innerWidth-60,rect.left+rect.width/2)),baixo=rect.top<70;
+  btn.style.left=x+'px';btn.style.top=(baixo?rect.bottom+8:rect.top-8)+'px';
+  btn.classList.toggle('baixo',baixo);btn.classList.add('on');
+}
+function lrFlutFecha(){['lrmkbtn','lrdesbtn'].forEach(id=>{const b=document.getElementById(id);if(b)b.classList.remove('on');});lrDesId='';}
+let lrDesId='';
+function lrSelMuda(){
+  const btn=document.getElementById('lrmkbtn');if(!btn||!lrB)return;
+  const sel=lrSelecao();
+  if(!sel){btn.classList.remove('on');return;}
+  const d=document.getElementById('lrdesbtn');if(d)d.classList.remove('on');lrDesId='';
+  lrFlutPoe(btn,sel.rg.getBoundingClientRect());
+}
+function lrRolou(){lrSelMuda();const d=document.getElementById('lrdesbtn');if(d&&d.classList.contains('on')){d.classList.remove('on');lrDesId='';}}
+function lrMarcar(){
+  const sel=lrSelecao(),r=lrRs[lrI];if(!sel||!lrB||r==null)return;
+  const arr=mkDoLivro(lrB.hash);
+  if(!arr.some(m=>m.r===r&&m.lado===sel.lado&&m.txt===sel.txt))
+    arr.push({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),r,pg:lrI,lado:sel.lado,txt:sel.txt,ts:Date.now()});
+  mkSalva(lrB.hash,arr);
+  sel.s.removeAllRanges();lrFlutFecha();lrRender();
+}
+function lrClique(e){
+  if(e.target.closest('.lrflt'))return;
+  const mk=e.target.closest('#lr .lrtxt mark[data-mk]');
+  const d=document.getElementById('lrdesbtn');if(!d)return;
+  if(mk&&!lrSelecao()){lrDesId=mk.dataset.mk;const m=document.getElementById('lrmkbtn');if(m)m.classList.remove('on');lrFlutPoe(d,mk.getBoundingClientRect());}
+  else{d.classList.remove('on');lrDesId='';}
+}
+function lrDesmarcar(){if(lrB&&lrDesId)mkApagar(lrDesId,lrB.hash);lrFlutFecha();}
+function mkApagar(id,hash){
+  hash=hash||(BOOKS[curBookIdx]&&BOOKS[curBookIdx].hash);if(!hash)return;
+  mkSalva(hash,mkDoLivro(hash).filter(m=>mkId(m)!==id));
+  if(lrB&&lrB.hash===hash)lrRender();
+  gavetaAtualiza(hash);
+}
+function mkOrdenadas(h){return mkDoLivro(h).slice().sort((a,b)=>(a.pg-b.pg)||(a.ts-b.ts));}
+function mkCita(m,b){return `\u201c${m.txt}\u201d \u2014 ${b.titulo}, ${b.autor} (pág. ${(m.pg|0)+1})`;}
+function mkSecaoHTML(b){
+  const arr=mkOrdenadas(b.hash);
+  const body=arr.length
+    ? `<div class="mklist">${arr.map(m=>{const id=mkId(m);return `<div class="mkitem" data-mk="${id}"><div class="mktx">${esc(m.txt)}</div><div class="mkmeta"><span>pág. ${(m.pg|0)+1}${m.lado==='trad'?' · tradução':''}</span><a onclick="mkAbrir('${id}')">abrir no livro</a><a onclick="mkCopiar('${id}',this)">copiar</a><a onclick="mkApagar('${id}')">apagar</a></div></div>`;}).join('')}</div><div class="mkall"><a onclick="mkCopiarTodas(this)">copiar todas</a></div>`
+    : `<div class="mkvazio">Nada marcado ainda. No leitor, seleciona um trecho e aperta marcar.</div>`;
+  return `<div id="accMarcas"><div class="seclab acc-h${marcasOpen?' acc-open':''}" id="accMarcasHead" onclick="toggleMarcas()">Marcações · ${arr.length} <span class="accarrow">▾</span></div><div class="acc-body" id="accMarcasBody"${marcasOpen?'':' hidden'}>${body}</div></div>`;
+}
+function mkAcha(id){const b=BOOKS[curBookIdx];return b?{b,m:mkDoLivro(b.hash).find(m=>mkId(m)===id)}:{};}
+function mkAbrir(id){const {m}=mkAcha(id);if(m)abrirLeitor(curBookIdx,m.r);}
+function mkCopiar(id,el){const {b,m}=mkAcha(id);if(m)copiarTexto(mkCita(m,b),el,'copiar');}
+function mkCopiarTodas(el){const b=BOOKS[curBookIdx];if(!b)return;const arr=mkOrdenadas(b.hash);if(arr.length)copiarTexto(arr.map(m=>mkCita(m,b)).join('\n\n'),el,'copiar todas');}
+document.addEventListener('keydown',e=>{
+  const el=document.getElementById('lr');if(!el||!el.classList.contains('on'))return;
+  if(e.key==='Escape'){
+    e.preventDefault();e.stopPropagation();
+    const d=document.getElementById('lrdesbtn'),m=document.getElementById('lrmkbtn');
+    if(d&&d.classList.contains('on')){lrFlutFecha();return;}               // Esc fecha o botao antes do leitor
+    if(m&&m.classList.contains('on')){const s=getSelection();if(s)s.removeAllRanges();lrFlutFecha();return;}
+    lrFecha();
+  }
+  else if(e.key==='ArrowRight'){e.preventDefault();lrVai(1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();lrVai(-1);}
+},true);
 function bookToMesa(idx,isMente){const b=BOOKS[idx];closeSheet();showView('conselheiros');newSubject();const t=isMente?`Quero a visão de ${b.autor} (${b.titulo}) sobre o que eu tô fazendo. `:`Sobre "${b.titulo}" de ${b.autor}: `;const ta=document.getElementById('opentext');ta.value=t;ta.focus();}
 
 /* ===== BIBLIOTECA DO USUÁRIO (livros adicionados por você) ===== */
