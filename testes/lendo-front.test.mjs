@@ -116,7 +116,7 @@ test("2. o × aparece no hover; tira o livro com o toast 'Tirei de Lendo agora',
   assert.equal(await page.$eval("#slostoast", (t) => getComputedStyle(t).pointerEvents), "none", "toast some e nao pega clique");
 });
 
-test("3. clicar no card abre direto o leitor na posicao salva (sem gaveta); ao fechar, o livro sobe pro primeiro lugar com a % nova", async () => {
+test("3. clicar na capa abre direto o leitor na posicao salva (sem gaveta); ao fechar, o livro sobe pro primeiro lugar com a % nova", async () => {
   await page.click(card(H.d) + " .cov");
   await page.waitForFunction(() => lrPronto);
   assert.ok((await caixa(page, "#lr")).visivel, "leitor aberto");
@@ -131,6 +131,25 @@ test("3. clicar no card abre direto o leitor na posicao salva (sem gaveta); ao f
   assert.equal((await page.textContent(card(H.d) + " .lendopc")).trim(), "75%");
   const c = await caixa(page, card(H.d));
   assert.ok(c.visivel && c.dentroDaTela, "continua visivel no topo");
+});
+
+test("3b. no card, o titulo e o autor abrem a gaveta do livro (nao o leitor); a capa diz que continua a leitura", async () => {
+  assert.match(await page.getAttribute(card(H.a) + " .lendocapa", "title"), /^Continuar lendo · 50%$/);
+  assert.equal(await page.getAttribute(card(H.a) + " .lendometa", "title"), "Abrir a ficha do livro");
+  const t = await caixa(page, card(H.a) + " .bt");
+  assert.ok(t.visivel && t.dentroDaTela, "titulo na tela: " + JSON.stringify(t));
+  await page.click(card(H.a) + " .bt");
+  assert.ok(await visivel(page, "#ov.on"), "abriu a gaveta");
+  assert.equal(await visivel(page, "#lr"), false, "nao abriu o leitor");
+  assert.match(await page.textContent("#sheet"), new RegExp((await page.evaluate((i) => BOOKS[i].titulo, IDX.a)).slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  const cta = await caixa(page, "#lrcta .lrabre");
+  assert.ok(cta.visivel && cta.dentroDaTela, "o Continuar lendo esta na gaveta");
+  await page.evaluate(() => closeSheet());
+  // o autor tambem abre a gaveta
+  await page.click(card(H.d) + " .ba");
+  assert.ok(await visivel(page, "#ov.on"));
+  assert.equal(await visivel(page, "#lr"), false);
+  await page.evaluate(() => closeSheet());
 });
 
 test("4. gaveta: link 'tirar de Lendo agora' perto do Continuar lendo; some quando o livro sai e volta no desfazer", async () => {

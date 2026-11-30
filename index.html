@@ -159,6 +159,8 @@
   .lendobar{height:3px;background:var(--panel3)}
   .lendobar i{display:block;height:100%;background:var(--lime)}
   .bk .lendopc{font-size:11px;color:var(--lime);font-weight:700;margin-top:4px}
+  .bkwrap.lendo .bk{cursor:default}.lendocapa,.lendometa{cursor:pointer}
+  .lendometa:hover .bt{color:var(--lime)}
   .lendox{position:absolute;top:8px;right:8px;width:24px;height:24px;border:0;padding:0;border-radius:6px;background:rgba(0,0,0,.6);color:#eef3d6;font-family:inherit;font-size:16px;font-weight:600;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}
   .bkwrap.lendo:hover .lendox,.lendox:focus-visible{opacity:1}
   .lendox:hover{background:rgba(0,0,0,.85)}
@@ -965,7 +967,7 @@ function lendoLista(){
 }
 function lendoEsta(h){return lendoLista().some(x=>x.b.hash===h);}
 function lendoMostra(){return !wishOnly&&!favOnly&&!libActive&&sel.type==='all'&&!String(query||'').trim();}
-function lendoCardHTML(x){const b=x.b;return `<div class="bkwrap lendo" data-h="${b.hash}"><div class="bk" onclick="abrirLeitor(${x.idx})" title="Continuar lendo · ${x.pc}%"><img class="cov" loading="lazy" decoding="async" src="${b.cover||''}" alt=""><div class="lendobar"><i style="width:${x.pc}%"></i></div><div class="meta"><div class="bt">${esc(b.titulo)}</div><div class="ba">${esc(b.autor)}</div><div class="lendopc">${x.pc}%</div></div></div><button class="lendox" onclick="lendoTira('${b.hash}',event)" title="Tirar de Lendo agora" aria-label="Tirar de Lendo agora">×</button></div>`;}
+function lendoCardHTML(x){const b=x.b;return `<div class="bkwrap lendo" data-h="${b.hash}"><div class="bk"><div class="lendocapa" onclick="abrirLeitor(${x.idx})" title="Continuar lendo · ${x.pc}%"><img class="cov" loading="lazy" decoding="async" src="${b.cover||''}" alt=""><div class="lendobar"><i style="width:${x.pc}%"></i></div></div><div class="meta lendometa" onclick="openBook(${x.idx})" title="Abrir a ficha do livro"><div class="bt">${esc(b.titulo)}</div><div class="ba">${esc(b.autor)}</div><div class="lendopc">${x.pc}%</div></div></div><button class="lendox" onclick="lendoTira('${b.hash}',event)" title="Tirar de Lendo agora" aria-label="Tirar de Lendo agora">×</button></div>`;}
 function lendoInner(){const l=lendoLista();return l.length?`<div class="catrow">Lendo agora <span class="crn">${l.length}</span></div><div class="lendostrip">${l.map(lendoCardHTML).join('')}</div>`:'';}
 /* atualiza so a linha, sem remontar a estante (mantem a rolagem) */
 function lendoAtualiza(){const el=document.getElementById('lendo');if(el){el.innerHTML=lendoMostra()?lendoInner():'';lendoLargura();return;}if(lendoMostra())renderGrid();}
