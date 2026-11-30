@@ -87,6 +87,8 @@ test("1. a gaveta tem 'Ler o livro' visivel; abre em tela cheia, sem anterior/pr
   const lr = await caixa(page, "#lr");
   assert.ok(lr.visivel && lr.top === 0 && lr.w === 1280, "tela cheia");
   assert.equal(await page.$("#lrant"), null); assert.equal(await page.$("#lrprox"), null);
+  await page.waitForFunction(() => !document.getElementById("lr").classList.contains("decidindo"));   // seletor so aparece depois de saber o idioma
+  assert.equal(await visivel(page, "#lrptlab"), false, "livro ingles: sem etiqueta de livro em portugues");
   const seg = await caixa(page, "#lrlang"); assert.ok(seg.visivel && seg.dentroDaTela, "seletor na tela");
   assert.deepEqual(await page.$$eval("#lrlang button", (els) => els.map((e) => e.textContent)), ["EN", "PT", "EN+PT"]);
   assert.equal(await page.$eval("#lrlang button.on", (e) => e.textContent), "PT");
@@ -232,11 +234,18 @@ test("9. marcador 🔖: salva no bloco do topo, aparece na margem, na gaveta, e 
   assert.match(await page.textContent("#accMarcadoresHead"), /Marcadores · 0/);
 });
 
-test("10. livro que ja e em portugues: some o seletor, uma coluna so", async () => {
+test("10. livro que ja e em portugues: no lugar do seletor, a etiqueta fixa 'livro em portugues', sem piscar; uma coluna so", async () => {
   await page.evaluate(() => openBook(1));
+  // vigia o topo a cada quadro: o seletor nao pode aparecer nem por um instante enquanto carrega
+  await page.evaluate(() => { window.__vi = []; window.__viFim = false; const vi = () => { const lr = document.getElementById("lr"), s = document.getElementById("lrlang"); if (lr && lr.classList.contains("on") && s) { const cs = getComputedStyle(s); if (cs.display !== "none" && cs.visibility !== "hidden") __vi.push(lr.className); } if (!window.__viFim) requestAnimationFrame(vi); }; requestAnimationFrame(vi); });
   await page.click("#lrcta .lrabre");
-  await page.waitForFunction(() => document.getElementById("lr").classList.contains("ptlivro"));
+  await page.waitForFunction(() => document.getElementById("lr").classList.contains("ptlivro") && !document.getElementById("lr").classList.contains("decidindo"));
+  await espera(150);
+  assert.deepEqual(await page.evaluate(() => { window.__viFim = true; return __vi; }), [], "o seletor nao piscou");
   assert.equal(await visivel(page, "#lrlang"), false, "sem seletor");
+  const et = await caixa(page, "#lrptlab");
+  assert.ok(et.visivel && et.dentroDaTela && et.top < 60, "etiqueta no topo: " + JSON.stringify(et));
+  assert.equal((await page.textContent("#lrptlab")).trim(), "livro em português");
   const or = await caixa(page, '.lrbloco[data-i="0"] .lrcel.or');
   assert.ok(or.visivel && or.w <= 720);
   assert.equal(await visivel(page, '.lrbloco[data-i="0"] .lrcel.tr'), false);
