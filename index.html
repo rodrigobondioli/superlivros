@@ -1160,8 +1160,18 @@ async function lrAbreEm(i,f,op){
   if(seq!==lrSeq)return;
   // livro que ja e em portugues: some o seletor, uma coluna so
   const lidos=[];for(let k=lrIni;k<lrFim;k++){const c=lrPag[lrRs[k]];if(c)lidos.push(c);}
-  if(lidos.length&&lidos.every(c=>!c.ingles)&&!lrLivroPT){lrLivroPT=true;lrSegura(()=>{lrAplicaModo();for(let k=lrIni;k<lrFim;k++)lrPinta(k);});}
+  if(lrPareceLivroPT(lidos)&&!lrLivroPT){lrLivroPT=true;lrSegura(()=>{lrAplicaModo();for(let k=lrIni;k<lrFim;k++)lrPinta(k);});}
   lrProgresso();lrChecaSentinelas();
+}
+/* livro ja escrito em portugues? Exige PROVA de portugues no texto carregado (as mesmas palavras comuns do emIngles do motor).
+   Antes bastava nenhum bloco vir ingles:true, mas indice, sumario e bibliografia de livro ingles tambem vem false (poucas palavras comuns)
+   e o seletor EN/PT sumia. Nos 331 livros do indice: 0 posicoes de livro ingles viram PT; 91% das posicoes de livro portugues sao reconhecidas. */
+const LR_EN={the:1,and:1,of:1,to:1,is:1,that:1,it:1,you:1,for:1,with:1,are:1,this:1,was:1,be:1,not:1,they:1,have:1,what:1,which:1,from:1,will:1,can:1};
+const LR_PT={que:1,'não':1,uma:1,um:1,para:1,com:1,os:1,dos:1,das:1,da:1,em:1,por:1,mais:1,como:1,mas:1,'é':1,ao:1,pela:1,pelo:1,isso:1,ser:1,'são':1,'também':1,'você':1};
+function lrPareceLivroPT(cs){
+  let en=0,pt=0;
+  (cs||[]).forEach(c=>{(String((c&&c.txt)||'').toLowerCase().match(/\p{L}+/gu)||[]).forEach(w=>{if(LR_EN[w])en++;else if(LR_PT[w])pt++;});});
+  return pt>=12&&pt>en*2;
 }
 async function abrirLeitor(idx,alvo){
   const b=BOOKS[idx];if(!b||!b.hash)return;

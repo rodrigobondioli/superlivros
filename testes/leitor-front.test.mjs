@@ -28,16 +28,21 @@ async function pegaPlaywright() {
 /* ---------- motor simulado: 40 blocos de ~1.500 caracteres no livro em ingles, 6 no livro em portugues ---------- */
 const N = 40, RS = Array.from({ length: N }, (_, k) => 900 + k * 3);
 const RS_PT = Array.from({ length: 6 }, (_, k) => 5000 + k);
+// livro em ingles que comeca num indice: os 4 primeiros blocos vem ingles:false (poucas palavras comuns), como no motor de verdade
+const RS_IDX = Array.from({ length: 8 }, (_, k) => 7000 + k);
+const INDICE = "Index\n\nAbundance, 12, 45-47\nBrand promise, 88\nCommunity manager, 101-109\nDelegation, 33\nEvangelists, 140, 152\nFeedback loops, 61\nGovernance, 201-215\nHiring, 77\n";
 const FRASE_EN = "The value of the work is in what you do with it, and this is not a small thing at all. ";
 const FRASE_PT = "O valor do trabalho está no que você faz com ele, e isso não é pouca coisa. ";
 let motor;
-function novoMotor(h) { return { en: h.en, pt: h.pt, chamadas: [], atrasoTrad: 120 }; }
+function novoMotor(h) { return { en: h.en, pt: h.pt, idx: h.idx, chamadas: [], atrasoTrad: 120 }; }
 async function instala(page) {
   await page.route(/\/ler\/(indice|pagina)$/, async (route) => {
     const r = route.request(); const u = new URL(r.url()); const b = JSON.parse(r.postData() || "{}");
     motor.chamadas.push([u.pathname.endsWith("/indice") ? "indice" : "pagina", b]);
     const ok = (obj, status) => route.fulfill({ status: status || 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify(obj) });
-    if (u.pathname.endsWith("/indice")) return ok({ rs: b.livro === motor.en ? RS : b.livro === motor.pt ? RS_PT : [] });
+    if (u.pathname.endsWith("/indice")) return ok({ rs: b.livro === motor.en ? RS : b.livro === motor.pt ? RS_PT : b.livro === motor.idx ? RS_IDX : [] });
+    const iIdx = RS_IDX.indexOf(b.r);
+    if (iIdx >= 0) return ok(iIdx < 4 ? { txt: INDICE, ingles: false, trad: "" } : { txt: FRASE_EN.repeat(12), ingles: true, trad: b.traduzir ? FRASE_PT.repeat(12) : "" });
     const iPt = RS_PT.indexOf(b.r);
     if (iPt >= 0) return ok({ txt: `PT ${iPt + 1}. ` + FRASE_PT.repeat(12), ingles: false, trad: "" });
     const i = RS.indexOf(b.r); if (i < 0) return ok({ error: "x" }, 404);
@@ -67,7 +72,7 @@ before(async () => {
   await page.evaluate(() => { ["slos_leitura", "slos_lerfs", "slos_lerlang", "slos_marcadores", "slos_marcas"].forEach((k) => localStorage.removeItem(k)); });
   await page.reload();
   await page.waitForSelector(".bk");
-  const h = await page.evaluate(() => ({ en: BOOKS[0].hash, pt: BOOKS[1].hash, vazio: BOOKS[2].hash }));
+  const h = await page.evaluate(() => ({ en: BOOKS[0].hash, pt: BOOKS[1].hash, vazio: BOOKS[2].hash, idx: BOOKS[3].hash }));
   motor = novoMotor(h);
   await instala(page);
 });
@@ -236,6 +241,18 @@ test("10. livro que ja e em portugues: some o seletor, uma coluna so", async () 
   assert.ok(or.visivel && or.w <= 720);
   assert.equal(await visivel(page, '.lrbloco[data-i="0"] .lrcel.tr'), false);
   assert.equal(pedidos("pagina", true).filter((i) => i < 0).length, 0, "nao pede traducao de livro em portugues");
+  await page.keyboard.press("Escape");
+});
+
+test("10b. livro em ingles que abre num indice (blocos ingles:false sem palavra portuguesa): o seletor EN · PT · EN+PT fica", async () => {
+  await page.evaluate(() => { localStorage.setItem("slos_lerlang", "pt"); openBook(3); });
+  await page.click("#lrcta .lrabre");
+  await page.waitForFunction(() => lrPronto && document.querySelectorAll('#lrflow .lrbloco .lrtxt').length >= 4);
+  await espera(400);
+  assert.equal(await page.evaluate(() => [lrLivroPT, document.getElementById("lr").classList.contains("ptlivro")].join()), "false,false");
+  const s = await caixa(page, "#lrlang");
+  assert.ok(s.visivel && s.dentroDaTela, "seletor continua na tela: " + JSON.stringify(s));
+  assert.equal(await page.$eval("#lrlang button.on", (e) => e.textContent), "PT");
   await page.keyboard.press("Escape");
 });
 
