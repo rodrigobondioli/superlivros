@@ -234,6 +234,65 @@ test("9. marcador 🔖: salva no bloco do topo, aparece na margem, na gaveta, e 
   assert.match(await page.textContent("#accMarcadoresHead"), /Marcadores · 0/);
 });
 
+test("9b. botao '↪ marcador' no topo: some sem marcador; com 1 pula direto pro ponto exato; com varios abre a lista; a linha '🔖 marcador' mostra onde e", async () => {
+  await page.evaluate((h) => { const o = JSON.parse(localStorage.getItem("slos_marcadores") || "{}"); delete o[h]; localStorage.setItem("slos_marcadores", JSON.stringify(o)); localStorage.setItem("slos_lerlang", "pt"); openBook(0); }, motor.en);
+  await page.click("#lrcta .lrabre");
+  await page.waitForFunction(() => lrPronto);
+  assert.equal(await visivel(page, "#lrbmir"), false, "sem marcador, sem botao");
+  const vaiE = async (i, f) => { await page.evaluate(([i, f]) => lrIrPara(i, f), [i, f]); await page.waitForFunction((i) => { const t = lrBlocoTopo(); return lrPronto && t && t.i === i && t.el.querySelector(".lrtxt"); }, i); await espera(250); };
+  const linhaDe = (sel) => page.$eval(sel, (el) => Math.round(el.getBoundingClientRect().top - (document.getElementById("lrscroll").getBoundingClientRect().top + 72)));
+  // marca no meio do bloco 12: guarda o ponto exato
+  await vaiE(12, 0.4);
+  await page.click("#lrbmbtn");
+  const mk = (await page.evaluate((h) => JSON.parse(localStorage.getItem("slos_marcadores"))[h], motor.en))[0];
+  assert.ok(mk.r === RS[12] && Math.abs(mk.f - 0.4) < 0.05, "ponto exato: " + JSON.stringify(mk));
+  assert.ok(Math.abs(await linhaDe('.lrbloco[data-i="12"] .lrbm')) < 25, "🔖 da margem na altura da linha de leitura, nao no comeco do bloco");
+  const b = await caixa(page, "#lrbmir");
+  assert.ok(b.visivel && b.dentroDaTela && b.top < 60, "botao no topo: " + JSON.stringify(b));
+  assert.match(await page.textContent("#lrbmir"), /↪\s*marcador/);
+  // longe dali, 1 clique volta direto
+  await vaiE(30, 0);
+  await page.click("#lrbmir");
+  await page.waitForFunction(() => { const t = lrBlocoTopo(); return lrPronto && t && t.i === 12 && t.el.querySelector(".lrtxt"); });
+  assert.ok(Math.abs((await page.evaluate(() => lrBlocoTopo().f)) - mk.f) < 0.03, "caiu no ponto, nao no comeco do bloco");
+  assert.equal(await visivel(page, "#lrbmmenu"), false, "com 1 marcador nao abre lista");
+  const l = await caixa(page, '.lrbloco[data-i="12"] .lrparou');
+  assert.ok(l.visivel && l.dentroDaTela, "linha do marcador na tela");
+  assert.equal((await page.textContent('.lrbloco[data-i="12"] .lrparou')).trim(), "🔖 marcador");
+  assert.ok(Math.abs(await linhaDe('.lrbloco[data-i="12"] .lrparou')) < 6, "a linha fica na linha de leitura");
+  // segundo marcador: o botao mostra 2 e abre a lista na ordem do livro
+  await vaiE(25, 0.1);
+  await page.click("#lrbmbtn");
+  assert.match(await page.textContent("#lrbmir"), /2/);
+  await vaiE(3, 0);
+  await page.click("#lrbmir");
+  const m = await caixa(page, "#lrbmmenu");
+  assert.ok(m.visivel && m.dentroDaTela, "lista na tela: " + JSON.stringify(m));
+  const itens = await page.$$eval("#lrbmmenu button", (bs) => bs.map((b) => b.textContent));
+  assert.equal(itens.length, 2);
+  assert.match(itens[0], /^33%TRADUCAO 13\./); assert.match(itens[1], /^65%TRADUCAO 26\./);
+  await page.keyboard.press("Escape");
+  assert.equal(await visivel(page, "#lrbmmenu"), false, "Esc fecha a lista");
+  assert.ok(await visivel(page, "#lr"), "e nao fecha o leitor");
+  await page.click("#lrbmir");
+  await page.click("#lrbmmenu button:nth-child(2)");
+  await page.waitForFunction(() => { const t = lrBlocoTopo(); return lrPronto && t && t.i === 25 && t.el.querySelector(".lrtxt"); });
+  assert.equal(await visivel(page, "#lrbmmenu"), false, "a lista fecha ao escolher");
+  assert.equal((await page.textContent('.lrbloco[data-i="25"] .lrparou')).trim(), "🔖 marcador");
+  // pela gaveta: "abrir no livro" tambem cai no ponto, com a linha
+  await page.keyboard.press("Escape");
+  if (!(await page.$eval("#accMarcadoresBody", (e) => !e.hidden))) { await page.$eval("#accMarcadoresHead", (e) => e.scrollIntoView()); await page.click("#accMarcadoresHead"); }
+  await page.click('#accMarcadores .mpitem:first-child .mptx');
+  await page.waitForFunction(() => { const t = lrBlocoTopo(); return lrPronto && t && t.i === 12 && t.el.querySelector(".lrtxt"); });
+  assert.ok(Math.abs((await page.evaluate(() => lrBlocoTopo().f)) - mk.f) < 0.03, "gaveta: caiu no ponto");
+  assert.equal((await page.textContent('.lrbloco[data-i="12"] .lrparou')).trim(), "🔖 marcador");
+  // tirando os dois, o botao some
+  await page.evaluate(() => { lrTiraMarcador(lrRs[12]); lrTiraMarcador(lrRs[25]); });
+  assert.equal(await visivel(page, "#lrbmir"), false);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => closeSheet());
+});
+
 test("10. livro que ja e em portugues: no lugar do seletor, a etiqueta fixa 'livro em portugues', sem piscar; uma coluna so", async () => {
   await page.evaluate(() => openBook(1));
   // vigia o topo a cada quadro: o seletor nao pode aparecer nem por um instante enquanto carrega

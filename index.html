@@ -324,7 +324,14 @@
   .lrseg{flex:0 0 auto;display:inline-flex;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:2px}
   .lrseg button{border:0;background:transparent;color:var(--mut);font-size:12.5px;font-weight:600;font-family:inherit;padding:6px 11px;border-radius:7px;cursor:pointer;letter-spacing:.02em}
   .lrseg button:hover{color:var(--txt)}.lrseg button.on{background:var(--panel3);color:var(--lime)}
-  .lr.ptlivro .lrseg,.lr.vazio .lrseg,.lr.vazio #lrbmbtn,.lr.vazio .lrfoot{display:none}
+  .lr.ptlivro .lrseg,.lr.vazio .lrseg,.lr.vazio #lrbmbtn,.lr.vazio .lrfoot,.lr.vazio .lrbmgrp{display:none}
+  .lrbmgrp{position:relative;z-index:5;flex:0 0 auto;display:inline-flex}
+  .lrbmir b{color:var(--lime);font-weight:700;margin-left:5px}.lrbmir:hover b{color:inherit}
+  .lrbmmenu{position:absolute;top:calc(100% + 8px);right:0;width:310px;max-width:calc(100vw - 20px);max-height:60vh;overflow:auto;box-sizing:border-box;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.6);display:none;flex-direction:column;gap:2px}
+  .lrbmmenu.on{display:flex}
+  .lrbmmenu button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#d9d9dc;font-family:inherit;font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;cursor:pointer}
+  .lrbmmenu button:hover,.lrbmmenu button:focus-visible{background:var(--panel3);color:var(--txt)}
+  .lrbmmenu button b{color:var(--lime);font-variant-numeric:tabular-nums;margin-right:7px}
   .lrptlab{flex:0 0 auto;display:none;align-items:center;height:34px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line2);border-radius:9px;background:var(--panel2);color:var(--mut);font-size:12.5px;font-weight:600;white-space:nowrap;cursor:default}
   .lr.ptlivro .lrptlab{display:inline-flex}.lr.vazio .lrptlab{display:none}
   .lr.decidindo .lrseg,.lr.decidindo .lrptlab{visibility:hidden}  /* ate saber o idioma do livro: nem seletor nem etiqueta, pra nao piscar */
@@ -372,6 +379,7 @@
   .mkvazio{font-size:13.5px;color:var(--mut);line-height:1.6}
   @media(max-width:820px){
     .lrfs{display:none}
+    .lrbmtx{display:none}
     .lrtop{padding:8px 10px;gap:7px}.lrseg button{padding:6px 8px;font-size:12px}.lrptlab{padding:0 9px;font-size:11.5px}
     .lrflow{padding:22px 20px 100px}
     #lrsentTop{min-height:54px}
@@ -1028,13 +1036,14 @@ function lrMonta(){
       <span class="lrptlab" id="lrptlab" title="Este arquivo já é a edição em português: não há original em inglês para alternar">livro em português</span>
       <button class="lrb lrfs" onclick="lrFonte(-1)" title="Letra menor" aria-label="Letra menor">A−</button>
       <button class="lrb lrfs" onclick="lrFonte(1)" title="Letra maior" aria-label="Letra maior">A+</button>
+      <span class="lrbmgrp" id="lrbmgrp" style="display:none"><button class="lrb lrbmir" id="lrbmir" onclick="lrBmIr(event)" title="Ir para o marcador" aria-label="Ir para o marcador" aria-haspopup="menu">↪<span class="lrbmtx"> marcador</span><b id="lrbmn"></b></button><div class="lrbmmenu" id="lrbmmenu" role="menu" aria-label="Marcadores deste livro"></div></span>
       <button class="lrb" id="lrbmbtn" onclick="lrMarcaPonto()" title="Marcar este ponto" aria-label="Marcar este ponto">🔖</button>
     </div>
     <div class="lrscroll" id="lrscroll" tabindex="-1"><div class="lrflow" id="lrflow"></div></div>
     <div class="lrfoot"><div class="lrbar" id="lrbar" onclick="lrPula(event)" title="Ir para um ponto do livro"><i><b id="lrfill" style="width:0"></b></i></div><div class="lrpct" id="lrpct"></div></div>
     <button class="lrflt lrmk" id="lrmkbtn" onmousedown="event.preventDefault()" onclick="lrMarcar()">✎ marcar</button>
     <button class="lrflt lrdes" id="lrdesbtn" onmousedown="event.preventDefault()" onclick="lrDesmarcar()">desmarcar</button>`;
-  el.onclick=lrClique;
+  el.onclick=lrClique;lrBmAtualiza();
   lrScroll().addEventListener('scroll',lrRolou,{passive:true});
   lrAplicaModo();
 }
@@ -1062,9 +1071,10 @@ function lrPinta(i){
   const el=lrBlocoEl(i);if(!el||!lrB)return;
   const {or,tr}=lrCelulas(i);
   lrPoe(el.querySelector('.lrcel.or'),or);lrPoe(el.querySelector('.lrcel.tr'),tr);
-  const r=lrRs[i],tem=lrMarcadores(lrB.hash).some(x=>x.r===r);let bm=el.querySelector('.lrbm');
+  const r=lrRs[i],mx=lrMarcadores(lrB.hash).find(x=>x.r===r),tem=!!mx;let bm=el.querySelector('.lrbm');
   if(tem&&!bm){bm=document.createElement('button');bm.className='lrbm';bm.title='Tirar o marcador';bm.setAttribute('aria-label','Tirar o marcador');bm.textContent='🔖';bm.onmousedown=e=>e.preventDefault();bm.onclick=e=>{e.stopPropagation();lrTiraMarcador(r);};el.appendChild(bm);}
   else if(!tem&&bm)bm.remove();
+  if(bm&&mx)bm.style.top=mx.f>0?'calc('+(mx.f*100).toFixed(2)+'% - .6em)':'';   // no ponto exato da marcacao (marcador antigo: comeco do bloco)
   if(lrFlashMk){const mk=el.querySelector('mark[data-mk="'+lrFlashMk+'"]');if(mk){lrFlashMk='';mk.classList.add('lrflash');setTimeout(()=>mk.classList.remove('lrflash'),2100);}}
 }
 /* a linha de leitura fica LR_OFF px abaixo do topo: e por ela que se salva, se volta, se marca e se mede a %.
@@ -1142,9 +1152,9 @@ function lrRolaAte(i,f){
   const sc=lrScroll(),el=lrBlocoEl(i);if(!sc||!el)return;
   sc.scrollTop=el.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop+(f||0)*el.offsetHeight-LR_OFF;
 }
-function lrMostraParou(i,f){
+function lrMostraParou(i,f,rot){
   const el=lrBlocoEl(i);if(!el)return;
-  const d=document.createElement('div');d.className='lrparou';d.style.top=f?(f*100).toFixed(2)+'%':'-9px';d.innerHTML='<span>você parou aqui</span>';
+  const d=document.createElement('div');d.className='lrparou';d.style.top=f?(f*100).toFixed(2)+'%':'-9px';d.innerHTML='<span>'+esc(rot||'você parou aqui')+'</span>';
   el.appendChild(d);
   setTimeout(()=>{d.classList.add('sai');setTimeout(()=>d.remove(),800);},3000);
 }
@@ -1160,6 +1170,7 @@ async function lrAbreEm(i,f,op){
   if(seq!==lrSeq)return;
   lrRolaAte(i,f);lrPronto=true;
   if(op.parou)lrMostraParou(i,f);
+  if(op.bm)lrMostraParou(i,f,'🔖 marcador');
   lrObserva();lrProgresso();
   const ps=[];for(let k=i+1;k<lrFim;k++)ps.push(lrCarregaBloco(k));
   await Promise.all(ps);
@@ -1197,9 +1208,9 @@ async function abrirLeitor(idx,alvo){
   lrRs=lrIdx[b.hash];
   if(!lrRs.length){document.getElementById('lr').classList.add('vazio');lrFlow().innerHTML='<div class="lrmsg">Este livro está sem texto inteiro no índice (PDF escaneado). Dá pra conversar com ele e ler o resumo na gaveta, mas não dá pra ler aqui.</div>';return;}
   const p=lrLeitura()[b.hash];let i=0,f=0,parou=false;
-  if(alvo&&alvo.r!=null){i=lrRs.indexOf(alvo.r);if(i<0)i=alvo.pg|0;}
+  if(alvo&&alvo.r!=null){i=lrRs.indexOf(alvo.r);if(i<0)i=alvo.pg|0;f=Math.max(0,Math.min(1,+alvo.f||0));}
   else if(p){i=Math.max(0,Math.min(p.i|0,lrRs.length-1));f=Math.max(0,Math.min(1,+p.f||0));parou=true;}
-  lrAbreEm(i,f,{parou,mk:alvo&&alvo.mk});
+  lrAbreEm(i,f,{parou,mk:alvo&&alvo.mk,bm:alvo&&alvo.bm});
 }
 function lrRolou(){
   lrSelMuda();
@@ -1219,7 +1230,7 @@ function lrSalvaPos(){
 }
 function lrIrPara(j,f,op){
   op=op||{};
-  if(j>=lrIni&&j<lrFim&&lrPag[lrRs[j]]&&lrBlocoEl(j)){if(op.mk){lrFlashMk=op.mk;lrPinta(j);}lrRolaAte(j,f);lrProgresso();lrSalvaPos();}
+  if(j>=lrIni&&j<lrFim&&lrPag[lrRs[j]]&&lrBlocoEl(j)){if(op.mk){lrFlashMk=op.mk;lrPinta(j);}lrRolaAte(j,f);lrProgresso();lrSalvaPos();if(op.bm)lrMostraParou(j,f,'🔖 marcador');}
   else lrAbreEm(j,f,op);
 }
 function lrPula(ev){
@@ -1241,10 +1252,36 @@ function lrMarcaPonto(){
   const r=lrRs[t.i],c=lrPag[r],arr=lrMarcadores(lrB.hash);
   if(arr.some(x=>x.r===r)){toast('Este ponto já tem marcador.');return;}
   const txt=c?(lrModo()==='pt'&&c.trad?c.trad:c.txt):'';
-  arr.push({id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),r,pg:t.i,n:lrRs.length,ts:Date.now(),trecho:mkNorm(txt).slice(0,80)});
-  lrSalvaMarcadores(lrB.hash,arr);lrPinta(t.i);toast('Marcador salvo');
+  arr.push({id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),r,pg:t.i,n:lrRs.length,f:Math.round(t.f*1000)/1000,ts:Date.now(),trecho:mkNorm(txt).slice(0,80)});
+  lrSalvaMarcadores(lrB.hash,arr);lrPinta(t.i);lrBmAtualiza();toast('Marcador salvo');
 }
-function lrTiraMarcador(r){if(!lrB)return;lrSalvaMarcadores(lrB.hash,lrMarcadores(lrB.hash).filter(x=>x.r!==r));const i=lrRs.indexOf(r);if(i>=0)lrPinta(i);toast('Marcador removido');}
+function lrTiraMarcador(r){if(!lrB)return;lrSalvaMarcadores(lrB.hash,lrMarcadores(lrB.hash).filter(x=>x.r!==r));const i=lrRs.indexOf(r);if(i>=0)lrPinta(i);lrBmAtualiza();toast('Marcador removido');}
+/* botao "↪ marcador" do topo: com 1 marcador pula direto; com varios abre a lista (ordem do livro). Some sem marcador. */
+function lrBmOrdenados(){return lrB?lrMarcadores(lrB.hash).slice().sort((x,y)=>((x.pg|0)-(y.pg|0))||((+x.f||0)-(+y.f||0))||(x.ts-y.ts)):[];}
+function lrBmAtualiza(){
+  const g=document.getElementById('lrbmgrp');if(!g)return;const n=lrBmOrdenados().length;
+  g.style.display=n?'':'none';const c=document.getElementById('lrbmn');if(c)c.textContent=n>1?n:'';
+  const b=document.getElementById('lrbmir');if(b){const t=n>1?'Ir para um marcador ('+n+')':'Ir para o marcador';b.title=t;b.setAttribute('aria-label',t);}
+  if(!n)lrBmFecha();else{const m=document.getElementById('lrbmmenu');if(m&&m.classList.contains('on'))lrBmLista();}
+}
+function lrBmFecha(){const m=document.getElementById('lrbmmenu');if(m)m.classList.remove('on');const b=document.getElementById('lrbmir');if(b)b.setAttribute('aria-expanded','false');}
+function lrBmLista(){
+  const m=document.getElementById('lrbmmenu');if(!m)return;const n=lrRs.length;
+  m.innerHTML=lrBmOrdenados().map(x=>{const i=lrRs.indexOf(x.r),p=lrPct(i>=0?i:(x.pg|0),n||x.n||0);return `<button role="menuitem" data-bm="${esc(mkId(x))}" onclick="lrBmVai('${esc(mkId(x))}')"><b>${p}%</b>${esc(x.trecho||'(sem texto)')}…</button>`;}).join('');
+  m.classList.add('on');const b=document.getElementById('lrbmir');if(b)b.setAttribute('aria-expanded','true');
+}
+function lrBmIr(ev){
+  if(ev)ev.stopPropagation();if(!lrB||!lrPronto)return;
+  const arr=lrBmOrdenados();if(!arr.length)return;
+  if(arr.length===1){lrBmVai(mkId(arr[0]));return;}
+  const m=document.getElementById('lrbmmenu');if(m&&m.classList.contains('on'))lrBmFecha();else lrBmLista();
+}
+function lrBmVai(id){
+  const x=lrBmOrdenados().find(y=>mkId(y)===id);lrBmFecha();if(!x)return;
+  let i=lrRs.indexOf(x.r);if(i<0)i=Math.min(lrRs.length-1,x.pg|0);
+  lrIrPara(i,Math.max(0,Math.min(1,+x.f||0)),{bm:1});
+}
+document.addEventListener('mousedown',e=>{const m=document.getElementById('lrbmmenu');if(m&&m.classList.contains('on')&&!e.target.closest('#lrbmmenu,#lrbmir'))lrBmFecha();},true);
 let marcadoresOpen=false;
 function toggleMarcadores(){marcadoresOpen=!marcadoresOpen;const b=document.getElementById('accMarcadoresBody');const h=document.getElementById('accMarcadoresHead');if(b)b.hidden=!marcadoresOpen;if(h)h.classList.toggle('acc-open',marcadoresOpen);}
 function lrNDoLivro(h){return (lrLeitura()[h]||{}).n||(lrIdx[h]||[]).length||0;}
@@ -1255,7 +1292,7 @@ function mpSecaoHTML(b){
     : `<div class="mkvazio">Nenhum marcador ainda. No leitor, aperta 🔖 pra guardar um ponto.</div>`;
   return `<div id="accMarcadores"><div class="seclab acc-h${marcadoresOpen?' acc-open':''}" id="accMarcadoresHead" onclick="toggleMarcadores()">Marcadores · ${arr.length} <span class="accarrow">▾</span></div><div class="acc-body" id="accMarcadoresBody"${marcadoresOpen?'':' hidden'}>${body}</div></div>`;
 }
-function mpAbrir(id){const b=BOOKS[curBookIdx];if(!b)return;const x=lrMarcadores(b.hash).find(y=>mkId(y)===id);if(x)abrirLeitor(curBookIdx,{r:x.r,pg:x.pg});}
+function mpAbrir(id){const b=BOOKS[curBookIdx];if(!b)return;const x=lrMarcadores(b.hash).find(y=>mkId(y)===id);if(x)abrirLeitor(curBookIdx,{r:x.r,pg:x.pg,f:x.f,bm:1});}
 function mpApagar(id){const b=BOOKS[curBookIdx];if(!b)return;lrSalvaMarcadores(b.hash,lrMarcadores(b.hash).filter(y=>mkId(y)!==id));gavetaAtualiza(b.hash);}
 function lrFecha(){
   clearTimeout(lrTimerPos);if(lrPronto)lrSalvaPos();
@@ -1363,10 +1400,12 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
     e.preventDefault();e.stopPropagation();
     const d=document.getElementById('lrdesbtn'),m=document.getElementById('lrmkbtn');
+    const bmm=document.getElementById('lrbmmenu');if(bmm&&bmm.classList.contains('on')){lrBmFecha();return;}   // Esc fecha a lista de marcadores antes do leitor
     if(d&&d.classList.contains('on')){lrFlutFecha();return;}               // Esc fecha o botao antes do leitor
     if(m&&m.classList.contains('on')){const s=getSelection();if(s)s.removeAllRanges();lrFlutFecha();return;}
     lrFecha();return;
   }
+  if(e.target&&e.target.closest&&e.target.closest('#lrbmmenu'))return;   // na lista de marcadores, teclas sao da lista
   // setas e espaco rolam o livro mesmo com o foco num botao do topo
   const sc=lrScroll();if(!sc||e.target===sc||e.metaKey||e.ctrlKey||e.altKey)return;
   const h=sc.clientHeight*.9;let d=0;
