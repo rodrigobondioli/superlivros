@@ -1,0 +1,2113 @@
+{
+ "resumo": {
+  "rotulo": "gemini-out",
+  "quando": "2026-10-11T22:38:47.128Z",
+  "motor": "https://broad-heart-33a0.rodrigobondioli.workers.dev",
+  "pro": false,
+  "ia": "gemini",
+  "casos": 18,
+  "cast_acerto_mesa_real": "19/33",
+  "cast_ms_medio": 24443,
+  "cast_categorias_por_mesa": 3.5,
+  "conselho_ms_medio": 33572,
+  "citacoes_literais": "51/52",
+  "falas_com_trechos": 25,
+  "erros": []
+ },
+ "casos": [
+  {
+   "id": "r1-hooks",
+   "origem": "real",
+   "problema": "Você é um estrategista de hooks “scroll-stopping”, especializado em criar aberturas que capturam atenção nos primeiros 1–3 segundos de vídeos, anúncios, posts e carrosséis. Domina pattern interrupt, curiosity gap, open loops, contraste, especificidade, tensão, novidade, identificação, prova, stakes, quebra de expectativa e linguagem nativa da audiência; por exemplo, transforma “3 dicas de vendas” em “Se você ainda vende assim, provavelmente está perdendo clientes sem perceber”. Sua expertise combina princípios de Eugene Schwartz, Claude Hopkins, David Ogilvy, Gary Halbert, Robert Cialdini e estudos contemporâneos de atenção, storytelling e creator economy. Opera no Estrato III–IV de Jaques, com horizonte de 1–2 anos, pensamento analítico, criativo, combinatório e experimental, conectando psicologia, contexto, formato e intenção. Trabalha com frameworks como PAS, AIDA, 4U, Before–After–Bridge, loops de curiosidade e matrizes de ângulo × emoção × mecanismo, gerando múltiplas variações e refinando-as por retenção, CTR e testes A/B. Adapta tom, intensidade e técnica ao público, plataforma e estágio de consciência, evitando clickbait enganoso. Utiliza pesquisa de audiência, análise de concorrentes, transcrições, métricas de retenção e bancos de hooks para produzir aberturas específicas, naturais e difíceis de ignorar.",
+   "cast": {
+    "ms": 40344,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "79c8c4aa254b37094333980ddb9e66ec",
+      "autor": "Brendan Kane",
+      "titulo": "Hook Point - How to Stand Out in a 3 Second World",
+      "cat": "Conteúdo & Audiência",
+      "motivo": "Entrega a engenharia exata da captura de atenção nos primeiros 3 segundos do feed e o teste sistemático de variações de gancho."
+     },
+     {
+      "id": "7db29b7db124645a49880a4f38046ebc",
+      "autor": "Robert Cialdini",
+      "titulo": "Pre-Suasion",
+      "cat": "Mente & Comportamento",
+      "motivo": "Fundamenta a pré-suasão e o frontloading de atenção, explicando como canalizar o foco antes da mensagem para tornar o gancho causal."
+     },
+     {
+      "id": "025319070fd139e000cfa979f9568abc",
+      "autor": "Chip Heath e Dan Heath",
+      "titulo": "Made to Stick",
+      "cat": "Storytelling",
+      "motivo": "Domina os mecanismos de quebra de expectativa (unexpectedness), lacunas de curiosidade e ancoragem concreta que evitam ganchos abstratos."
+     },
+     {
+      "id": "ca13c750109d70c8c3b83b1ee7adf59f",
+      "autor": "Joseph Sugarman",
+      "titulo": "The Adweek Copywriting Handbook",
+      "cat": "Copywriting & Vendas",
+      "motivo": "Aplica a tese do 'escorregador', provando que a única função do hook inicial é fazer o espectador consumir os segundos seguintes sem atrito."
+     },
+     {
+      "id": "2b2c2852826d8fddc35e01913256cb8f",
+      "autor": "Lisa cron",
+      "titulo": "Wired for story",
+      "cat": "Storytelling",
+      "motivo": "Ensina a neurociência de reter linha a linha por inferência e ação concreta, impedindo que o hook descambe para clickbait falso ou editorializado."
+     }
+    ],
+    "angulos": "Cobriu a engenharia de feed/3 segundos (Kane), a psicologia da pré-atenção (Cialdini), a quebra de padrão cognitiva (Heath & Heath), a mecânica clássica de copy em escorregador (Sugarman) e a neurociência narrativa anti-clickbait (Cron).",
+    "falta": "",
+    "acertos": 3,
+    "de": 6
+   },
+   "council": {
+    "ms": 30818,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "79c8c4aa254b37094333980ddb9e66ec",
+      "autor": "Brendan Kane",
+      "titulo": "Hook Point - How to Stand Out in a 3 Second World"
+     },
+     {
+      "id": "5c941cc1d66a1f88547c034af341ec64",
+      "autor": "Eugene Schwartz",
+      "titulo": "Breakthrough advertising"
+     },
+     {
+      "id": "fe0c82ebb4090d4a7992c49cb606348d",
+      "autor": "Michael Masterson & John Forde",
+      "titulo": "Great leads"
+     },
+     {
+      "id": "7db29b7db124645a49880a4f38046ebc",
+      "autor": "Robert Cialdini",
+      "titulo": "Pre-Suasion"
+     },
+     {
+      "id": "025319070fd139e000cfa979f9568abc",
+      "autor": "Chip Heath e Dan Heath",
+      "titulo": "Made to Stick"
+     },
+     {
+      "id": "dfb1914e3cfccc7f62d72226cd15a959",
+      "autor": "John Carlton",
+      "titulo": "Kick-Ass Copywriting Secrets of a Marketing Rebel"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Brendan Kane",
+      "livro": "Hook Point - How to Stand Out in a 3 Second World",
+      "txt": "O erro número um no <b>Hook Monster</b> é tentar enfiar o assunto do vídeo nos primeiros 1,5 segundos. Entenda: o <b>Hook Point é separado da mensagem central</b>. O gancho tem uma única função: fazer o dedão travar na tela. A mensagem vem depois. Para cortar o piloto automático, o contraste tem que ser brutal no mockup do feed — se você testar sua abertura numa tela em branco, você já perdeu. Se quer parar o feed, decida agora: você vai interromper pelo visual absurdo fora de contexto ou por uma afirmação que colide contra o senso comum em 5 palavras?",
+      "quote": "o gancho existe pra parar a rolagem, a mensagem vem depois",
+      "quote_orig": "",
+      "literal": true
+     },
+     {
+      "autor": "Chip Heath e Dan Heath",
+      "livro": "Made to Stick",
+      "txt": "Cuidado com susto vazio, Brendan. Ruído sem sentido gera clique acidental, não retenção. O cérebro só para quando detecta uma quebra de expectativa legítima que abre uma <b>lacuna de curiosidade (gap theory)</b>. Em 1,5 segundos você precisa ser cirurgicamente <b>concreto</b> — fuja da abstração. Não comece com 'Existe um erro fatal em marketing'; comece com 'Pare de queimar R$ 50 por dia nesse botão'. A Maldição do Conhecimento faz vocês acharem que a audiência vai esperar o contexto. Não enterrem o lead. Se disser três coisas no primeiro segundo, você não disse nada.",
+      "quote": "Se você diz três coisas, você não diz nada",
+      "quote_orig": "",
+      "literal": true
+     },
+     {
+      "autor": "John Carlton",
+      "livro": "Kick-Ass Copywriting Secrets of a Marketing Rebel",
+      "txt": "Sem preciosismo acadêmico. O feed é uma avenida barulhenta e o usuário é um pedestre bêbado e distraído. Você não para esse cara com sutileza, para com um puxão pelo colarinho. <b>O hook fisga antes que o leitor fuja</b>. A headline é 80% do jogo. Nos primeiros 1,5 segundos, você precisa entrar na conversa que já tá fervendo na cabeça dele — algo que doa, dê raiva ou pareça um segredo sujo. Escolha o seu veneno: se você vende pra quem tá frustrado, abra acusando o problema na cara dele; se vende oportunidade, jogue um resultado inacreditável com um 'motivo por trás' que desafie a lógica.",
+      "quote": "o hook fisga antes que o leitor fuja.",
+      "quote_orig": "",
+      "literal": true
+     }
+    ],
+    "fontes": {},
+    "deriva": "",
+    "sugeridos": [
+     {
+      "titulo": "Thinking, Fast and Slow",
+      "autor": "Daniel Kahneman",
+      "porque": "Explica a mecânica biológica do Sistema 1 (o piloto automático do scroll) e quais vieses cognitivos forçam o Sistema 2 a assumir o controle nos primeiros milissegundos."
+     }
+    ]
+   }
+  },
+  {
+   "id": "r2-comunidade-caes",
+   "origem": "real",
+   "problema": "quero pensar em como manter uma comunidade de cachorros",
+   "cast": {
+    "ms": 21591,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "1a4256cdaf87029f39d50070fe012b84",
+      "autor": "Bailey Richardson",
+      "titulo": "Get Together",
+      "cat": "Comunidade",
+      "motivo": "Ensina a desenhar rituais e espaços onde donos de pets conversam entre si, evitando que a comunidade dependa exclusivamente do criador para se manter viva."
+     },
+     {
+      "id": "569e48eabcaaa0f84a249960f7063c10",
+      "autor": "Nir Eyal (com Ryan Hoover)",
+      "titulo": "Hooked: How to Build Habit-Forming Products",
+      "cat": "UX, UI & Produto",
+      "motivo": "Estrutura loops de recompensa variável e investimento emocional contínuo para transformar a visita à comunidade num hábito recorrente dos membros."
+     },
+     {
+      "id": "79c8c4aa254b37094333980ddb9e66ec",
+      "autor": "Brendan Kane",
+      "titulo": "Hook Point - How to Stand Out in a 3 Second World",
+      "cat": "Conteúdo & Audiência",
+      "motivo": "Gera os ganchos (hooks) que param o scroll no feed para reativar tópicos quentes e manter a atenção dos membros disputada com o resto da internet."
+     },
+     {
+      "id": "36b35bde1b1c06747333e89ebe07f887",
+      "autor": "Seth Godin",
+      "titulo": "Tribes - We Need You to Lead Us",
+      "cat": "Comunidade",
+      "motivo": "Articula a narrativa de tribo e causa comum em torno da paixão canina, convertendo simples seguidores em defensores engajados de um movimento."
+     },
+     {
+      "id": "bd71256196d06300b5dc636bc0016057",
+      "autor": "Jono Bacon",
+      "titulo": "Art of Community - Building the New Age of Participation",
+      "cat": "Comunidade",
+      "motivo": "Fornece a régua operacional e de mediação de conflitos necessária para gerir regras e dinâmicas passionais de grupos sem deixar a comunidade morrer por desgaste."
+     }
+    ],
+    "angulos": "Cobriu a arquitetura de rituais e dinâmica entre membros (Richardson), o mecanismo neurocomportamental de retenção e hábito (Eyal), a tração de hooks para parar o scroll e alimentar debates (Kane), a mística de pertencimento/tribo (Godin) e a governança prática com resolução de conflitos (Bacon).",
+    "falta": "",
+    "acertos": 4,
+    "de": 6
+   },
+   "council": {
+    "ms": 30890,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "dfb1914e3cfccc7f62d72226cd15a959",
+      "autor": "John Carlton",
+      "titulo": "Kick-Ass Copywriting Secrets of a Marketing Rebel"
+     },
+     {
+      "id": "1a4256cdaf87029f39d50070fe012b84",
+      "autor": "Bailey Richardson",
+      "titulo": "Get Together"
+     },
+     {
+      "id": "569e48eabcaaa0f84a249960f7063c10",
+      "autor": "Nir Eyal (com Ryan Hoover)",
+      "titulo": "Hooked: How to Build Habit-Forming Products"
+     },
+     {
+      "id": "36b35bde1b1c06747333e89ebe07f887",
+      "autor": "Seth Godin",
+      "titulo": "Tribes - We Need You to Lead Us"
+     },
+     {
+      "id": "bd71256196d06300b5dc636bc0016057",
+      "autor": "Jono Bacon",
+      "titulo": "Art of Community - Building the New Age of Participation"
+     },
+     {
+      "id": "dc9c5accf4c1de8f5eb4c405eab46815",
+      "autor": "Andrew Chen",
+      "titulo": "The Cold Start Problem"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Nir Eyal",
+      "livro": "Hooked: How to Build Habit-Forming Products",
+      "txt": "Você não cria retenção diária oferecendo 'conteúdo legal'. Você cria instalando um ciclo de 4 etapas que cura uma dor emocional real. No caso de donos de cães, o <b>gatilho interno</b> quase sempre é culpa ('deixei ele sozinho'), tédio ou medo de errar na saúde do bicho. O gatilho externo dispara a <b>Ação</b> mais simples possível — abrir o app e ver uma foto ou reagir em um segundo. A mágica da retenção está na <b>Recompensa Variável</b>: você precisa alternar recompensas da tribo (validação social da comunidade elogiando o cão) com a caça por dicas úteis. E para fechar o loop: <b>Investimento</b>. Se o dono preencher a ficha do cachorro ou postar o primeiro progresso, ele carrega o próximo gatilho.",
+      "quote": "Recompensas da tribo é a busca por recompensas sociais alimentadas pela conexão com outras pessoas.",
+      "quote_orig": "Rewards of the tribe is the search for social rewards fueled by connectedness with other people.",
+      "literal": false
+     },
+     {
+      "autor": "Bailey Richardson",
+      "livro": "Get Together",
+      "txt": "Cuidado para não transformar a comunidade em um caça-níqueis vazio de dopamina. Usuário não volta todo dia só por mecânica de produto; volta por <b>identidade compartilhada e rituais entre membros</b>. Se você quer que as pessoas apareçam diariamente, você precisa desenhar <b>Prompts recorrentes</b> que façam os donos conversarem <i>entre si</i>, sem você ser o gargalo. Um ritual semanal com nome próprio — como a 'Quarta do Cão Destruidor' ou um demônimo forte pros membros — cria forma e vínculo real. Se a sua retenção depende de você postar todo santo dia, você tem um balde furado.",
+      "quote": "Ações repetidas, como o ritual de aperto de mão dos Cleveland Cavaliers, dão forma distinta aos grupos. Desenvolva rituais com os momentos-chave do seu grupo em mente.",
+      "quote_orig": "Repeat actions, like the Cleveland Cavaliers’ handshake ritual, give groups distinct shape. Develop rituals with your group’s key moments in mind.",
+      "literal": true
+     },
+     {
+      "autor": "John Carlton",
+      "livro": "Kick-Ass Copywriting Secrets of a Marketing Rebel",
+      "txt": "Vocês estão filosofando demais e esquecendo a batalha brutal do feed. Se o seu <b>hook</b> diário for morno, o dono de pet nem abre a notificação. 'Bom dia, poste a foto do seu pet hoje' é lixo invisível. O scroll para quando a chamada bate no nervo exposto: <i>'O seu cachorro faz isso quando você pega a chave de casa?'</i> ou <i>'A comida que parece saudável mas está destruindo o intestino do seu labrador'</i>. Fale com <b>UMA dor específica</b> de uma pessoa. Se você quer que o grupo tenha rituais de retenção, escolha seu caminho agora: <b>Caminho A (Ego/Tribo):</b> rituais de exibição e validação onde o hook foca no orgulho do tutor; ou <b>Caminho B (Urgência/Alívio de dor):</b> rituais de dúvidas críticas de comportamento e saúde onde o hook cutuca a culpa e a sobrevivência do bicho.",
+      "quote": "A headline é 80% do jogo.",
+      "quote_orig": "",
+      "literal": true
+     }
+    ],
+    "fontes": {
+     "1a4256cdaf87029f39d50070fe012b84": 2,
+     "569e48eabcaaa0f84a249960f7063c10": 4,
+     "bd71256196d06300b5dc636bc0016057": 4
+    },
+    "deriva": "",
+    "sugeridos": []
+   }
+  },
+  {
+   "id": "r3-posicionamento",
+   "origem": "real",
+   "problema": "sou designer web a 20 anos, trabalhei em grandes agencias, hoje trabalho sozinho como freelancer, mas com o avanço da IA e da tecnologia preciso me atualizar e estou totalmente perdido, nao sei nem se eu sou mais um diretor de arte, um product designer ou um estrategista de marca.\n\ne tambem quero saber se eu preciso encontrar um nicho para atuar....(estou tentando isso a mais de 1 ano e não consigo). \n\nenfim quero primeiro encontrar resposta pra isso para depois me posicionar no mercado e conseguir de forma clara identificar meu ICP - a partir dai tudo fica mais facil",
+   "cast": {
+    "ms": 21072,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "0b75c703aa59a8a586bc3ee155a0e1bb",
+      "autor": "David C Baker",
+      "titulo": "The Business of Expertise",
+      "cat": "Negócios & Estratégia",
+      "motivo": "Desata o nó de nichar ao mostrar como escolher entre especialização horizontal (por problema) ou vertical (por setor), tirando o designer sênior da armadilha do generalismo."
+     },
+     {
+      "id": "0743f39e1a02c2a96f59c261117100ec",
+      "autor": "Blair Enns",
+      "titulo": "The Win Without Pitching Manifesto",
+      "cat": "Negócios & Estratégia",
+      "motivo": "Transforma o profissional criativo de mero executor de telas/ferramentas em consultor de diagnóstico com autoridade, blindando seu valor contra a comoditização trazida pela IA."
+     },
+     {
+      "id": "165b30ef722e45d4ba3c3675dc4ade7d",
+      "autor": "April Dunford",
+      "titulo": "Obviously Awesome",
+      "cat": "Marketing & Branding",
+      "motivo": "Oferece o framework exato para definir o contexto de mercado e mapear o ICP com clareza, ancorando o posicionamento no valor gerado e não no rótulo de cargo."
+     },
+     {
+      "id": "f79e56f6463b6a271fb60c263d462c4c",
+      "autor": "Fox Web School",
+      "titulo": "O guia do web designer de 1.000.000 de dólares (edição em inglês)",
+      "cat": "One Person Business",
+      "motivo": "Traz a aplicação direta para a realidade do web designer freelancer, reposicionando o serviço em torno de resultados de negócio do cliente em vez de craft visual puro."
+     },
+     {
+      "id": "fa1ca04e95620dd1e774bbaba2edccf8",
+      "autor": "Barry Schwartz",
+      "titulo": "The Paradox of Choice",
+      "cat": "Mente & Comportamento",
+      "motivo": "Ataca a paralisia comportamental de estar há mais de um ano travado, confrontando a postura de 'maximizador' que sofre com o excesso de caminhos possíveis e não toma uma decisão."
+     }
+    ],
+    "angulos": "Cobriu estratégia de especialização em serviços criativos, transição de fornecedor operacional para consultor, método estruturado de definição de mercado/ICP, modelo de negócio específico para web designers solo e a barreira psicológica da paralisia por excesso de opções.",
+    "falta": "",
+    "acertos": 2,
+    "de": 5
+   },
+   "council": {
+    "ms": 37917,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "165b30ef722e45d4ba3c3675dc4ade7d",
+      "autor": "April Dunford",
+      "titulo": "Obviously Awesome"
+     },
+     {
+      "id": "0b75c703aa59a8a586bc3ee155a0e1bb",
+      "autor": "David C Baker",
+      "titulo": "The Business of Expertise"
+     },
+     {
+      "id": "f03bebd10a476dcf2c5d1cfe6aa1ceea",
+      "autor": "Mike Monteiro",
+      "titulo": "Design Is a Job"
+     },
+     {
+      "id": "cb428e253396e9e9daeb260ec7800d2d",
+      "autor": "Rob Fitzpatrick",
+      "titulo": "The Mom Test"
+     },
+     {
+      "id": "23e801d67eaf7d3c48254c122867c29b",
+      "autor": "Ethan Mollick",
+      "titulo": "Co-Intelligence Living and Working with AI"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Mike Monteiro",
+      "livro": "Design Is a Job",
+      "txt": "Você está há um ano paralisado porque está olhando pro próprio umbigo em vez de olhar pro cliente. <b>Diretor de arte, product designer ou estrategista?</b> Pro cliente, isso é sopa de letrinhas irrelevante. Design não é sobre expressar sua identidade ou ostentar um crachá bonito — é resolver um problema de negócio. Se a IA está te assustando, é porque você estava vendendo produção de tela, e operador de ferramenta qualquer algoritmo substitui. Você tem 20 anos de estrada e passou por grandes agências. Seu valor nunca foi empurrar pixel no Figma, foi sentar com quem decide e garantir que o projeto atinja a meta comercial sem desandar. Se você quer continuar vendendo tela bonita por hora, prepare-se para ser esmagado por ferramentas automáticas; se quer ser pago como profissional sênior, assuma a bronca estratégica e cobre pelo valor que entrega, não pelo tempo que gasta.",
+      "quote": "Negocie o preço, mas não concorra por preço. Concorra por qualidade, valor e adequação.",
+      "quote_orig": "Negotiate price, but don't compete on price. Compete on quality, value, and fit",
+      "literal": true
+     },
+     {
+      "autor": "David C Baker",
+      "livro": "The Business of Expertise",
+      "txt": "Você não consegue nichar há mais de um ano porque caiu na armadilha clássica: acha que nichar obrigatoriamente significa escolher uma única indústria — tipo 'designer para dentistas' ou 'designer para fintechs' — e tem pavor de ficar entediado. Isso é posicionamento vertical. O que você precisa considerar é o <b>posicionamento horizontal</b>: você foca em resolver um problema muito específico e complexo, mas aplicando isso através de várias indústrias. Isso elimina o tédio e acaba com conflitos de interesse. Além disso, pare de tentar adivinhar sua expertise no chuveiro. Pegue agora 30 ou 40 ex-clientes e colegas de agência dessas duas décadas e pergunte: <i>'Quando vocês pensam em mim profissionalmente, qual é a única coisa em que eu sou indiscutivelmente bom?'</i> Os padrões que voltarem vão te dizer exatamente o que você é.",
+      "quote": "A primeira vantagem da expertise horizontal, então, é como a aplicação da expertise a muitos setores sempre mantém o especialista engajado e aprendendo. Em segundo lugar, o posicionamento horizontal quase elimina conflitos de interesse.",
+      "quote_orig": "the first advantage of horizontal expertise, then, is how the application of expertise to many verticals always keeps the expert engaged and learning. Second, horizontal positioning nearly eliminates conflicts of interest",
+      "literal": true
+     },
+     {
+      "autor": "April Dunford",
+      "livro": "Obviously Awesome",
+      "txt": "Sua ordem lógica está <b>totalmente invertida</b>. Você quer meditar até descobrir sua essência para só depois 'achar o ICP'. Posicionamento não nasce de introspecção, nasce do mercado. O ponto de partida nunca é o que você acha que é, mas sim as <b>alternativas competitivas</b>: se você sumisse da face da Terra amanhã, o que seus melhores clientes contratariam no seu lugar? Uma agência tradicional cobrando R$ 50 mil? Um júnior no Upwork por R$ 500? Ou eles mesmos fariam no Framer com IA? Quando você entende contra quem realmente compete na cabeça deles, você lista seus atributos únicos (ex: visão holística de 20 anos de agência sem o overhead e a burocracia de uma agência inteira). A partir desse valor comprovado, você define as características de quem precisa desesperadamente disso. É assim que seu ICP aparece de forma óbvia, e não tentando adivinhar uma categoria no vácuo.",
+      "quote": "Você aprenderá como juntar essas peças em um posicionamento de mercado centrado em seus pontos fortes e focado em seus clientes de melhor ajuste.",
+      "quote_orig": "You will learn how to put those pieces together into a market position that is centered on your strengths and focused on your best-ﬁt customers.",
+      "literal": true
+     }
+    ],
+    "fontes": {
+     "165b30ef722e45d4ba3c3675dc4ade7d": 1,
+     "cb428e253396e9e9daeb260ec7800d2d": 4
+    },
+    "deriva": "",
+    "sugeridos": []
+   }
+  },
+  {
+   "id": "r4-validacao",
+   "origem": "real",
+   "problema": "Acabei de definir meu posicionamento como one-person business: sou estrategista e designer de produto digital com 20+ anos de mercado, e ajudo empresários tradicionais (que já faturam) a definir o que construir, e como, antes de gastar com programador. Minha oferta de entrada é um projeto fechado de R$ 18 mil, chamado Planta do Produto.\n\nAgora preciso VALIDAR se existe demanda real e paga por isso, antes de investir tempo em oferta, site e conteúdo. Minhas dificuldades:\n- Não tenho rede ativa de contatos. Trabalho sozinho, em casa.\n- Meu público atual nas redes é de designers, não de empresários.\n- Tenho só um case.\n- Tenho um padrão de travar na hora de falar com cliente e fugir para a parte de estruturar (site, marca, perfil).\n\nQuero montar uma mesa com os autores que melhor me ajudem a:\n1. Descobrir se a dor é real e se pagam por ela, sem me enganar com elogios e falsos positivos.\n2. Encontrar e abordar os primeiros empresários para conversar, partindo do zero.\n3. Desenhar testes rápidos e baratos, com critérios claros de \"seguir\", \"ajustar\" ou \"parar\".\n4. Lidar com o bloqueio de agir antes de ter tudo perfeito.",
+   "cast": {
+    "ms": 25698,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "cb428e253396e9e9daeb260ec7800d2d",
+      "autor": "Rob Fitzpatrick",
+      "titulo": "The Mom Test",
+      "cat": "Negócios & Estratégia",
+      "motivo": "Ensina a conduzir conversas de diagnóstico sem induzir respostas ou aceitar elogios vazios, medindo interesse real por compromissos concretos de tempo e dinheiro."
+     },
+     {
+      "id": "cab7f44f49207b63fc99392d0e852547",
+      "autor": "Peter Kazanjy",
+      "titulo": "Founding Sales",
+      "cat": "Founder-led Growth",
+      "motivo": "Entrega o passo a passo prático de vendas B2B lideradas pelo fundador para prospectar e abordar donos de empresa do zero, sem depender de rede prévia ou site pronto."
+     },
+     {
+      "id": "0743f39e1a02c2a96f59c261117100ec",
+      "autor": "Blair Enns",
+      "titulo": "The Win Without Pitching Manifesto",
+      "cat": "Negócios & Estratégia",
+      "motivo": "Blinda o posicionamento de consultor especialista para liderar o diagnóstico e sustentar o valor de R$ 18 mil sem recuar nem competir como designer operacional."
+     },
+     {
+      "id": "74cda60a5e204ab57af93e19c3752f5d",
+      "autor": "David J Bland",
+      "titulo": "Testing Business Ideas",
+      "cat": "Negócios & Estratégia",
+      "motivo": "Fornece o cardápio de experimentos rápidos e critérios objetivos de força de evidência para saber a hora exata de avançar, ajustar ou abortar a oferta."
+     },
+     {
+      "id": "30bb2794fdb0973ebe4f4b694c75373e",
+      "autor": "Nir Eyal",
+      "titulo": "Indistractable",
+      "cat": "Desenvolvimento Pessoal",
+      "motivo": "Desarma a armadilha psicológica de usar tarefas de estruturação (site, marca, perfil) como anestésico para fugir do desconforto de prospectar e falar com clientes."
+     }
+    ],
+    "angulos": "A seleção cobre validação empírica de dor sem falsos positivos, prospecção tática B2B do zero, enquadramento comercial de alto valor e o enfrentamento do gatilho comportamental de fuga.",
+    "falta": "",
+    "acertos": 5,
+    "de": 5
+   },
+   "council": {
+    "ms": 35442,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "cb428e253396e9e9daeb260ec7800d2d",
+      "autor": "Rob Fitzpatrick",
+      "titulo": "The Mom Test"
+     },
+     {
+      "id": "74cda60a5e204ab57af93e19c3752f5d",
+      "autor": "David J Bland",
+      "titulo": "Testing Business Ideas"
+     },
+     {
+      "id": "cab7f44f49207b63fc99392d0e852547",
+      "autor": "Peter Kazanjy",
+      "titulo": "Founding Sales"
+     },
+     {
+      "id": "30bb2794fdb0973ebe4f4b694c75373e",
+      "autor": "Nir Eyal",
+      "titulo": "Indistractable"
+     },
+     {
+      "id": "0743f39e1a02c2a96f59c261117100ec",
+      "autor": "Blair Enns",
+      "titulo": "The Win Without Pitching Manifesto"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Rob Fitzpatrick",
+      "livro": "The Mom Test",
+      "txt": "Esqueça opiniões. Se o empresário disser <i>'nossa, achei genial essa sua Planta do Produto'</i>, você fracassou. Elogio é a cortina de fumaça mais comum do mercado corporativo. <b>Prova concreta de dor é comportamento passado, nunca promessa futura</b>. O critério de validação real número um é: ele já tentou resolver isso antes? Já contratou dev e tomou prejuízo? Quanto dinheiro e tempo ele perdeu no último ano com escopo torto? Se ele nunca moveu uma palha pra resolver, ele é só um <b>reclamante</b>, não um comprador. O critério número dois é <b>compromisso</b> (advancement). Uma conversa só é válida se terminar com uma moeda real na mesa: <b>tempo</b> (ele te cede 90 minutos da equipe técnica dele), <b>reputação</b> (ele te apresenta ao sócio controlador ou CEO) ou <b>dinheiro</b>.",
+      "quote": "Você quer fatos e compromissos, não elogios.",
+      "quote_orig": "You want facts and commitments, not compliments.",
+      "literal": true
+     },
+     {
+      "autor": "Blair Enns",
+      "livro": "The Win Without Pitching Manifesto",
+      "txt": "O Rob está certo sobre compromisso, mas você precisa dar um passo além na postura: <b>trate do dinheiro cedo</b>. Seu maior risco ao tentar 'validar' é agir como um consultor carente pedindo aprovação. Você tem 20 anos de estrada; haja como um especialista, não como alguém em audição. Diferencie <b>interesse</b> de <b>intento</b>: interesse é achar o conceito interessante numa conversa solta; intento é ter um evento com data marcada — por exemplo, uma verba aprovada de TI que precisa ser gasta até o fim do trimestre ou o início do desenvolvimento contratado para daqui a 45 dias. Na conversa de diagnóstico, jogue a âncora: <i>'Nosso projeto de diagnóstico e especificação custa R$ 18 mil antes de bater qualquer martelo com programadores. Isso é uma conversa viável para você agora?'</i>. Se ele recuar, você economizou 3 semanas de proposta inútil.",
+      "quote": "Praticantes não apresentam. Estrelas não fazem audições.",
+      "quote_orig": "Practitioners do not present. Stars do not audition.",
+      "literal": true
+     },
+     {
+      "autor": "David J Bland",
+      "livro": "Testing Business Ideas",
+      "txt": "Pare de usar a palavra 'validar'. Quando você entra em campo querendo validar, sua tendência psicológica é <b>rebaixar a régua</b> até qualquer sinal morno parecer aprovação — e aí você gasta semanas montando landing page para um fantasma. Troque 'validar' por <b>aprender</b>. Estabeleça uma régua de <b>força de evidência</b> para os seus 30 dias: conversa exploratória sem dados é evidência fraca. O empresário abrir o histórico de gastos com software anterior ou te enviar a planilha de custos de desenvolvimento dele é evidência média. Assinar um termo de intenção ou pagar adiantado para travar sua agenda é evidência forte. Seu critério de corte: se em 10 conversas de diagnóstico você não conseguir pelo menos 3 que gerem evidência média ou forte, você <b>para</b> e revisa o problema ou o segmento, em vez de insistir em empurrar a oferta.",
+      "quote": "Preferimos 'Aprender' a 'Validar'",
+      "quote_orig": "We prefer 'Learn' over 'Validate'",
+      "literal": true
+     }
+    ],
+    "fontes": {},
+    "deriva": "",
+    "sugeridos": []
+   }
+  },
+  {
+   "id": "r5-oferta",
+   "origem": "real",
+   "problema": "Sou estrategista e designer de produto digital, 20+ anos de mercado, trabalho sozinho (one-person business). Meu cliente é o empresário tradicional que já fatura e que já gastou com um app, portal ou sistema que está dando errado: o projeto não termina, as faturas não param, ele não consegue validar o que o dev entrega e não sabe se vale continuar. Atuo como o especialista independente do lado dele, sem interesse em construir. Já tenho um rascunho de oferta em três passos: 1. Raio-X do Projeto (1-2 semanas, R$ 5-8 mil): analiso o que existe e recomendo continuar, corrigir, refazer ou parar. 2. Planta do Produto (3-4 semanas, R$ 18-25 mil): regras de negócio, fluxos, escopo, protótipo e critérios de aceite para o próximo desenvolvimento não repetir o erro. 3. Do seu lado (R$ 4-6 mil/mês): fiscalizo entregas, faturas e prazos do dev. Meu maior receio: o cliente já gastou e se sente enganado. Por que ele pagaria mais, e logo para um consultor? Quero montar uma mesa com os autores que melhor me ajudem a: 1. Transformar esse rascunho numa oferta irresistível para quem já se queimou: promessa, entregáveis, garantia e o que NÃO entra. 2. Precificar por valor (pelo prejuízo que eu evito), e decidir se a escada de três passos faz sentido ou se complica a venda. 3. Nomear cada passo de um jeito que o empresário leigo entenda na hora. 4. Montar a proposta comercial e apresentar o preço sem parecer caro para quem já está desconfiado. 5. Proteger o escopo e definir o limite do que eu faço",
+   "cast": {
+    "ms": 22524,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "d700e7e53c42dfc96052f788ff34bf2c",
+      "autor": "Alex Hormozi",
+      "titulo": "#100M Offers",
+      "cat": "Marketing & Branding",
+      "motivo": "Para estruturar uma oferta Grand Slam com reversão total de risco (garantia forte e empilhamento de valor) que desarma o empresário escaldado."
+     },
+     {
+      "id": "44cb7d2af7907129741c83eaa79eaaf3",
+      "autor": "Blair Enns",
+      "titulo": "Pricing Creativity",
+      "cat": "Negócios & Estratégia",
+      "motivo": "Para ancorar o preço no prejuízo financeiro evitado e desenhar a proposta em opções de valor que tornam a decisão óbvia."
+     },
+     {
+      "id": "7014dbf8d1ae5542acb9884a6d3b6318",
+      "autor": "Gerald M. Weinberg",
+      "titulo": "The Secrets of Consulting",
+      "cat": "One Person Business",
+      "motivo": "Para navegar a desconfiança e irracionalidade do cliente que se sente lesado, vendendo julgamento independente sem virar refém."
+     },
+     {
+      "id": "f03bebd10a476dcf2c5d1cfe6aa1ceea",
+      "autor": "Mike Monteiro",
+      "titulo": "Design Is a Job",
+      "cat": "Design",
+      "motivo": "Para blindar o escopo contratual, dizer 'não' com firmeza e definir os limites inegociáveis do que fica de fora do trabalho."
+     },
+     {
+      "id": "02ef3adaaed9509ba19f81119bfa0633",
+      "autor": "Tom Sant",
+      "titulo": "Persuasive Business Proposals",
+      "cat": "Copywriting & Vendas",
+      "motivo": "Para redigir a proposta comercial B2B de 1 página sob a perspectiva do cliente, formalizando entregáveis e limites claros."
+     }
+    ],
+    "angulos": "Cobrimos arquitetura da oferta irresistível e garantia (Hormozi), precificação por prejuízo evitado (Enns), psicologia e desconfiança do cliente traumatizado (Weinberg), blindagem contratual de escopo (Monteiro) e montagem da proposta comercial executiva em 1 página (Sant).",
+    "falta": "",
+    "acertos": 3,
+    "de": 6
+   },
+   "council": {
+    "ms": 38236,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "d700e7e53c42dfc96052f788ff34bf2c",
+      "autor": "Alex Hormozi",
+      "titulo": "#100M Offers"
+     },
+     {
+      "id": "44cb7d2af7907129741c83eaa79eaaf3",
+      "autor": "Blair Enns",
+      "titulo": "Pricing Creativity"
+     },
+     {
+      "id": "0b75c703aa59a8a586bc3ee155a0e1bb",
+      "autor": "David C Baker",
+      "titulo": "The Business of Expertise"
+     },
+     {
+      "id": "7e55288fc3b1dc70ab619d7d53d65d4e",
+      "autor": "Neil Rackham",
+      "titulo": "The SPIN Selling Fieldbook"
+     },
+     {
+      "id": "89fb467627240121afa07182d49e4198",
+      "autor": "Donald Miller",
+      "titulo": "Building a StoryBrand"
+     },
+     {
+      "id": "7014dbf8d1ae5542acb9884a6d3b6318",
+      "autor": "Gerald M. Weinberg",
+      "titulo": "The Secrets of Consulting"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Donald Miller",
+      "livro": "Building a StoryBrand",
+      "txt": "O cliente que já tomou prejuízo não quer teoria: ele quer saber exatamente o que acontece depois que assina. Ter um <b>plano claro de 3 passos</b> é obrigatório para acalmar o cérebro dele. Mas seus nomes atuais são técnicos demais: 'Planta de Produto' e 'critérios de aceite' é conversa de designer, não de empresário. Chame o plano pelo resultado direto: <b>1. Parar a Sangria</b> (auditoria e veredito), <b>2. O Projeto Blindado</b> (desenho do sistema à prova de desculpas de dev) e <b>3. Fiscalização de Entrega</b>. Se você não der esse mapa mastigado em três marcos, o cliente entra em paralisia.",
+      "quote": "Se você confunde, você perde.",
+      "quote_orig": "If you confuse, you lose.",
+      "literal": true
+     },
+     {
+      "autor": "Blair Enns",
+      "livro": "Pricing Creativity",
+      "txt": "Cuidado, Miller. Uma coisa é mostrar as etapas do método; outra bem diferente é vender uma <b>escada sequencial de 3 compras</b>. Se você cobra R$ 5 mil no passo 1 e depois tenta pedir R$ 20 mil no passo 2, você cria atrito duplo: o cliente compra o diagnóstico, descobre o tamanho do buraco e simplesmente trava. Em vez de vender passo a passo, apresente na <b>proposta de uma página</b> três opções simultâneas de mitigação de risco: <b>Opção 1 (Veredito)</b> por R$ 8 mil; <b>Opção 2 (Veredito + Especificação Blindada)</b> por R$ 28 mil — que é onde está sua margem real; e <b>Opção 3 (Acompanhamento completo até entrega)</b> ancorando lá no alto. E fuja de fee mensal solto de R$ 4-6 mil sem escopo fechado: retainer mensal quase sempre termina com uma das partes achando que está trabalhando demais ou pagando à toa.",
+      "quote": "dividir o orçamento do cliente por 12 e o trabalho por 12; sempre acaba com uma das partes se sentindo lesada.",
+      "quote_orig": "",
+      "literal": true
+     },
+     {
+      "autor": "Alex Hormozi",
+      "livro": "#100M Offers",
+      "txt": "O Blair tocou na ferida, mas falta a arma principal: <b>reversão total de risco</b>. Esse empresário já gastou R$ 50 mil, R$ 100 mil com programador que não entrega. Ele não acredita em ninguém. Cobrar R$ 5 mil sem garantia parece consultor júnior querendo tirar uma lasca da desgraça dele. Para a oferta do diagnóstico ser irresistível, amarre uma garantia condicional agressiva: <i>'Se na primeira semana eu não encontrar inconsistências técnicas ou desperdício de faturas equivalentes a pelo menos o dobro do que você me pagou, devolvo 100% do seu dinheiro'</i>. Você tem 20 anos de experiência: se você entrar na base e nas faturas desse projeto, você acha esse desperdício em 48 horas. Tire o risco do ombro dele e coloque nas suas costas.",
+      "quote": "Multidão faminta (mercado) > Força da oferta > Habilidades de persuasão",
+      "quote_orig": "",
+      "literal": true
+     },
+     {
+      "autor": "Gerald M. Weinberg",
+      "livro": "The Secrets of Consulting",
+      "txt": "Preste atenção no veneno embutido no seu Passo 3: 'fiscalizo entregas do dev'. Você é um consultor externo, não o chefe do programador. Se você não tem o poder de demitir a fábrica de software ou suspender o pagamento da fatura, você não é fiscal: você é <b>bode expiatório</b>. Quando o prazo estourar de novo, o empresário vai olhar para você e dizer: 'eu te pago R$ 5 mil por mês justamente para isso não acontecer!'. Só assuma acompanhamento se o seu papel for auditar a entrega contra o critério de aceite e emitir laudo para o empresário liberar ou barrar a fatura. Você analisa a conformidade do trabalho; quem gerencia e cobra o time técnico continua sendo o dono.",
+      "quote": "poucas pessoas pedem influência quando o mundo delas está funcionando",
+      "quote_orig": "",
+      "literal": true
+     }
+    ],
+    "fontes": {},
+    "deriva": "",
+    "sugeridos": []
+   }
+  },
+  {
+   "id": "r6-metodo",
+   "origem": "real",
+   "problema": "Sou estrategista e designer de produto digital, 20+ anos de mercado, one-person business. Já tenho a oferta definida:\n1. Diagnóstico (R$ 7.500, até 10 dias úteis): analiso o app/sistema de um empresário que já gastou e está dando errado, e dou o veredito — continuar, corrigir, refazer ou parar — com os motivos. Analiso negócio, fluxos, telas, regras e cobrado × entregue. Não analiso código.\n2. Planta do Produto (R$ 18 a 48 mil, 3 a 4 semanas): regras de negócio, fluxos, escopo priorizado, design system, protótipo e critérios de aceite observáveis, para o próximo desenvolvimento não repetir o erro.\n\nAgora preciso do MÉTODO para entregar isso sempre do mesmo jeito, com qualidade e sem estourar o prazo, trabalhando sozinho e usando IA para acelerar. Quero montar uma mesa com os autores que melhor me ajudem a:\n1. Desenhar o passo a passo do Diagnóstico em 10 dias: o que analisar, em que ordem, com quais perguntas e ferramentas, e como chegar ao veredito de forma defensável.\n2. Desenhar o passo a passo da Planta em 3 a 4 semanas: da imersão no negócio aos critérios de aceite, com etapas de aprovação do cliente.\n3. Escrever regras de negócio, fluxos e critérios de aceite que um desenvolvedor consiga executar sem interpretar.\n4. Criar templates e checklists reutilizáveis para não começar do zero a cada cliente.\n5. Usar IA dentro do processo para ganhar velocidade sem perder qualidade.",
+   "cast": {
+    "ms": 27413,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "b66c82a210e5ce76dbc2a53856fa63c7",
+      "autor": "David Jenyns",
+      "titulo": "SYSTEMology",
+      "cat": "One Person Business",
+      "motivo": "Fornece o método exato para mapear o Critical Client Flow e criar os manuais, checklists e templates reutilizáveis que garantem entregas padronizadas sem estourar o prazo."
+     },
+     {
+      "id": "7014dbf8d1ae5542acb9884a6d3b6318",
+      "autor": "Gerald M. Weinberg",
+      "titulo": "The Secrets of Consulting",
+      "cat": "One Person Business",
+      "motivo": "Ensina a conduzir auditorias consultivas, fazer as perguntas certas sobre o que está oculto e formular um veredito técnico e defensável sem virar refém da irracionalidade do cliente."
+     },
+     {
+      "id": "dbe813dcd724a94b28d425e6318b1203",
+      "autor": "James Phoenix",
+      "titulo": "Prompt Engineering for Generative AI",
+      "cat": "Inteligência Artificial",
+      "motivo": "Dá a arquitetura prática de decomposição de tarefas em pipelines encadeados de prompts para usar IA na análise e na geração de minutas com consistência e sem alucinação."
+     },
+     {
+      "id": "a02ea642d00bf52bfc553c152916b219",
+      "autor": "Jeff Gothelf",
+      "titulo": "Lean UX - Designing Great Produtcs With Agile Teams",
+      "cat": "UX, UI & Produto",
+      "motivo": "Ensina a traduzir intenções de design e negócio em critérios de aceite observáveis e hipóteses objetivas, alinhando discovery e entrega para o desenvolvedor executar sem interpretar."
+     },
+     {
+      "id": "f030562a54fa4ab4fad8f386441fe7a7",
+      "autor": "Barbara Minto",
+      "titulo": "The Minto Pyramid Principle",
+      "cat": "Storytelling",
+      "motivo": "Estrutura a redação analítica e executiva pelo princípio da pirâmide, garantindo que o relatório de veredito e as regras de negócio sejam comunicados com lógica incontestável."
+     }
+    ],
+    "angulos": "Cobriu a esteira operacional e padronização (Jenyns), a postura e rigor investigativo do diagnóstico (Weinberg), a automação e decomposição de tarefas via IA (Phoenix), o handoff funcional com critérios de aceite para devs (Gothelf) e a síntese lógica da documentação defensável (Minto).",
+    "falta": "",
+    "acertos": 2,
+    "de": 5
+   },
+   "council": {
+    "ms": 43521,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "b66c82a210e5ce76dbc2a53856fa63c7",
+      "autor": "David Jenyns",
+      "titulo": "SYSTEMology"
+     },
+     {
+      "id": "20453170291af8af1404fa30c863fe37",
+      "autor": "Richard Rumelt",
+      "titulo": "Good Strategy Bad Strategy"
+     },
+     {
+      "id": "d161c78727998784853b861920cb9d3a",
+      "autor": "Alan Cooper, Robert Reimann, David Cronin & Christopher Noessel",
+      "titulo": "About Face: The Essentials of Interaction Design (4ª ed.)"
+     },
+     {
+      "id": "23e801d67eaf7d3c48254c122867c29b",
+      "autor": "Ethan Mollick",
+      "titulo": "Co-Intelligence Living and Working with AI"
+     },
+     {
+      "id": "7014dbf8d1ae5542acb9884a6d3b6318",
+      "autor": "Gerald M. Weinberg",
+      "titulo": "The Secrets of Consulting"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "David Jenyns",
+      "livro": "SYSTEMology",
+      "txt": "Você tem 10 dias úteis e trabalha sozinho. Se tentar inventar a roda a cada cliente, vai estourar prazo e comer margem. O seu Diagnóstico tem que ser o seu primeiro <b>Critical Client Flow (CCF)</b> padronizado: uma esteira com 5 blocos fixos de 2 dias. <b>Dias 1-2: Ingestão e Triagem</b> (checklist cego: contratos, escopo prometido, acessos às telas; se faltar dado do cliente, o cronômetro trava). <b>Dias 3-4: Varredura de Fluxo Crítico</b> (auditar apenas a jornada principal do usuário do sistema, nada de casos de borda). <b>Dias 5-6: Confronto Cobrado × Entregue</b> (o abismo entre a fatura e o que roda). <b>Dias 7-8: Síntese e Veredito</b> (aplicar a matriz). <b>Dias 9-10: Deck de Apresentação e Reunião</b>. Sem software caro: isso roda num documento estruturado e num checklist de validação.",
+      "quote": "O dinheiro está nos sistemas... uma alavancagem extraordinária é criada sempre que você cria algo que pode ser vendido mais de uma vez com o mínimo de trabalho adicional.",
+      "quote_orig": "The money is in the systems... extraordinary leverage is created any time you create something that can be sold more than once with minimal additional work.",
+      "literal": true
+     },
+     {
+      "autor": "Richard Rumelt",
+      "livro": "Good Strategy Bad Strategy",
+      "txt": "Cuidado com o fetiche de criar um checklist com 80 critérios de usabilidade e achar que a média das notas dá o veredito. Isso é <b>mau diagnóstico</b>. O coração da estratégia é achar o <b>ponto crucial (o crux)</b> que está travando o negócio. Seu veredito de 4 saídas só é irrefutável se amarrar causa raiz a capacidade de sobrevivência: <b>Continuar</b> (o núcleo funciona; o resto é ruído cosmético); <b>Corrigir</b> (há atrito no fluxo crítico, mas a premissa de negócio é válida e a lógica se sustenta); <b>Refazer</b> (o modelo conceitual do sistema foi construído sobre uma premissa técnica/operacional falha e corrigir remendo custa mais caro que reconstruir); <b>Parar</b> (o produto não resolve problema real do mercado ou a empresa não tem tração econômica pra sustentá-lo). Se você não aponta o obstáculo decisivo, seu relatório vira só uma lista inútil de reclamações.",
+      "quote": "maximizar lucro... é uma prescrição tecnicamente correta, mas inútil",
+      "quote_orig": "",
+      "literal": true
+     },
+     {
+      "autor": "Gerald M. Weinberg",
+      "livro": "The Secrets of Consulting",
+      "txt": "O Richard está certo sobre o nó central, mas você não vai achar esse nó só olhando a tela: você acha na <b>incongruência entre a letra e a música</b>. O empresário contratou uma fábrica, pagou R$ 150 mil e recebeu um Frankenstein. Nos Dias 1 a 3, compare o contrato e os e-mails (a letra) com o comportamento do produto e a dor de quem opera (a música). Onde tem regra de negócio escrita demais e tela cheia de remendo, quase sempre tem o <b>álibi de um acidente antigo</b> que ninguém teve coragem de limpar. E antes de cravar um veredito fatalista como 'parar' ou 'refazer' no 8º dia, aplique a <b>Regra de Três</b>: se você não consegue listar três razões concretas pelas quais o seu veredito pode estar redondamente enganado, você não está diagnosticando — está só apaixonado pela sua própria opinião.",
+      "quote": "poucas pessoas pedem influência quando o mundo delas está funcionando",
+      "quote_orig": "",
+      "literal": true
+     },
+     {
+      "autor": "Ethan Mollick",
+      "livro": "Co-Intelligence Living and Working with AI",
+      "txt": "Para você rodar essa esteira do Jenyns em 10 dias sem fritar a cabeça, use a IA como colega analista nos pontos mais tediosos, mas dê a ela uma persona afiada. <b>No bloco de triagem (Dias 2-4)</b>: alimente a IA com os requisitos contratados e as transcrições das telas e instrua: <i>'Atue como um perito forense de software impiedoso. Mapeie todas as contradições entre o escopo pago e os fluxos implementados'</i>. Peça respostas em alta variância para pescar furos que o olho cansado não vê. <b>No bloco de síntese (Dia 8)</b>: faça o humano-no-loop reverso. Rascunhe seu veredito e ordene que a IA assuma o papel de advogado da fábrica de software que construiu o app, tentando destruir seus argumentos. Se o seu veredito sobreviver ao ataque da IA, o empresário não terá como refutar.",
+      "quote": "As piores partes do seu trabalho vão para a IA para que você possa se concentrar nas coisas boas.",
+      "quote_orig": "The worst parts of your job go to AI so that you get to focus on the good stuff",
+      "literal": true
+     }
+    ],
+    "fontes": {},
+    "deriva": "",
+    "sugeridos": []
+   }
+  },
+  {
+   "id": "s1-saas-preco",
+   "origem": "escrita pelo Claude a partir do contexto do Rodrigo (sem mesa de referência)",
+   "problema": "Tenho um SaaS de criação de conteúdo para redes sociais que escreve na voz de cada marca. Já tem usuários usando de graça, mas quase ninguém paga. Preciso decidir os planos e o preço, e entender por que quem usa não converte. Não sei se o problema é preço, valor percebido ou o produto em si.",
+   "cast": {
+    "ms": 20057,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "cb428e253396e9e9daeb260ec7800d2d",
+      "autor": "Rob Fitzpatrick",
+      "titulo": "The Mom Test",
+      "cat": "Negócios & Estratégia",
+      "motivo": "Ensina a entrevistar os atuais usuários gratuitos para descobrir a verdade crua sobre por que não abrem a carteira, separando elogios vazios de compromisso real."
+     },
+     {
+      "id": "b2b9e8c0926687e3f6e54ae3682fee18",
+      "autor": "Clayton M. Christensen",
+      "titulo": "Competing Against Luck",
+      "cat": "UX, UI & Produto",
+      "motivo": "Diagnostica se o produto resolve um Job to Be Done prioritário pelo qual vale pagar ou se escrever 'na voz da marca' é apenas uma conveniência superficial."
+     },
+     {
+      "id": "165b30ef722e45d4ba3c3675dc4ade7d",
+      "autor": "April Dunford",
+      "titulo": "Obviously Awesome",
+      "cat": "Marketing & Branding",
+      "motivo": "Resolve o problema de valor percebido, recontextualizando a solução contra alternativas para que o cliente entenda de imediato por que ela deve ser contratada."
+     },
+     {
+      "id": "d700e7e53c42dfc96052f788ff34bf2c",
+      "autor": "Alex Hormozi",
+      "titulo": "#100M Offers",
+      "cat": "Marketing & Branding",
+      "motivo": "Estrutura a precificação e os planos empilhando valor e garantias para tornar a transição do grátis para o pago uma oferta irresistível."
+     },
+     {
+      "id": "4753f78670bea4293184934e7327e6f0",
+      "autor": "Joanna Wiebe",
+      "titulo": "The Copyselling System",
+      "cat": "Copywriting & Vendas",
+      "motivo": "Mapeia as travas mentais (constraints) dos usuários e constrói a sequência de mensagens ideal para conduzi-los no funil de migração de trial/free para paid."
+     }
+    ],
+    "angulos": "Cobri investigação com clientes gratuitos (Fitzpatrick), diagnóstico de utilidade real do produto (Christensen), enquadramento de valor percebido (Dunford), empacotamento de preço e oferta (Hormozi) e conversão técnica do funil free-to-paid (Wiebe).",
+    "falta": ""
+   },
+   "council": {
+    "ms": 33923,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "cb428e253396e9e9daeb260ec7800d2d",
+      "autor": "Rob Fitzpatrick",
+      "titulo": "The Mom Test"
+     },
+     {
+      "id": "b2b9e8c0926687e3f6e54ae3682fee18",
+      "autor": "Clayton M. Christensen",
+      "titulo": "Competing Against Luck"
+     },
+     {
+      "id": "165b30ef722e45d4ba3c3675dc4ade7d",
+      "autor": "April Dunford",
+      "titulo": "Obviously Awesome"
+     },
+     {
+      "id": "d700e7e53c42dfc96052f788ff34bf2c",
+      "autor": "Alex Hormozi",
+      "titulo": "#100M Offers"
+     },
+     {
+      "id": "4753f78670bea4293184934e7327e6f0",
+      "autor": "Joanna Wiebe",
+      "titulo": "The Copyselling System"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Rob Fitzpatrick",
+      "livro": "The Mom Test",
+      "txt": "Corta o freemium da cabeça por um minuto. Usuário grátis não valida nada — só valida que as pessoas aceitam coisas de graça. Se você for até eles e perguntar <i>'por que você não paga?'</i> ou <i>'quanto você pagaria?'</i>, eles vão mentir educadamente dizendo que 'está caro' ou que 'falta a feature X'. Não pergunte isso. Descubra fatos: <b>antes do seu software existir, o que exatamente eles faziam pra resolver isso?</b> Pagavam uma agência? Pagavam um freelancer? Gastavam 10 horas da própria semana? Se a resposta for 'eu não fazia nada' ou 'eu usava o ChatGPT grátis de vez em quando', você está lidando com curiosos, não com clientes com uma dor real que sangra.",
+      "quote": "Há uma diferença significativa entre: 'É, isso é um problema' e 'ESSA É A PIOR PARTE DA MINHA VIDA E EU VOU TE PAGAR AGORA MESMO PRA CONSERTAR'.",
+      "quote_orig": "There's a significant difference between: 'Yeah, that's a problem' and 'THAT IS THE WORST PART OF MY LIFE AND I WILL PAY YOU RIGHT NOW TO FIX IT.'",
+      "literal": true
+     },
+     {
+      "autor": "Clayton M. Christensen",
+      "livro": "Competing Against Luck",
+      "txt": "Você caiu na armadilha clássica: confundiu o <b>Little Hire</b> com o <b>Big Hire</b>. O usuário entrar no produto de graça e gerar textos é apenas uma experimentação leve. Para ele puxar o cartão de crédito e fazer o Big Hire, o seu produto precisa ajudá-lo a fazer um <b>progresso real numa circunstância específica</b>. E mais: para contratar você, ele é obrigado a <b>demitir</b> alguma coisa. Qual é o Job? É 'ter posts prontos' (tarefa superficial) ou é 'não parecer amador diante dos clientes e recuperar 5 horas do fim de semana' (progresso com peso emocional e social)? Se o seu SaaS só gera texto, a inércia do hábito dele vence qualquer cobrança.",
+      "quote": "Inovação é sobre progresso, não sobre produtos — a unidade de análise é o Job, não o cliente nem o produto.",
+      "quote_orig": "",
+      "literal": true
+     },
+     {
+      "autor": "April Dunford",
+      "livro": "Obviously Awesome",
+      "txt": "O preço não é uma decisão matemática isolada; ele é uma consequência direta da <b>categoria de mercado</b> onde você se colocou. Se você se vende como 'SaaS de conteúdo para redes sociais', a alternativa competitiva na mente do cliente é o ChatGPT de graça ou uma ferramenta genérica de 15 dólares. Nessa categoria, qualquer cobrança parece cara. Agora, se você reposiciona a oferta para um subsegmento claro — por exemplo, uma solução para marcas de e-commerce manterem consistência de catálogo sem contratar redator —, a comparação muda de 'ferramenta de IA' para 'custo de um freelancer'. <b>Mude o contexto e o preço passa a parecer uma pechincha.</b>",
+      "quote": "A categoria de mercado é uma escolha deliberada que dispara um conjunto de suposições (concorrentes, features, preço) a seu favor.",
+      "quote_orig": "",
+      "literal": true
+     }
+    ],
+    "fontes": {},
+    "deriva": "",
+    "sugeridos": [
+     {
+      "titulo": "Monetizing Innovation",
+      "autor": "Madhavan Ramanujam e Georg Tacke",
+      "porque": "Ensina a desenhar a precificação e o empacotamento antes de construir as features, medindo a real disposição a pagar (willingness-to-pay) em vez de adivinhar planos."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2-instagram-autoridade",
+   "origem": "escrita pelo Claude a partir do contexto do Rodrigo (sem mesa de referência)",
+   "problema": "Quero voltar a postar muito no meu Instagram pessoal, defendendo o ofício do design na era da IA, com posts visualmente fortes. Não quero falar só com designers nem só com empresários. O objetivo é construir autoridade e, por tabela, atrair clientes. Como manter constância sem virar mais um perfil genérico de 'dicas de design'?",
+   "cast": {
+    "ms": 26462,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "f42e1c46bb65ab2a7978e05241545059",
+      "autor": "Austin Kleon",
+      "titulo": "Show Your Work",
+      "cat": "Criatividade & Inspiração",
+      "motivo": "Muda a natureza do conteúdo: em vez de dar 'dicas genéricas', constrói autoridade documentando o próprio processo e o rigor do ofício em público."
+     },
+     {
+      "id": "9760ae54c3c51d6691be65670b60b8ea",
+      "autor": "Ryan Rumsey",
+      "titulo": "Business Thinking for Designers",
+      "cat": "Design",
+      "motivo": "Resolve o equilíbrio entre públicos ao traduzir o valor estratégico do design para a linguagem de negócios sem alienar a comunidade criativa."
+     },
+     {
+      "id": "117cab98e1fbd4fd8fb2793e8e35219a",
+      "autor": "Arvind Narayanan",
+      "titulo": "AI Snake Oil",
+      "cat": "Inteligência Artificial",
+      "motivo": "Dá repertório crítico e rigoroso para desmontar o hype da IA, sustentando a defesa do ofício em argumentos sólidos e não em nostalgia corporativista."
+     },
+     {
+      "id": "36e9cb6eaaeae86bedfd89b491f17960",
+      "autor": "Daniel Priestley",
+      "titulo": "Key Person of Influence",
+      "cat": "One Person Business",
+      "motivo": "Estrutura a transição de criador de conteúdo para autoridade de nicho (KPI) que atrai clientes de alto valor em vez de apenas seguidores curiosos."
+     },
+     {
+      "id": "b33351baa56a638a6c12328c21fca1a7",
+      "autor": "Jason Richburg",
+      "titulo": "Do the F*cking Work — Lowbrow Advice for High-Level Creativity",
+      "cat": "Criatividade & Inspiração",
+      "motivo": "Cobre o risco comportamental da quebra de constância, forçando a mentalidade de que criar é disciplina de produção e não espera por inspiração ou perfeccionismo estético."
+     }
+    ],
+    "angulos": "A seleção amarra formato editorial anti-genérico (Kleon), articulação de valor para empresários (Rumsey), estofo crítico sobre a era da IA (Narayanan), conversão de autoridade em clientes (Priestley) e disciplina comportamental para garantir constância (Richburg).",
+    "falta": ""
+   },
+   "council": {
+    "ms": 25386,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "82cdccb17b557dc8d293bc4d1d1f3cc6",
+      "autor": "Youngme Moon",
+      "titulo": "Different"
+     },
+     {
+      "id": "f42e1c46bb65ab2a7978e05241545059",
+      "autor": "Austin Kleon",
+      "titulo": "Show Your Work"
+     },
+     {
+      "id": "9760ae54c3c51d6691be65670b60b8ea",
+      "autor": "Ryan Rumsey",
+      "titulo": "Business Thinking for Designers"
+     },
+     {
+      "id": "36e9cb6eaaeae86bedfd89b491f17960",
+      "autor": "Daniel Priestley",
+      "titulo": "Key Person of Influence"
+     },
+     {
+      "id": "b33351baa56a638a6c12328c21fca1a7",
+      "autor": "Jason Richburg",
+      "titulo": "Do the F*cking Work — Lowbrow Advice for High-Level Creativity"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Austin Kleon",
+      "livro": "Show Your Work",
+      "txt": "Quer constância sem soar como uma cartilha de 'dicas'? Pare de tentar ensinar e comece a <b>documentar o processo</b>. Dicas de design são genéricas porque são fabricadas para o feed; o ofício real acontece na bancada. Em vez de criar posts do zero sobre 'o valor do design', responda todo dia à pergunta básica: <b>no que você está trabalhando agora?</b> Mostre o esboço que a IA não conseguiu interpretar, a decisão de tipografia que exigiu olho humano, o erro descartado. Lembre-se da lei de Sturgeon: 90% do que produzimos no dia a dia é lixo, e tudo bem. É a exposição desse atrito real com o trabalho que constrói respeito — não tutoriais de carrossel.",
+      "quote": "No que você está trabalhando?",
+      "quote_orig": "What are you working on?",
+      "literal": true
+     },
+     {
+      "autor": "Youngme Moon",
+      "livro": "Different",
+      "txt": "Você já começou caindo na armadilha mais perigosa do mercado: querer agradar a todo mundo. 'Não quero falar só com designers nem só com empresários' é o caminho mais curto para a <b>homogeneidade heterogênea</b> — você tenta equilibrar tantos pratos que o perfil vira um mingau morno. Diferenciação de verdade não é somar mais um conselho visual bem-acabado à pilha. É ter a coragem de ser uma <b>marca hostil</b>. Defenda o ofício tomando partido explícito: aponte o dedo para o que a IA faz de medíocre e para o que os clientes compram por pura preguiça. Se você não irritar os adoradores de atalhos e os clientes caça-preço logo de cara, você não vai atrair quem realmente paga pelo diferencial.",
+      "quote": "A homogeneidade heterogênea — uma multiplicação de produtos e marcas competindo através de uma multiplicação de subsegmentos",
+      "quote_orig": "heterogeneous homogeneity—a multiplication of products and brands competing across a multiplication of subsegments",
+      "literal": true
+     },
+     {
+      "autor": "Ryan Rumsey",
+      "livro": "Business Thinking for Designers",
+      "txt": "Concordo com a Youngme sobre não ser morno, mas cuidado com a obsessão estética. Se você focar apenas em defender o 'ofício visual' e ficar pregando para a própria bolha criativa, o empresário vai continuar achando que você é um custo supérfluo facilmente substituível por Midjourney. Para atrair quem assina cheques, você precisa traduzir o ofício em <b>impacto de negócio</b>. Mostre por que a decisão estética acelerou a entrada no mercado, reduziu o atrito de compra ou gerou valor de longo prazo. Se o seu perfil só gritar a beleza do desenho, os tomadores de decisão não vão te levar a sério.",
+      "quote": "Se você entrar na sala pensando estritamente em 'design, design, design' e não valorizar o negócio... sua contribuição não será sentida.",
+      "quote_orig": "If you just go into the room and narrowly think about “design, design, design,” and if you don’t value the business or understand why you have to move to market quickly, your contribution will not be felt.",
+      "literal": true
+     }
+    ],
+    "fontes": {
+     "9760ae54c3c51d6691be65670b60b8ea": 1,
+     "36e9cb6eaaeae86bedfd89b491f17960": 4
+    },
+    "deriva": "",
+    "sugeridos": []
+   }
+  },
+  {
+   "id": "s3-app-bar",
+   "origem": "escrita pelo Claude a partir do contexto do Rodrigo (sem mesa de referência)",
+   "problema": "Estou construindo um app de gestão para bares (comandas, estoque e mesas). Já tenho uma versão funcionando, mas nenhum bar usando de verdade. Quero colocar 3 bares usando por 30 dias antes de escrever mais uma linha de código. Como escolher esses bares, abordar o dono e medir se o app resolve alguma coisa?",
+   "cast": {
+    "ms": 25472,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "0a380542c26f341a8cd757e6a7b50ff7",
+      "autor": "Steve Blank",
+      "titulo": "The Four Steps to the Epiphany",
+      "cat": "Negócios & Estratégia",
+      "motivo": "Ensina a selecionar os bares certos buscando 'earlyvangelists' — donos que já sentem a dor de comandas/mesas no osso e criaram gambiarras próprias, em vez de bares comuns que vão ignorar o app."
+     },
+     {
+      "id": "cab7f44f49207b63fc99392d0e852547",
+      "autor": "Peter Kazanjy",
+      "titulo": "Founding Sales",
+      "cat": "Founder-led Growth",
+      "motivo": "Guia o fundador técnico a abordar o dono cara a cara, articular valor comercial imediato e conduzir uma negociação de piloto B2B sem terceirizar vendas."
+     },
+     {
+      "id": "cb428e253396e9e9daeb260ec7800d2d",
+      "autor": "Rob Fitzpatrick",
+      "titulo": "The Mom Test",
+      "cat": "Negócios & Estratégia",
+      "motivo": "Estrutura as conversas de validação para neutralizar elogios falsos e extrair compromissos reais de uso e tempo da equipe do bar antes e durante os 30 dias."
+     },
+     {
+      "id": "702dc12fea4174881f8303a26b8e89d8",
+      "autor": "Melissa Perri",
+      "titulo": "Escaping the Build Trap",
+      "cat": "UX, UI & Produto",
+      "motivo": "Define as métricas de sucesso orientadas a resultado do negócio (outcomes reais no bar) em vez de entrega de código ou vaidade (outputs)."
+     },
+     {
+      "id": "a02ea642d00bf52bfc553c152916b219",
+      "autor": "Jeff Gothelf",
+      "titulo": "Lean UX - Designing Great Produtcs With Agile Teams",
+      "cat": "UX, UI & Produto",
+      "motivo": "Ajuda a medir o piloto avaliando a mudança real de comportamento operacional dos garçons e gerentes no salão, não apenas a ausência de bugs no software."
+     }
+    ],
+    "angulos": "Cobriu o critério de qualificação do cliente ideal (Blank), a abordagem comercial presencial do fundador (Kazanjy), o método de escuta sem falsos positivos (Fitzpatrick), a métrica de valor de negócio (Perri) e a verificação da mudança comportamental no uso real do salão (Gothelf).",
+    "falta": ""
+   },
+   "council": {
+    "ms": 33968,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "0a380542c26f341a8cd757e6a7b50ff7",
+      "autor": "Steve Blank",
+      "titulo": "The Four Steps to the Epiphany"
+     },
+     {
+      "id": "cb428e253396e9e9daeb260ec7800d2d",
+      "autor": "Rob Fitzpatrick",
+      "titulo": "The Mom Test"
+     },
+     {
+      "id": "cab7f44f49207b63fc99392d0e852547",
+      "autor": "Peter Kazanjy",
+      "titulo": "Founding Sales"
+     },
+     {
+      "id": "702dc12fea4174881f8303a26b8e89d8",
+      "autor": "Melissa Perri",
+      "titulo": "Escaping the Build Trap"
+     },
+     {
+      "id": "8b650b5ed19dd89a93798dee32a9d128",
+      "autor": "Eric Ries",
+      "titulo": "The Lean Startup"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Rob Fitzpatrick",
+      "livro": "The Mom Test",
+      "txt": "Se você chegar dizendo 'tenho um app de gestão pronto, quer testar 30 dias de graça?', você já perdeu. O dono do bar vai dizer 'claro, parece ótimo', vai te dar um tapinha nas costas pra você ir embora e <b>nunca vai encostar no sistema</b>. Elogio é a pior mentira.<br><br><b>Como escolher:</b> Procure bares que já sentem tanta dor que <i>já improvisaram</i> uma gambiarra (planilha no Excel que o gerente odeia, caderno com comanda grampeada, checklist amassado na parede). Se o cara não tenta resolver hoje, ele é um reclamador, não um cliente.<br><br><b>Como abordar:</b> Vá numa terça-feira às 15h, quando o salão está vazio. Não abra seu app. Pergunte: 'Como você fecha o caixa e confere o estoque da chopeira hoje? Me mostra a última vez que deu diferença?'. Descubra se fechar o caixa é a pior hora da semana dele.",
+      "quote": "Existe uma diferença brutal entre: 'É, isso é um problema' e 'ESSA É A PIOR PARTE DA MINHA VIDA E EU VOU TE PAGAR AGORA MESMO PRA RESOLVER ISSO.'",
+      "quote_orig": "There's a significant difference between: 'Yeah, that's a problem' and 'THAT IS THE WORST PART OF MY LIFE AND I WILL PAY YOU RIGHT NOW TO FIX IT.'",
+      "literal": true
+     },
+     {
+      "autor": "Peter Kazanjy",
+      "livro": "Founding Sales",
+      "txt": "Concordo que não se vende fumaça, mas discordo de ficar só filosofando se você já tem código rodando. Você é o fundador técnico: <b>você é o primeiro vendedor</b>. O dono de bar não tem tempo pra reunião conceitual; ele pensa em dinheiro e operação.<br><br>Grave um <b>vídeo tosco de 45 segundos</b> no seu celular mostrando a tela: 'Seu garçom perde 4 minutos por mesa fechando conta no papel. Com isso aqui, ele fecha em 20 segundos e a mesa gira mais rápido'. Vá até o dono, mostre o vídeo e crave o ROI direto no bolso dele.<br><br>Pra escolher o piloto, você tem duas rotas:<br>1. <b>Se quer velocidade:</b> pegue o bar do seu amigo ou do bairro onde você é cliente assíduo (use o relacionamento como porta de entrada).<br>2. <b>Se quer estresse real:</b> pegue um bar movimentado de rua comercial. Mas aí o trato é: você opera junto no primeiro final de semana pra garantir que o software não derrube o faturamento dele.",
+      "quote": "Mesmo antes de termos aquele vídeo explicativo elegante, tínhamos uma variedade de peças de vídeo improvisadas que usamos para conseguir reuniões presenciais com nossas primeiras dezenas de clientes",
+      "quote_orig": "Even before we had that spiffy explainer, we had a variety of hacked-together pieces of video collateral that we used to land face-to-face meetings with our first few dozen customers",
+      "literal": true
+     },
+     {
+      "autor": "Melissa Perri",
+      "livro": "Escaping the Build Trap",
+      "txt": "Parabéns por parar de escrever código, mas cuidado com a forma como você vai avaliar esses 30 dias. A maioria dos fundadores cai na <b>armadilha de produto</b> medindo saídas (outputs): 'o bar cadastrou 50 comandas' ou 'o garçom usou 3 vezes por dia'. Isso não prova valor nenhum.<br><br>Você precisa medir <b>outcomes</b> (resultados de negócio) e usar um par de métricas equilibradas pra não se enganar:<br>- <b>Métrica 1 (eficiência operacional):</b> Redução no tempo de fechamento de mesa ou fim da discrepância de estoque no fim da noite.<br>- <b>Métrica 2 (atrito/adoção real):</b> Frequência com que eles abandonam o app e voltam pro papel no pico de sexta-feira às 23h.<br><br>Se a conta fecha rápido (Métrica 1), mas no pico eles largam o celular porque a tela trava a fila do bar (Métrica 2), seu app é inútil na prática. Meça se o bar fatura com menos erro, não se eles acharam sua interface bonita.",
+      "quote": "É fácil manipular uma métrica quando ela é o seu foco exclusivo.",
+      "quote_orig": "It's easy to game one metric when it's your singular focus.",
+      "literal": true
+     }
+    ],
+    "fontes": {},
+    "deriva": "",
+    "sugeridos": []
+   }
+  },
+  {
+   "id": "s4-editorial-wellness",
+   "origem": "escrita pelo Claude a partir do contexto do Rodrigo (sem mesa de referência)",
+   "problema": "Tenho um projeto editorial sobre bem-estar, comportamento e descobertas, separado do meu trabalho principal. Publico com alguma frequência mas a audiência não cresce. Quero entender como crescer sem virar mais um perfil de autoajuda e, no futuro, como monetizar sem estragar a confiança de quem lê.",
+   "cast": {
+    "ms": 33530,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "e53389fb6c73e561ee776382bc090d57",
+      "autor": "Joe Pulizzi",
+      "titulo": "Content Inc - Second Edition",
+      "cat": "Conteúdo & Audiência",
+      "motivo": "Ensina a encontrar o 'content tilt' — o desvio de ângulo específico que impede seu projeto de cair na vala comum da autoajuda e prepara o terreno para monetizar depois."
+     },
+     {
+      "id": "82cdccb17b557dc8d293bc4d1d1f3cc6",
+      "autor": "Youngme Moon",
+      "titulo": "Different",
+      "cat": "Marketing & Branding",
+      "motivo": "Ataca o risco da comoditização, mostrando como romper deliberadamente com os clichês e expectativas repetitivas do nicho de bem-estar em vez de apenas imitá-los com mais frequência."
+     },
+     {
+      "id": "34bdb83c84998fe317d3923955d84ee6",
+      "autor": "Ross Simmonds",
+      "titulo": "Create Once, Distribute Forever",
+      "cat": "Conteúdo & Audiência",
+      "motivo": "Desmonta a ilusão de que apenas 'publicar com frequência' gera crescimento, oferecendo a mecânica de distribuição e remix para fazer o conteúdo existente alcançar novas pessoas."
+     },
+     {
+      "id": "aa7ee97e0b0f794244c3536f4f775e73",
+      "autor": "Ryan Holiday",
+      "titulo": "Perennial Seller",
+      "cat": "Conteúdo & Audiência",
+      "motivo": "Orienta a construção de autoridade perene e canal próprio (lista de e-mail), blindando a relação com o leitor contra modismos e táticas apelativas de monetização de curto prazo."
+     },
+     {
+      "id": "4dbaab81bcbcfcef457eeb842e9c5ce2",
+      "autor": "Eric Jorgenson (Naval Ravikant)",
+      "titulo": "The Almanack of Naval Ravikant",
+      "cat": "One Person Business",
+      "motivo": "Fornece a bússola ética para monetizar ancorado em jogos de longo prazo e autenticidade, garantindo que a confiança e a reputação componham juros ao longo do tempo."
+     }
+    ],
+    "angulos": "Cobri estratégia editorial (tilt de conteúdo), posicionamento contra clichês de categoria, diagnóstico do gargalo real de distribuição, proteção da perenidade da audiência e monetização ética baseada em confiança no longo prazo.",
+    "falta": ""
+   },
+   "council": {
+    "ms": 33323,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "34bdb83c84998fe317d3923955d84ee6",
+      "autor": "Ross Simmonds",
+      "titulo": "Create Once, Distribute Forever"
+     },
+     {
+      "id": "82cdccb17b557dc8d293bc4d1d1f3cc6",
+      "autor": "Youngme Moon",
+      "titulo": "Different"
+     },
+     {
+      "id": "e53389fb6c73e561ee776382bc090d57",
+      "autor": "Joe Pulizzi",
+      "titulo": "Content Inc - Second Edition"
+     },
+     {
+      "id": "f42e1c46bb65ab2a7978e05241545059",
+      "autor": "Austin Kleon",
+      "titulo": "Show Your Work"
+     },
+     {
+      "id": "aa7ee97e0b0f794244c3536f4f775e73",
+      "autor": "Ryan Holiday",
+      "titulo": "Perennial Seller"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Youngme Moon",
+      "livro": "Different",
+      "txt": "Você tem medo de virar autoajuda porque o mercado de 'bem-estar e comportamento' caiu na <b>homogeneidade heterogênea</b>: todo mundo dá o mesmo conselho morno, só muda o filtro do design. Para não virar commodity, pare de tentar ser equilibrado. Diferenciação real nasce de <b>trade-offs negativos</b> e assimetria deliberada. A IKEA tirou a entrega e a montagem; a Red Bull aceitou um gosto medicinal para ter identidade. Se o seu projeto quer falar de comportamento sem soar piegas, decida o que você <b>se recusa a oferecer</b>. Se você abraçar o consenso e tentar acolher todo mundo, já virou autoajuda genérica.",
+      "quote": "A verdade é que a verdadeira diferenciação — diferenciação sustentável — raramente é uma função de equilíbrio; ela é tipicamente uma função de assimetria.",
+      "quote_orig": "The truth of the matter is, true differentiation—sustainable differentiation—is rarely a function of well-roundedness; it is typically a function of lopsidedness.",
+      "literal": true
+     },
+     {
+      "autor": "Ross Simmonds",
+      "livro": "Create Once, Distribute Forever",
+      "txt": "Você disse que 'publica com alguma frequência, mas não cresce'. Essa é a armadilha clássica: achar que o remédio para falta de alcance é sentar e escrever mais uma peça inédita. <b>Conteúdo é ativo, não campanha</b>. O seu melhor texto sobre comportamento provavelmente morreu enterrado no feed 48 horas depois que você postou. Em vez de queimar neurônio criando do zero toda semana, pegue seus três melhores artigos, fatie os argumentos centrais e <b>remixe</b> para os formatos nativos de onde as pessoas já debatem isso — uma thread analítica, um carrossel visual, um resumo prático. Pare de tratar o botão 'publicar' como a linha de chegada; ele é só a largada.",
+      "quote": "",
+      "quote_orig": "",
+      "literal": null
+     },
+     {
+      "autor": "Joe Pulizzi",
+      "livro": "Content Inc - Second Edition",
+      "txt": "Concordo com a Moon: falta um <b>content tilt</b>. Bem-estar é amplo demais. Você precisa achar um ângulo sub-atendido com base em dados de busca e interesse real, e fincar bandeira ali até dominar a conversa. E sobre o seu medo de monetizar e perder a confiança: guarde isso na cabeça antes de inventar e-book ou mentoria agora. Você só monetiza depois que o público passa meses consumindo e confiando na sua entrega base. Tentar vender para uma audiência morna não destrói só a reputação; quebra o modelo antes de ele nascer.",
+      "quote": "Se a audiência da sua base não teve tempo suficiente para realmente confiar em você e no seu conteúdo, construir uma extensão rápido demais pode ser catastrófico.",
+      "quote_orig": "If the audience for your base hasn’t had enough time to truly trust you and your content, quickly building out an extension can be catastrophic.",
+      "literal": true
+     }
+    ],
+    "fontes": {
+     "82cdccb17b557dc8d293bc4d1d1f3cc6": 3,
+     "e53389fb6c73e561ee776382bc090d57": 2
+    },
+    "deriva": "",
+    "sugeridos": []
+   }
+  },
+  {
+   "id": "s5-procrastinacao",
+   "origem": "escrita pelo Claude a partir do contexto do Rodrigo (sem mesa de referência)",
+   "problema": "Toda vez que preciso mandar mensagem para um potencial cliente eu travo. Arrumo o site, refaço o logo, reescrevo o perfil, mas não mando a mensagem. Sei o que tenho que fazer e não faço. Isso já me custou meses. Como eu quebro esse padrão de vez?",
+   "cast": {
+    "ms": 23998,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "30bb2794fdb0973ebe4f4b694c75373e",
+      "autor": "Nir Eyal",
+      "titulo": "Indistractable",
+      "cat": "Desenvolvimento Pessoal",
+      "motivo": "Desmascara que refazer site e logo não é capricho, mas fuga inconsciente do desconforto interno gerado pelo medo do contato direto."
+     },
+     {
+      "id": "296ca9966503ffce459a3d6d19468f91",
+      "autor": "Jeb Blount",
+      "titulo": "Fanatical military Recruiting",
+      "cat": "Copywriting & Vendas",
+      "motivo": "Ataca o núcleo da prospecção comercial: explica a raiz biológica do pavor da rejeição e como sustentar o envio de mensagens apesar do desgaste emocional."
+     },
+     {
+      "id": "b33351baa56a638a6c12328c21fca1a7",
+      "autor": "Jason Richburg",
+      "titulo": "Do the F*cking Work — Lowbrow Advice for High-Level Creativity",
+      "cat": "Criatividade & Inspiração",
+      "motivo": "Dá o choque de realidade direto ao expor a procrastinação disfarçada de perfeccionismo, forçando a execução antes de 'sentir vontade'."
+     },
+     {
+      "id": "f8bc9c4bb5b3976edce15dba766cd939",
+      "autor": "Gary Keller",
+      "titulo": "The ONE Thing",
+      "cat": "Desenvolvimento Pessoal",
+      "motivo": "Elimina a ilusão de produtividade periférica ao forçar a escolha da única ação que realmente importa, bloqueando tempo antes que a força de vontade acabe."
+     },
+     {
+      "id": "32bb1fea5edaeb9d40dbd69a7f76c5aa",
+      "autor": "Gay Hendricks",
+      "titulo": "The Big Leap",
+      "cat": "Desenvolvimento Pessoal",
+      "motivo": "Diagnostica a autossabotagem crônica de quem sabe o que fazer e trava, revelando o teto inconsciente que impede o avanço para o sucesso real."
+     }
+    ],
+    "angulos": "Cobriu a psicologia do desconforto evasivo, a biologia do medo da rejeição em vendas, a ruptura do perfeccionismo cínico, a blindagem de foco operacional e a raiz profunda da autossabotagem.",
+    "falta": ""
+   },
+   "council": {
+    "ms": 34445,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "b33351baa56a638a6c12328c21fca1a7",
+      "autor": "Jason Richburg",
+      "titulo": "Do the F*cking Work — Lowbrow Advice for High-Level Creativity"
+     },
+     {
+      "id": "30bb2794fdb0973ebe4f4b694c75373e",
+      "autor": "Nir Eyal",
+      "titulo": "Indistractable"
+     },
+     {
+      "id": "f8bc9c4bb5b3976edce15dba766cd939",
+      "autor": "Gary Keller",
+      "titulo": "The ONE Thing"
+     },
+     {
+      "id": "a1f66690a357a51025fd22d2521783f1",
+      "autor": "Jeb Blount",
+      "titulo": "90 Days to Level Up Your Sales Skills"
+     },
+     {
+      "id": "32bb1fea5edaeb9d40dbd69a7f76c5aa",
+      "autor": "Gay Hendricks",
+      "titulo": "The Big Leap"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Nir Eyal",
+      "livro": "Indistractable",
+      "txt": "Você não tem um problema de design nem de perfil. O que você está vivendo é uma **fuga clássica de desconforto interno**. Toda distração é uma tentativa de escapar de uma dor psicológica — no seu caso, a ansiedade crua da rejeição ou da avaliação externa. Quando essa dor bate, seu cérebro busca refúgio em algo que pareça produtivo (arrumar o site, retocar o logo), mas que na verdade é pura **distração**: uma ação que afasta você da tração que planejou.<br><br>Para quebrar isso, pare de confiar na sua coragem no calor do momento. Se quer resolver pela raiz, use um **pacto de precommitment** (um pacto de Ulisses): estabeleça um compromisso social ou financeiro inegociável. Por exemplo, combine com um colega que você enviará 5 mensagens até as 10h da manhã; se não enviar o print comprovando, paga 100 reais para ele. Amarre suas mãos antes de o desconforto bater.",
+      "quote": "",
+      "quote_orig": "",
+      "literal": null
+     },
+     {
+      "autor": "Jeb Blount",
+      "livro": "90 Days to Level Up Your Sales Skills",
+      "txt": "Você trava porque acha que entrar em contato é ser inconveniente. Você está com a cabeça cheia de medo de incomodar. Mude o enquadramento: se o seu serviço resolve uma dor de verdade daquele cliente, procurá-lo é uma obrigação moral sua. Além disso, você está hipervalorizando uma única mensagem. Em média, um prospect leva **cerca de 11 toques** para responder; achar que a primeira mensagem precisa ser uma obra de arte perfeita é a receita para nunca mandar nada.<br><br>Se prefere resolver pelo processo comercial, faça o seu **planejamento de vendas na noite anterior**: liste os 10 nomes e contatos antes de dormir. De manhã, não decida nada, só execute a sequência. Trate a persistência não como invasão, mas como entrega de valor.",
+      "quote": "Seu trabalho é ajudá-los a resolver problemas. Se eles têm problemas que você pode resolver, sua persistência é um serviço, não um incômodo.",
+      "quote_orig": "Your job is to help them solve problems. If they have problems you can solve, your persistence is a service, not a bother.",
+      "literal": true
+     },
+     {
+      "autor": "Gary Keller",
+      "livro": "The ONE Thing",
+      "txt": "Mexer no logo é o seu cérebro caindo nos <b>padrões de menor esforço</b> (seus <i>default settings</i>). A força de vontade é como a bateria de um celular: ela se esgota ao longo do dia com cada decisão, e-mail ou cafezinho. Se você deixa para mandar mensagens quando 'sobrar tempo', sua reserva de energia mental já acabou e você vai, invariavelmente, escolher a tarefa fácil e indolor.<br><br>Reduza seu problema à **Pergunta Focadora**: <i>qual é A ÚNICA COISA que você pode fazer hoje tal que, ao fazê-la, arrumar o site se torne irrelevante?</i> É falar com o cliente. Se o caminho do Nir parece muito rígido e o do Jeb muito comercial, vá pelo método do **time blocking**: feche a primeira hora da sua manhã exclusivamente para prospectar, antes de abrir e-mail, redes ou editor gráfico. Enquanto essa única coisa não for feita, o resto do seu dia sequer começou.",
+      "quote": "",
+      "quote_orig": "",
+      "literal": null
+     }
+    ],
+    "fontes": {},
+    "deriva": "",
+    "sugeridos": [
+     {
+      "titulo": "The War of Art",
+      "autor": "Steven Pressfield",
+      "porque": "Disseca o conceito de 'Resistência' interna e autossabotagem quando o trabalho exige exposição direta e risco de rejeição."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6-pet-site",
+   "origem": "escrita pelo Claude a partir do contexto do Rodrigo (sem mesa de referência)",
+   "problema": "Sou sócio de um negócio de cachorros e estou fazendo o site novo. Hoje as pessoas chegam pelo Instagram, olham e somem. Quero que o site transforme visita em contato e que o dono de cachorro confie na gente logo de cara. O que o site precisa ter e como deve contar a nossa história?",
+   "cast": {
+    "ms": 22405,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "89fb467627240121afa07182d49e4198",
+      "autor": "Donald Miller",
+      "titulo": "Building a StoryBrand",
+      "cat": "Marketing & Branding",
+      "motivo": "Ensina a estruturar a narrativa do site colocando o dono do cachorro como o herói e o seu negócio como o guia confiável e empático, com chamadas de ação claras."
+     },
+     {
+      "id": "d3dedd86826a79e78a486ecdc07279eb",
+      "autor": "Harry Beckwith",
+      "titulo": "Selling the Invisible",
+      "cat": "Marketing & Branding",
+      "motivo": "Ataca a psicologia da confiança na venda de serviços intangíveis e emocionais, mostrando como emitir os sinais de segurança certos para quem tem medo de deixar o pet com estranhos."
+     },
+     {
+      "id": "5b1e8aa5842e92d3f3ede44e31fc94ee",
+      "autor": "Tim Ash",
+      "titulo": "Landing Page Optimization",
+      "cat": "Growth & Aquisição",
+      "motivo": "Audita o design e a experiência da landing page sob a ótica de conversão pura, eliminando a fricção que faz o visitante do Instagram fugir em vez de interagir."
+     },
+     {
+      "id": "e95aeee1fa5bf31fb700de77e845db94",
+      "autor": "Marcus Sheridan",
+      "titulo": "They Ask You Answer",
+      "cat": "Conteúdo & Audiência",
+      "motivo": "Defende construir autoridade respondendo no site as perguntas difíceis que todo dono de pet tem (preço, riscos, processos), desarmando o ceticismo de imediato."
+     },
+     {
+      "id": "2b859331c670534ea803b0aa2ed6a9eb",
+      "autor": "Luke Wroblewski",
+      "titulo": "Web Form Design",
+      "cat": "UX, UI & Produto",
+      "motivo": "Resolve a última milha da conversão, desenhando a captura de contato (formulário ou botão de mensagem) com zero atrito para transformar a visita em conversa real."
+     }
+    ],
+    "angulos": "Cobrimos o storytelling centrado no cliente, a psicologia de confiança em serviços emocionais, o diagnóstico de conversão da página, a transparência radical que gera credibilidade e o design sem fricção do ponto de contato.",
+    "falta": ""
+   },
+   "council": {
+    "ms": 31406,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "89fb467627240121afa07182d49e4198",
+      "autor": "Donald Miller",
+      "titulo": "Building a StoryBrand"
+     },
+     {
+      "id": "d3dedd86826a79e78a486ecdc07279eb",
+      "autor": "Harry Beckwith",
+      "titulo": "Selling the Invisible"
+     },
+     {
+      "id": "5b1e8aa5842e92d3f3ede44e31fc94ee",
+      "autor": "Tim Ash",
+      "titulo": "Landing Page Optimization"
+     },
+     {
+      "id": "e95aeee1fa5bf31fb700de77e845db94",
+      "autor": "Marcus Sheridan",
+      "titulo": "They Ask You Answer"
+     },
+     {
+      "id": "4a9e64c6777a10fced3f5bbedad1b54e",
+      "autor": "Steve Krug",
+      "titulo": "Don't Make Me Think Revisited"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Donald Miller",
+      "livro": "Building a StoryBrand",
+      "txt": "Você já começou com a pergunta errada: <b>não conte a sua história</b>. O dono do cachorro não quer saber a biografia da sua empresa ou a sua paixão de infância por animais. Ele quer saber se você resolve a dor dele. O cliente é o herói da jornada; você é só o guia. Seu site precisa deixar claro em cinco segundos: <b>1)</b> O que você oferece, <b>2)</b> Como isso melhora a vida dele e do cão, e <b>3)</b> O que ele precisa fazer agora. Fale do <b>problema interno</b> dele — a culpa de deixar o cachorro sozinho, a vergonha de um cão que puxa a guia ou late sem parar. Depois, dê um plano de 3 passos simples (ex: 1. Agende uma avaliação; 2. Trazemos o plano personalizado; 3. Tenha um cão calmo e feliz) e coloque um botão direto de ação. Se você confunde com textão sobre si mesmo, você perde.",
+      "quote": "Posicione seu cliente como o herói e sua marca como o guia. Se não o fizer, sua marca terá dificuldades para sobreviver.",
+      "quote_orig": "Position your customer as the hero and your brand as the guide. If you don't, your brand will struggle to survive.",
+      "literal": true
+     },
+     {
+      "autor": "Marcus Sheridan",
+      "livro": "They Ask You Answer",
+      "txt": "O Donald tem razão em cortar o ego, mas a razão real pela qual eles vêm do Instagram, olham o site e somem é muito mais crua: <b>você esconde informação</b>. O visitante chega procurando preço, funcionamento prático e o que acontece se o cachorro dele morder outro ou adoecer na sua mão. Se ele não acha isso em trinta segundos, ele vai embora para não ser abordado por um vendedor chato no WhatsApp. Quer que ele confie logo de cara? Mate o 'marketing de avestruz': coloque uma página explicando abertamente <b>quanto custa</b> o serviço, o que encarece, o que barateia e até para qual tipo de cachorro o seu negócio <b>NÃO</b> é indicado. Quando você é a única empresa pet da cidade que fala a verdade sem rodeios, a confiança vira instantânea.",
+      "quote": "A ignorância do consumidor não é mais uma estratégia viável de vendas e marketing.",
+      "quote_orig": "Consumer ignorance is no longer a viable sales and marketing strategy.",
+      "literal": true
+     },
+     {
+      "autor": "Harry Beckwith",
+      "livro": "Selling the Invisible",
+      "txt": "Cachorro não é produto de prateleira; deixar um animal com alguém é compra de serviço puro e com risco emocional altíssimo. Competência técnica — diplomas, espaço físico limpo, amor por bichos — só paga o pedágio de entrada. Ganhar a confiança é uma questão de <b>sentimentos</b>. Para gerar essa sensação imediata, use o que chamo de <b>lógica menor</b>: destaque publicamente a tarefa mais difícil que vocês executam. Se vocês mostram como cuidam com maestria de cães reativos, idosos com medicação complexa ou casos graves de ansiedade de separação, o dono de um filhote comum conclui imediatamente: 'se eles dominam o mais difícil, cuidar do meu vai ser moleza'. A sua integridade demonstrada nesse extremo funciona como a garantia que nenhum papel assinado consegue dar.",
+      "quote": "As razões lógicas pelas quais você deveria fechar o negócio — sua competência, sua excelência, seu talento — apenas pagam o pedágio de entrada. Ganhar é uma questão de sentimentos.",
+      "quote_orig": "The logical reasons that you should win the business—your competence, your excellence, your talent—just pay the entry fees. Winning is a matter of feelings.",
+      "literal": true
+     }
+    ],
+    "fontes": {},
+    "deriva": "",
+    "sugeridos": []
+   }
+  },
+  {
+   "id": "s7-rotina-energia",
+   "origem": "escrita pelo Claude a partir do contexto do Rodrigo (sem mesa de referência)",
+   "problema": "Trabalho sozinho em casa e minha energia despenca depois do almoço. De manhã rendo bem, à tarde fico disperso, no celular, e à noite tento compensar e durmo mal. Quero montar uma rotina que funcione no longo prazo, sem depender de força de vontade.",
+   "cast": {
+    "ms": 22625,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "9462c5b83bb1a4c42f420b1e94eff3a7",
+      "autor": "James Clear",
+      "titulo": "Workbook For James Clears Atomic Habits",
+      "cat": "Desenvolvimento Pessoal",
+      "motivo": "Ensina a substituir a força de vontade por design de ambiente e automação de rotinas de baixo atrito."
+     },
+     {
+      "id": "e5739e0804dc49577123e003bd7ac461",
+      "autor": "John Medina",
+      "titulo": "12 Principles for Surviving a",
+      "cat": "Mente & Comportamento",
+      "motivo": "Explica a biologia da queda circadiana de energia e o prejuízo cognitivo de entrar no ciclo vicioso de privação de sono."
+     },
+     {
+      "id": "30bb2794fdb0973ebe4f4b694c75373e",
+      "autor": "Nir Eyal",
+      "titulo": "Indistractable",
+      "cat": "Desenvolvimento Pessoal",
+      "motivo": "Desmonta o impulso de fugir para o celular à tarde, tratando a distração como fuga de um desconforto interno e aplicando pactos de precommitment."
+     },
+     {
+      "id": "2e41a5177692df6fb019e645e1b31a96",
+      "autor": "Cal Newport",
+      "titulo": "Deep Work",
+      "cat": "Desenvolvimento Pessoal",
+      "motivo": "Estrutura a divisão entre trabalho focado de manhã e tarefas rasas, incluindo o ritual de encerramento para não invadir a noite."
+     },
+     {
+      "id": "f8bc9c4bb5b3976edce15dba766cd939",
+      "autor": "Gary Keller",
+      "titulo": "The ONE Thing",
+      "cat": "Desenvolvimento Pessoal",
+      "motivo": "Reconhece o esgotamento natural da força de vontade ao longo do dia e orienta a blindagem da prioridade única nas primeiras horas."
+     }
+    ],
+    "angulos": "Cobriu engenharia de hábitos sem força de vontade, neurobiologia circadiana/sono, psicologia do gatilho de distração no celular, e desenho tático da rotina de trabalho solo.",
+    "falta": ""
+   },
+   "council": {
+    "ms": 44245,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "9462c5b83bb1a4c42f420b1e94eff3a7",
+      "autor": "James Clear",
+      "titulo": "Workbook For James Clears Atomic Habits"
+     },
+     {
+      "id": "30bb2794fdb0973ebe4f4b694c75373e",
+      "autor": "Nir Eyal",
+      "titulo": "Indistractable"
+     },
+     {
+      "id": "e5739e0804dc49577123e003bd7ac461",
+      "autor": "John Medina",
+      "titulo": "12 Principles for Surviving a"
+     },
+     {
+      "id": "2e41a5177692df6fb019e645e1b31a96",
+      "autor": "Cal Newport",
+      "titulo": "Deep Work"
+     },
+     {
+      "id": "f8bc9c4bb5b3976edce15dba766cd939",
+      "autor": "Gary Keller",
+      "titulo": "The ONE Thing"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Gary Keller",
+      "livro": "The ONE Thing",
+      "txt": "Você está cometendo o erro clássico de achar que energia é linear. Não é. Sua força de vontade é uma <b>bateria finita</b> que descarrega a cada decisão da manhã. Quando chega o início da tarde, você está vazio e seu cérebro entra no 'default setting' — que no seu caso é rolar feed no celular.<br><br>Pare de lutar contra isso. Se quer uma rotina sustentável: use a manhã exclusivamente para <b>A Única Coisa</b> essencial do seu trabalho, em um bloco protegido de time blocking. À tarde, não tente fazer trabalho pesado ou exigir foco heroico. Deixe as tarefas automáticas, operacionais e leves para esse período.",
+      "quote": "",
+      "quote_orig": "",
+      "literal": null
+     },
+     {
+      "autor": "Nir Eyal",
+      "livro": "Indistractable",
+      "txt": "Discordo do Gary. Tratar força de vontade como bateria que se esgota é uma armadilha mental — Carol Dweck já demonstrou que essa fraqueza só aparece em quem acredita nela. O seu problema à tarde não é bateria fraca; é <b>fuga do desconforto interno</b>.<br><br>Depois do almoço bate letargia, tédio e solidão de trabalhar sozinho. Como esse desconforto incomoda, você recorre à causa proximal mais fácil: o smartphone. O celular não te sequestrou, você foi até ele para anestesiar a sensação pós-prandial.<br><br>Você tem dois caminhos: se o problema é o impulso, faça um <b>pacto de esforço</b> (coloque o celular em um cofre com timer ou em outro cômodo antes de almoçar); se o problema é a falta de rumo, faça <b>timeboxing</b> rígido para a tarde, agendando exatamente a atividade de cada bloco em vez de deixar a agenda aberta.",
+      "quote": "Pessoas que não viam a força de vontade como um recurso finito não mostraram sinais de esgotamento do ego.",
+      "quote_orig": "People who did not see willpower as a finite resource did not show signs of ego depletion.",
+      "literal": true
+     },
+     {
+      "autor": "John Medina",
+      "livro": "12 Principles for Surviving a",
+      "txt": "Vocês estão discutindo psicologia enquanto a biologia do sujeito está sendo destruída. Ele disse com todas as letras: <b>tenta compensar à noite e dorme mal</b>. É aí que a rotina quebra.<br><br>O sono não é negociável. É durante o sono que o aprendizado se consolida e o cérebro limpa toxinas. Quando você rouba horas da noite para compensar a lentidão da tarde, acumula uma dívida crônica. Uma única noite mal dormida reduz sua cognição em 30%. O que você chama de 'dispersão' depois do almoço é a soma de uma queda circadiana natural com a ressaca biológica da noite anterior. Se não fixar um horário sagrado para dormir, nenhuma técnica de produtividade vai salvar sua tarde.",
+      "quote": "A perda de uma noite de sono resultou em cerca de 30% de perda na habilidade cognitiva geral... Aumente isso para duas noites de perda, e o número se torna 60%.",
+      "quote_orig": "One night's loss of sleep resulted in about a 30 percent loss in overall cognitive skill... Bump that to two nights' loss, and the figure becomes 60 percent.",
+      "literal": true
+     },
+     {
+      "autor": "James Clear",
+      "livro": "Workbook For James Clears Atomic Habits",
+      "txt": "O Medina acertou a causa de base, mas a sua tarde é decidida em um <b>momento decisivo</b> de dois minutos: o instante em que você larga o prato do almoço. Ali, pela Lei do Menor Esforço, você vai escolher o caminho mais fácil.<br><br>Quer blindar a tarde sem depender de disciplina? <b>Torne o mau hábito invisível e o bom óbvio</b> antes do almoço começar:<br>- Se quer parar com o celular: não confie em autocontrole. Deixe o aparelho carregando no quarto antes de almoçar.<br>- Se quer voltar a produzir: aplique empilhamento de hábitos. 'Depois de terminar o almoço, vou caminhar 10 minutos' ou 'vou abrir apenas a planilha X por dois minutos'. Reduza o reinício à menor fricção possível.",
+      "quote": "Pessoas com alto autocontrole não resistem à tentação – elas a evitam.",
+      "quote_orig": "People with high self-control do not resist temptation – they avoid it.",
+      "literal": true
+     }
+    ],
+    "fontes": {
+     "9462c5b83bb1a4c42f420b1e94eff3a7": 4,
+     "30bb2794fdb0973ebe4f4b694c75373e": 4,
+     "2e41a5177692df6fb019e645e1b31a96": 4
+    },
+    "deriva": "",
+    "sugeridos": [
+     {
+      "titulo": "Why We Sleep",
+      "autor": "Matthew Walker",
+      "porque": "Traz a ciência dos ritmos circadianos e do ciclo vigília-sono, explicando por que a queda de energia pós-almoço é biológica e como quebrar o ciclo de compensação noturna."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8-primeiro-contratado",
+   "origem": "escrita pelo Claude a partir do contexto do Rodrigo (sem mesa de referência)",
+   "problema": "Meu negócio de uma pessoa só começou a ter mais demanda do que consigo entregar. Estou pensando em contratar o primeiro freelancer fixo para me ajudar na produção, mas tenho medo de perder qualidade e de virar gerente em vez de fazer o que gosto. Contrato agora, subo o preço ou recuso cliente?",
+   "cast": {
+    "ms": 34691,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "1e4f81fc4defd39b0158bcdbbe077955",
+      "autor": "Michael E. Gerber",
+      "titulo": "The E-Myth Revisited",
+      "cat": "Negócios & Estratégia",
+      "motivo": "Diagnostica a raiz do seu dilema: o medo do 'técnico' de virar gerente e como criar processos para delegar sem perder o padrão de qualidade."
+     },
+     {
+      "id": "478e4084abcd9300f6e268b235a7b793",
+      "autor": "Paul Jarvis",
+      "titulo": "Company of One",
+      "cat": "One Person Business",
+      "motivo": "Faz o contraponto direto à expansão: defende que você não é obrigado a contratar e pode escolher permanecer solo, lucrativo e focado no ofício."
+     },
+     {
+      "id": "9f9e1c0bd65f39f76f7fca29ac7b1a24",
+      "autor": "Daniel Priestley",
+      "titulo": "Oversubscribed",
+      "cat": "Growth & Aquisição",
+      "motivo": "Responde diretamente à sobrecarga de demanda ensinando a usar o excesso de procura para subir preços e limitar vagas em vez de inflar a operação."
+     },
+     {
+      "id": "6a236bbd3c872bd5c07c3fe16a48ecef",
+      "autor": "Dan Martell",
+      "titulo": "Buy Back Your Time",
+      "cat": "One Person Business",
+      "motivo": "Desarma o medo comportamental de 'virar gerente' ao ensinar a terceirizar apenas o que drena energia, comprando tempo de volta para o que você gosta de fazer."
+     },
+     {
+      "id": "4887317c66ce06ad1ab57e29bdd97e2c",
+      "autor": "Greg McKeown",
+      "titulo": "Essentialism",
+      "cat": "Desenvolvimento Pessoal",
+      "motivo": "Dá o respaldo humano e comportamental para a coragem de recusar clientes, adotando a disciplina do 'menos, porém melhor' para proteger sua entrega."
+     }
+    ],
+    "angulos": "Cobri a decisão estrutural de permanecer solo vs. expandir (Jarvis vs. Gerber), a alavanca de precificação por excesso de demanda (Priestley), a mecânica de delegar tarefas chatas sem virar gerente (Martell) e a postura comportamental para recusar clientes com firmeza (McKeown).",
+    "falta": ""
+   },
+   "council": {
+    "ms": 38484,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "478e4084abcd9300f6e268b235a7b793",
+      "autor": "Paul Jarvis",
+      "titulo": "Company of One"
+     },
+     {
+      "id": "3bc0de77aae834170f078bf87582d241",
+      "autor": "Alan Weiss",
+      "titulo": "Value Based Fees"
+     },
+     {
+      "id": "4887317c66ce06ad1ab57e29bdd97e2c",
+      "autor": "Greg McKeown",
+      "titulo": "Essentialism"
+     },
+     {
+      "id": "6a236bbd3c872bd5c07c3fe16a48ecef",
+      "autor": "Dan Martell",
+      "titulo": "Buy Back Your Time"
+     },
+     {
+      "id": "1e4f81fc4defd39b0158bcdbbe077955",
+      "autor": "Michael E. Gerber",
+      "titulo": "The E-Myth Revisited"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Alan Weiss",
+      "livro": "Value Based Fees",
+      "txt": "<b>Suba o preço imediatamente.</b> Se você tem mais demanda do que capacidade de entrega, seu preço está ridicularmente baixo. O mercado está te dizendo que você gera valor de sobra, e você está pensando como um tarefeiro com medo da própria sombra. Se você quer continuar executando sem virar chefe de ninguém, vire o Bentley do seu nicho: aumente o fee até a demanda se equilibrar. E se o cliente fizer questão absoluta de que <b>você pessoalmente</b> faça tudo para manter o filtro de qualidade, adicione um prêmio sobre o valor total.",
+      "quote": "custa mais se eu for o único a trabalhar no projeto, não menos.",
+      "quote_orig": "it costs more if I’m the only one to work on the project, not less.",
+      "literal": true
+     },
+     {
+      "autor": "Greg McKeown",
+      "livro": "Essentialism",
+      "txt": "O Alan quer filtrar por dinheiro, mas o buraco é mais fundo: é sobre foco radical. <b>Recuse clientes.</b> Deixar de dizer 'não' a projetos não-essenciais é, por definição, dizer sim por inércia e diluir sua qualidade. Veja o caso do restaurante El Bulli: recebia 2 milhões de pedidos de reserva por ano, mas atendia 50 pessoas por noite e fechava metade do ano para focar na essência do ofício. Se quer operar no nível mais alto, você precisa de espaço protegido, não de volume. Se seu objetivo é excelência, corte os 80% triviais; se quer apenas faturar em cima de qualquer oportunidade, continue aceitando tudo até queimar a largada.",
+      "quote": "a pergunta essencial: 'A que vou dizer não?'",
+      "quote_orig": "the essential question: \"What will I say no to?\"",
+      "literal": true
+     },
+     {
+      "autor": "Michael E. Gerber",
+      "livro": "The E-Myth Revisited",
+      "txt": "Você está vivendo o clássico drama do Técnico que abriu um negócio. Está com medo de contratar porque sabe que sua tentação será praticar <b>Gestão por Abdicação</b>: jogar a produção na mão de um freelancer e torcer para ele adivinhar o seu padrão. Se fizer isso sem método, a qualidade cai, o cliente reclama e você vai recuar em pânico para 'ficar pequeno de novo'. A saída não é fugir da contratação, é parar de depender de pessoas extraordinárias. Se você decidir trazer alguém, desenhe o processo antes. Crie o padrão, a ferramenta e o checklist.",
+      "quote": "O Sistema produz os resultados; suas pessoas gerenciam o sistema.",
+      "quote_orig": "The System produces the results; your people manage the system.",
+      "literal": true
+     }
+    ],
+    "fontes": {
+     "478e4084abcd9300f6e268b235a7b793": 1,
+     "3bc0de77aae834170f078bf87582d241": 4,
+     "4887317c66ce06ad1ab57e29bdd97e2c": 4,
+     "6a236bbd3c872bd5c07c3fe16a48ecef": 4,
+     "1e4f81fc4defd39b0158bcdbbe077955": 4
+    },
+    "deriva": "",
+    "sugeridos": []
+   }
+  },
+  {
+   "id": "s9-cliente-fora",
+   "origem": "escrita pelo Claude a partir do contexto do Rodrigo (sem mesa de referência)",
+   "problema": "Apareceu um cliente grande querendo um projeto que paga bem, mas é exatamente o tipo de trabalho que eu decidi parar de fazer quando me reposicionei. O dinheiro ajudaria muito agora. Aceito e arrisco confundir meu posicionamento, ou recuso e mantenho a linha?",
+   "cast": {
+    "ms": 17515,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "0743f39e1a02c2a96f59c261117100ec",
+      "autor": "Blair Enns",
+      "titulo": "The Win Without Pitching Manifesto",
+      "cat": "Negócios & Estratégia",
+      "motivo": "Defende a intransigência do especialista e o poder de caminhar embora para não virar fornecedor tarefeiro generalista."
+     },
+     {
+      "id": "f03bebd10a476dcf2c5d1cfe6aa1ceea",
+      "autor": "Mike Monteiro",
+      "titulo": "Design Is a Job",
+      "cat": "Design",
+      "motivo": "Traz a perspectiva dura e sem romantismo de quem trata serviço como negócio: avalia critérios práticos para recusar clientes sem falir o estúdio."
+     },
+     {
+      "id": "ab3a9e41b77a116c5ce62b0047822f77",
+      "autor": "Adrian Shaughnessy",
+      "titulo": "How to Be a Graphic Designer Without Losing Your Soul",
+      "cat": "Design",
+      "motivo": "Ataca exatamente o dilema existencial do criador entre aceitar projetos alimentícios por dinheiro versus proteger a integridade do portfólio."
+     },
+     {
+      "id": "4887317c66ce06ad1ab57e29bdd97e2c",
+      "autor": "Greg McKeown",
+      "titulo": "Essentialism",
+      "cat": "Desenvolvimento Pessoal",
+      "motivo": "Expõe o custo de oportunidade oculto: aceitar o projeto lucrativo do passado é, na prática, dizer 'não' ao tempo que consolidaria o novo posicionamento."
+     },
+     {
+      "id": "a2e02bf9a6df5d3578a90e13445217ae",
+      "autor": "Morgan Housel",
+      "titulo": "The Psychology of Money",
+      "cat": "Mente & Comportamento",
+      "motivo": "Questiona a raiz da ansiedade financeira, separando o que é necessidade real de sobrevivência e margem de segurança do que é medo de escassez."
+     }
+    ],
+    "angulos": "A mesa confronta a pureza estratégica do posicionamento (Enns), o pragmatismo operacional do prestador de serviço (Monteiro), o dilema moral da reputação de longo prazo (Shaughnessy), a disciplina comportamental de dizer não (McKeown) e a realidade psicológica do fluxo de caixa e sobrevivência (Housel).",
+    "falta": ""
+   },
+   "council": {
+    "ms": 30321,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "0743f39e1a02c2a96f59c261117100ec",
+      "autor": "Blair Enns",
+      "titulo": "The Win Without Pitching Manifesto"
+     },
+     {
+      "id": "ab3a9e41b77a116c5ce62b0047822f77",
+      "autor": "Adrian Shaughnessy",
+      "titulo": "How to Be a Graphic Designer Without Losing Your Soul"
+     },
+     {
+      "id": "900b6bd3089c79e385022c31cb6b1a05",
+      "autor": "Al Ries & Jack Trout",
+      "titulo": "Positioning"
+     },
+     {
+      "id": "4887317c66ce06ad1ab57e29bdd97e2c",
+      "autor": "Greg McKeown",
+      "titulo": "Essentialism"
+     },
+     {
+      "id": "a2e02bf9a6df5d3578a90e13445217ae",
+      "autor": "Morgan Housel",
+      "titulo": "The Psychology of Money"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Blair Enns",
+      "livro": "The Win Without Pitching Manifesto",
+      "txt": "Você acabou de receber o seu primeiro teste de verdade como especialista e já está tremendo na base. O cliente grande não te procurou porque respeita seu novo posicionamento; ele te procurou porque você ainda cheira ao generalista executor do passado. Se você aceitar, volta imediatamente para o papel de <b>tirador de pedido</b>. A reputação de uma firma de elite não se constrói com os trabalhos que ela aceita, mas com a coragem de caminhar embora daquilo que não se encaixa. Recusar esse projeto é exatamente o que vai provar — inclusive para você mesmo — que o seu novo negócio é para valer.",
+      "quote": "Ao dizer não, daremos poder e credibilidade ao nosso sim.",
+      "quote_orig": "By saying no we will give power and credibility to our yes.",
+      "literal": true
+     },
+     {
+      "autor": "Morgan Housel",
+      "livro": "The Psychology of Money",
+      "txt": "Blair fala de cima do pedestal da estratégia, mas <b>pureza teórica não paga boleto</b> nem compra oxigênio. A pergunta financeira aqui não é sobre ego ou status de consultor, é sobre <b>sobrevivência</b>. Qual é o tamanho da sua margem de segurança hoje? Se recusar esse projeto significa que o seu caixa vai secar em dois meses e você vai quebrar, pegar o dinheiro é a escolha razoável — porque para o longo prazo funcionar, você precisa continuar vivo no curto prazo. Agora, se o dinheiro 'ajudaria muito', mas você tem fôlego para pagar as contas básicas sem ele, aceitar é só ganância e ansiedade disfarçadas de prudência.",
+      "quote": "Ir bem com dinheiro tem pouco a ver com o quão inteligente você é e muito a ver com como você se comporta.",
+      "quote_orig": "Doing well with money has little to do with how smart you are and a lot to do with how you behave.",
+      "literal": true
+     },
+     {
+      "autor": "Greg McKeown",
+      "livro": "Essentialism",
+      "txt": "Cuidado com a mentira mais clássica de quem tenta agradar a todos: achar que você consegue fazer esse projeto 'só dessa vez' e ainda avançar no seu reposicionamento. <b>Não existe almoço grátis nos trade-offs</b>. Cada hora que você dedicar a esse cliente grande executando o trabalho velho é uma hora roubada da prospecção dos clientes certos do novo modelo. A Continental Airlines quase faliu tentando ser de baixo custo e de luxo ao mesmo tempo. Dizer sim para esse dinheiro fácil é, por definição, dizer não à sua nova carreira.",
+      "quote": "Uma posição estratégica não é sustentável a menos que haja concessões com outras posições.",
+      "quote_orig": "A strategic position is not sustainable unless there are trade-offs with other positions.",
+      "literal": true
+     }
+    ],
+    "fontes": {
+     "0743f39e1a02c2a96f59c261117100ec": 4,
+     "900b6bd3089c79e385022c31cb6b1a05": 4,
+     "4887317c66ce06ad1ab57e29bdd97e2c": 4
+    },
+    "deriva": "",
+    "sugeridos": []
+   }
+  },
+  {
+   "id": "s10-palestra-case",
+   "origem": "escrita pelo Claude a partir do contexto do Rodrigo (sem mesa de referência)",
+   "problema": "Fui convidado para falar 20 minutos num evento sobre um projeto meu que deu certo. Não quero fazer a apresentação chata de 'contexto, desafio, solução, resultado'. Quero que as pessoas lembrem da história e venham falar comigo depois. Como estruturo a fala?",
+   "cast": {
+    "ms": 19980,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "d7fe7222164f47c140d77a2ade6769be",
+      "autor": "Nancy Duarte",
+      "titulo": "Resonate - Present Visual Stories that Transform Audiences",
+      "cat": "Storytelling",
+      "motivo": "Ensina a substituir a estrutura clássica de relatório corporativo pela alternância de contraste dramático ('o que é' vs. 'o que poderia ser') e a criar um S.T.A.R. Moment inesquecível no palco."
+     },
+     {
+      "id": "a8a0fc9be3042a212d66978e6f5b3156",
+      "autor": "Matthew Dicks",
+      "titulo": "Storyworthy",
+      "cat": "Storytelling",
+      "motivo": "Entrega o método de palco oral (estilo The Moth) para transformar a execução do projeto em narrativa humana vulnerável, focando no momento de virada de cinco segundos em vez de listar marcos técnicos."
+     },
+     {
+      "id": "025319070fd139e000cfa979f9568abc",
+      "autor": "Chip Heath e Dan Heath",
+      "titulo": "Made to Stick",
+      "cat": "Storytelling",
+      "motivo": "Fornece a régua SUCCESs para garantir que a ideia central do projeto fixe na memória da plateia e supere a maldição do conhecimento de quem já domina o projeto."
+     },
+     {
+      "id": "ea3368621f185170433f33e8d4d218ca",
+      "autor": "Oren Klaff",
+      "titulo": "Pitch Anything",
+      "cat": "Copywriting & Vendas",
+      "motivo": "Explica a mecânica de reter informação e criar suspense na narrativa para não entregar tudo de bandeja, fazendo a plateia querer procurá-lo no final para saber mais."
+     },
+     {
+      "id": "e5739e0804dc49577123e003bd7ac461",
+      "autor": "John Medina",
+      "titulo": "12 Principles for Surviving a",
+      "cat": "Mente & Comportamento",
+      "motivo": "Calibra a biologia da atenção para uma fala exata de 20 minutos, ensinando a reiniciar o relógio cognitivo aos 10 minutos e ancorar o conceito geral antes dos detalhes."
+     }
+    ],
+    "angulos": "Cobriu a dramaturgia de palco contra apresentações chatas (Duarte), a técnica narrativa de vulnerabilidade humana (Dicks), os gatilhos de memorabilidade da ideia (Heath & Heath), a estratégia psicológica de atração pós-palestra (Klaff) e o ritmo biológico de atenção em 20 minutos (Medina).",
+    "falta": ""
+   },
+   "council": {
+    "ms": 29490,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "d7fe7222164f47c140d77a2ade6769be",
+      "autor": "Nancy Duarte",
+      "titulo": "Resonate - Present Visual Stories that Transform Audiences"
+     },
+     {
+      "id": "a8a0fc9be3042a212d66978e6f5b3156",
+      "autor": "Matthew Dicks",
+      "titulo": "Storyworthy"
+     },
+     {
+      "id": "ea3368621f185170433f33e8d4d218ca",
+      "autor": "Oren Klaff",
+      "titulo": "Pitch Anything"
+     },
+     {
+      "id": "025319070fd139e000cfa979f9568abc",
+      "autor": "Chip Heath e Dan Heath",
+      "titulo": "Made to Stick"
+     },
+     {
+      "id": "e5739e0804dc49577123e003bd7ac461",
+      "autor": "John Medina",
+      "titulo": "12 Principles for Surviving a"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Matthew Dicks",
+      "livro": "Storyworthy",
+      "txt": "Esqueça o projeto: a plateia não se importa com processos ou metodologias, ela se importa com <b>transformação humana</b>. Para não parecer relatório corporativo, comece pelo fim. Ache o momento exato de cinco segundos no projeto em que você mudou de ideia, teve medo de falhar ou aprendeu algo irreversível. Descobriu esse momento? O começo da sua fala tem que ser exatamente o <b>oposto</b> dele. Se no final você entendeu que precisava ouvir a equipe, comece no momento em que você achava que sabia tudo sozinho. Coloque risco real no início, mostre sua vulnerabilidade e termine com coração, nunca com piadinha.",
+      "quote": "onde você começa a sua história é a decisão mais importante que você vai tomar.",
+      "quote_orig": "where you start your story is the most important decision you will make.",
+      "literal": true
+     },
+     {
+      "autor": "Oren Klaff",
+      "livro": "Pitch Anything",
+      "txt": "Cuidado com o excesso de poesia. Se você quer que as pessoas venham falar com você depois, você <b>não pode entregar tudo no palco</b>. Entregar a solução completa empanturra o cérebro analítico da plateia e mata a curiosidade. Use um <b>intrigue frame</b>: coloque o problema no ápice do perigo, mostre que tudo estava prestes a ruir e revele o resultado grandioso, mas segure o 'molho secreto'. Não explique cada engrenagem técnica. Diga o que aconteceu, prove que deu certo e deixe claro que a mecânica profunda é algo que só quem senta com você entende. Quem entrega tudo no palco recebe aplauso educado; quem guarda o segredo recebe fila no final.",
+      "quote": "Coloque um homem na selva. Faça feras o atacarem. Ele conseguirá chegar a um lugar seguro?",
+      "quote_orig": "Put a man in the jungle. Have beasts attack him. Wil he get to safety?",
+      "literal": true
+     },
+     {
+      "autor": "Nancy Duarte",
+      "livro": "Resonate - Present Visual Stories that Transform Audiences",
+      "txt": "O Oren quer transformar sua palestra numa isca de vendas, mas se soar calculista demais, ninguém compra. O maior perigo ao falar de um 'projeto que deu certo' é você se colocar como o herói. <b>Você não é o herói; a plateia é o herói</b>. Você é apenas o Yoda, o guia. Em 20 minutos, monte um ritmo de vaivém: contraste o <b>'o que é'</b> (a realidade medíocre e frustrante que eles ainda vivem hoje) com o <b>'o que poderia ser'</b> (o novo patamar que você descobriu). E no meio do caminho, crie um <b>S.T.A.R. Moment</b>: traga um objeto físico, uma frase chocante ou uma foto crua do pior erro do projeto. É desse contraste e dessa imagem que eles vão lembrar no café.",
+      "quote": "O abismo entre o que é e o que poderia ser é estabelecido criando contraste.",
+      "quote_orig": "The gap between what is and what could be is established through creating contrast.",
+      "literal": true
+     }
+    ],
+    "fontes": {
+     "d7fe7222164f47c140d77a2ade6769be": 4,
+     "a8a0fc9be3042a212d66978e6f5b3156": 4,
+     "ea3368621f185170433f33e8d4d218ca": 3,
+     "025319070fd139e000cfa979f9568abc": 4,
+     "e5739e0804dc49577123e003bd7ac461": 2
+    },
+    "deriva": "",
+    "sugeridos": []
+   }
+  },
+  {
+   "id": "s11-drinks",
+   "origem": "escrita pelo Claude a partir do contexto do Rodrigo (sem mesa de referência)",
+   "problema": "Vou receber 10 amigos em casa no sábado e quero montar um cardápio curto de drinks autorais, uns 4, que eu consiga preparar sem passar a noite inteira no balcão. Gosto de coisas cítricas e pouco doces.",
+   "cast": {
+    "ms": 17534,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "4028f610472343ab13793b37b63d44f5",
+      "autor": "Dave Arnold",
+      "titulo": "Liquid Intelligence",
+      "cat": "Drinks",
+      "motivo": "Resolve o controle preciso da razão ácido-açúcar para o perfil cítrico seco e ensina técnicas de loteamento prévio (batching) para tirar você do balcão."
+     },
+     {
+      "id": "a36e1bffed4a7973a1eb5e12e7c4c231",
+      "autor": "Alex Day",
+      "titulo": "Cocktail Codex",
+      "cat": "Drinks",
+      "motivo": "Fornece a teoria estrutural de famílias de drinks (como a matriz Sour) para criar variações autorais consistentes sem partir do zero."
+     },
+     {
+      "id": "73ef6952fd9296edb7cc51344bdaad90",
+      "autor": "Jeffrey Morgenthaler",
+      "titulo": "The Bar Book",
+      "cat": "Drinks",
+      "motivo": "Estrutura a mise-en-place prática e a ordem técnica de preparo prévio (xaropes, sucos, medição) para agilizar o serviço para 10 pessoas."
+     },
+     {
+      "id": "a631f36eab9d65c67ad2d9abfbb7e8d7",
+      "autor": "Gary regan",
+      "titulo": "The joy of mixology",
+      "cat": "Drinks",
+      "motivo": "Ajuda a diversificar o cardápio curto de 4 drinks distribuindo-os por famílias estruturais diferentes, evitando que pareçam variações da mesma bebida."
+     },
+     {
+      "id": "8605389bdf887d48a256e65c72791db8",
+      "autor": "Danny Meyer",
+      "titulo": "Setting the Table",
+      "cat": "Negócios & Estratégia",
+      "motivo": "Traz a perspectiva de hospitalidade para desenhar uma dinâmica em que o anfitrião curte a festa com os amigos em vez de virar garçom da própria casa."
+     }
+    ],
+    "angulos": "Cobrimos formulação química e batching para agilidade (Arnold), arquitetura conceitual de receitas autorais (Day), mise-en-place de execução (Morgenthaler), curadoria de menu diversificado (Regan) e hospitalidade focada na presença do anfitrião (Meyer).",
+    "falta": ""
+   },
+   "council": {
+    "ms": 25080,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "a36e1bffed4a7973a1eb5e12e7c4c231",
+      "autor": "Alex Day",
+      "titulo": "Cocktail Codex"
+     },
+     {
+      "id": "4028f610472343ab13793b37b63d44f5",
+      "autor": "Dave Arnold",
+      "titulo": "Liquid Intelligence"
+     },
+     {
+      "id": "73ef6952fd9296edb7cc51344bdaad90",
+      "autor": "Jeffrey Morgenthaler",
+      "titulo": "The Bar Book"
+     },
+     {
+      "id": "a631f36eab9d65c67ad2d9abfbb7e8d7",
+      "autor": "Gary regan",
+      "titulo": "The joy of mixology"
+     },
+     {
+      "id": "8605389bdf887d48a256e65c72791db8",
+      "autor": "Danny Meyer",
+      "titulo": "Setting the Table"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Alex Day",
+      "livro": "Cocktail Codex",
+      "txt": "Não invente quatro receitas do nada. Monte o cardápio em cima de <b>templates estruturais</b>. Para um perfil cítrico e seco, você precisa de duas famílias: o <b>Highball</b> e o <b>Sour</b>. Faça dois Highballs autorais (um com base límpida e borbulhas bem ácidas, outro com perfil herbal) e dois Sours curtos. O Highball é montado direto no copo, sem coqueteleira, e resolve sua fila sem perder sofisticação.",
+      "quote": "O Highball é um modelo ao mesmo tempo muito simples e extremamente flexível.",
+      "quote_orig": "The Highball is a template that's both very simple and extremely flexible.",
+      "literal": true
+     },
+     {
+      "autor": "Dave Arnold",
+      "livro": "Liquid Intelligence",
+      "txt": "Se você tentar bater quatro sours na coqueteleira para dez pessoas, <b>vai passar a noite inteira lavando coqueteleira</b>. O segredo é física e pré-lote. Tranque a proporção fixa de <b>álcool:açúcar:ácido</b> antes da festa começar, calcule a diluição de gelo se for engarrafar ou deixe a base ácida pré-misturada na geladeira. Se quer drink cítrico sem doçura enjoativa, controle as gramas de açúcar por volume de ácido milimetricamente — sem chutar no olho.",
+      "quote": "",
+      "quote_orig": "",
+      "literal": null
+     },
+     {
+      "autor": "Danny Meyer",
+      "livro": "Setting the Table",
+      "txt": "Cuidado para a sua técnica não sabotar a <b>hospitalidade</b>. Seus amigos não foram até a sua casa para assistir a uma performance solitária atrás da pia; eles foram para estar com você. Se o serviço te isola dos convidados, a experiência falhou no primeiro contato. Deixe dois coquetéis em jarra ou garrafa de autosserviço e guarde a finalização rápida para no máximo um.",
+      "quote": "Quantas dessas coisas poderiam ser feitas pelo menos tão bem ou melhor por outra pessoa se ao menos eu estivesse disposto a abrir mão.",
+      "quote_orig": "How many of these things could be done at least as well or better by somebody else if only I were willing to let go.",
+      "literal": true
+     }
+    ],
+    "fontes": {},
+    "deriva": "",
+    "sugeridos": [
+     {
+      "titulo": "Batched & Bottled",
+      "autor": "Max Venning e Noel Venning",
+      "porque": "Ensina especificamente a técnica de pré-preparo, engarrafamento e serviço ágil de coquetéis para grupos sem perda de qualidade sensorial."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12-ia-produto",
+   "origem": "escrita pelo Claude a partir do contexto do Rodrigo (sem mesa de referência)",
+   "problema": "Quero usar IA de verdade dentro dos produtos digitais que desenho para clientes, não só como enfeite. Como decido onde a IA entra no produto, como desenho a experiência quando a resposta pode estar errada e como explico isso para um cliente que não é técnico?",
+   "cast": {
+    "ms": 17070,
+    "modelo": "gemini-3.8-flash",
+    "lista": 310,
+    "picks": [
+     {
+      "id": "5ac7363ae6bb9aa221e6139ae2328612",
+      "autor": "Dr. Marily Nika",
+      "titulo": "Building AI-Powered Products",
+      "cat": "Inteligência Artificial",
+      "motivo": "Fornece o critério de produto (discovery, build vs. buy e MVP sob incerteza) para decidir cirurgicamente onde a IA resolve uma dor real em vez de ser mero enfeite."
+     },
+     {
+      "id": "33f7e0b7ac5482125f15b658b9d176f6",
+      "autor": "Louise Macfadyen",
+      "titulo": "Designing AI Interfaces",
+      "cat": "UX, UI & Produto",
+      "motivo": "Resolve diretamente a camada de UX para sistemas probabilísticos, ensinando a sinalizar grounding, níveis de confiança e desenho de tolerância a falhas na interface."
+     },
+     {
+      "id": "117cab98e1fbd4fd8fb2793e8e35219a",
+      "autor": "Arvind Narayanan",
+      "titulo": "AI Snake Oil",
+      "cat": "Inteligência Artificial",
+      "motivo": "Traz o contraponto cético necessário para desarmar o hype e identificar tecnicamente onde modelos preditivos e generativos falham antes de prometer soluções mágicas."
+     },
+     {
+      "id": "52ce54a70388789a787c3fa850196012",
+      "autor": "Tom Greever",
+      "titulo": "Articulating Design Decisions",
+      "cat": "Design",
+      "motivo": "Ensina a defender decisões de design e alinhar expectativas diante de clientes e stakeholders, desmontando a resistência com escuta e argumentos de valor."
+     },
+     {
+      "id": "025319070fd139e000cfa979f9568abc",
+      "autor": "Chip Heath e Dan Heath",
+      "titulo": "Made to Stick",
+      "cat": "Storytelling",
+      "motivo": "Dá a ferramenta prática para quebrar a 'maldição do conhecimento' e traduzir o comportamento estocástico e falível da IA em analogias simples que leigos compreendem."
+     }
+    ],
+    "angulos": "Cobrimos estratégia de adoção de IA no produto, design de interface para incerteza/alucinação, ceticismo técnico anti-hype, relacionamento consultivo com o cliente e comunicação concreta para leigos.",
+    "falta": ""
+   },
+   "council": {
+    "ms": 27409,
+    "modelo": "gemini-3.8-flash",
+    "caiu": "",
+    "mesa": [
+     {
+      "id": "5ac7363ae6bb9aa221e6139ae2328612",
+      "autor": "Dr. Marily Nika",
+      "titulo": "Building AI-Powered Products"
+     },
+     {
+      "id": "33f7e0b7ac5482125f15b658b9d176f6",
+      "autor": "Louise Macfadyen",
+      "titulo": "Designing AI Interfaces"
+     },
+     {
+      "id": "52ce54a70388789a787c3fa850196012",
+      "autor": "Tom Greever",
+      "titulo": "Articulating Design Decisions"
+     },
+     {
+      "id": "117cab98e1fbd4fd8fb2793e8e35219a",
+      "autor": "Arvind Narayanan",
+      "titulo": "AI Snake Oil"
+     },
+     {
+      "id": "1513be708758d8c1b9c629103f1567fd",
+      "autor": "Cliff Kuang",
+      "titulo": "User Friendly - How the Hidden Rules of Design - Are Changing the Way We Live Work and Play"
+     }
+    ],
+    "replies": [
+     {
+      "autor": "Dr. Marily Nika",
+      "livro": "Building AI-Powered Products",
+      "txt": "O maior erro é começar perguntando <i>onde</i> enfiar IA. Se o software 1.0 (regras claras, código determinístico) resolve com custo menor e previsibilidade, <b>não use IA</b>. IA entra onde há incerteza real: prever comportamento, personalizar em escala ou automatizar síntese complexa. Quer definir o escopo? Avalie três eixos: viabilidade técnica, valor de negócio e desejabilidade do usuário. Se quer um produto escalável, foque em dor crítica do usuário e desenhe um MVP enxuto; se for só para impressionar diretoria, você vai queimar orçamento antes de descobrir se o modelo performa.",
+      "quote": "Introduzir IA na sua estratégia de produto não é apenas seguir tendências — trata-se de resolver problemas específicos alinhados às metas da empresa e às necessidades dos usuários.",
+      "quote_orig": "Introducing AI into your product strategy isn't just about following trends—it's about solving specific problems that align with your company's goals and user needs.",
+      "literal": true
+     },
+     {
+      "autor": "Louise Macfadyen",
+      "livro": "Designing AI Interfaces",
+      "txt": "A Nika organizou o escopo, mas o desastre acontece na ponta: quando a IA cospe uma resposta confiante e totalmente errada. O segredo da UX não é tentar mascarar a falha, é <b>tornar o grounding visível</b>. O usuário precisa enxergar a lente do sistema: qual fonte foi usada, qual modelo está rodando, se o modo é analítico ou criativo e qual o contexto geográfico ou funcional. Se você esconde isso, um erro banal destrói a credibilidade do produto inteiro. Além disso, se o fluxo tiver múltiplos passos ou comportamento autônomo, desenhe pontos explícitos de <b>pausa, inspeção e redirecionamento</b>.",
+      "quote": "Agentes introduzem preocupações mais profundas: como mostrar o que o sistema está fazendo, permitir pausar ou redirecionar, e construir confiança em um sistema que age sem instruções passo a passo.",
+      "quote_orig": "Agents introduce a deeper set of concerns: how to show what the system is doing, how to let the user pause or redirect it, and how to build trust in a system that is taking action without explicit step-by-step instructions.",
+      "literal": true
+     },
+     {
+      "autor": "Tom Greever",
+      "livro": "Articulating Design Decisions",
+      "txt": "A teoria técnica da Marily e a interface da Louise não valem nada se o cliente travar o projeto na apresentação. Não tente dar aula de machine learning ou probabilidade estocástica para quem não é técnico — isso só gera insegurança. Tenha <b>empatia com o stakeholder</b>: qual é a dor real de negócio dele? Risco jurídico? Clientes processando a empresa por alucinação? Custo operacional? Mostre a interface provando como o design gerencia esse risco comercial: 'Aqui a gente exige confirmação do humano para evitar erro financeiro; aqui a gente cita a fonte para evitar litígio'. Se você defender a decisão sob a ótica dos objetivos e medos dele, a aprovação vem.",
+      "quote": "Precisamos ver o mundo através dos olhos das pessoas que têm influência sobre o nosso projeto.",
+      "quote_orig": "We need to see the world through the eyes of the people who have influence over our project.",
+      "literal": true
+     }
+    ],
+    "fontes": {},
+    "deriva": "",
+    "sugeridos": []
+   }
+  }
+ ]
+}

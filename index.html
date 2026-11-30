@@ -152,6 +152,19 @@
   .bk .meta{padding:9px 10px 11px}
   .bk .bt{font-size:12.5px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .bk .ba{font-size:11px;color:var(--mut);margin-top:3px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  #lendo:empty{display:none}
+  #lendo:empty+.catrow{margin-top:2px}
+  .lendostrip{display:grid;grid-auto-flow:column;grid-auto-columns:150px;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 8px;margin:-2px -2px 0;scrollbar-width:thin}
+  .bkwrap.lendo .bk{height:100%}
+  .lendobar{height:3px;background:var(--panel3)}
+  .lendobar i{display:block;height:100%;background:var(--lime)}
+  .bk .lendopc{font-size:11px;color:var(--lime);font-weight:700;margin-top:4px}
+  .lendox{position:absolute;top:8px;right:8px;width:24px;height:24px;border:0;padding:0;border-radius:6px;background:rgba(0,0,0,.6);color:#eef3d6;font-family:inherit;font-size:16px;font-weight:600;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}
+  .bkwrap.lendo:hover .lendox,.lendox:focus-visible{opacity:1}
+  .lendox:hover{background:rgba(0,0,0,.85)}
+  @media(hover:none),(max-width:820px){.lendox{opacity:.85;width:20px;height:20px;font-size:13px;top:6px;right:6px}.lendostrip{grid-auto-columns:120px;gap:12px}}
+  .lendotira{font-size:12px;color:var(--faint);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .lendotira:hover{color:var(--mut)}
   .star{position:absolute;top:8px;right:8px;font-size:14px;background:rgba(0,0,0,.5);border-radius:6px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer}
   .empty{color:var(--faint);font-size:14px;padding:40px 4px}
   /* CONSELHEIROS (mesa) */
@@ -673,7 +686,7 @@ function closeSidebar(){document.getElementById('side').classList.remove('open')
 /* ===== ESTANTE ===== */
 let favs={}, favOnly=false, wishOnly=false, query='', sel={type:'all'}, expanded={}, wishlist=[];
 /* ===== gravacao local: avisa quando a cota do navegador estoura ===== */
-const LS_KEYS=['slos_projects','slos_active','slos_favs','slos_wishlist','slos_userlib','slos_bookchat','slos_booknotes','slos_conselho','slos_view','slos_marcas','slos_leitura','slos_marcadores'];
+const LS_KEYS=['slos_projects','slos_active','slos_favs','slos_wishlist','slos_userlib','slos_bookchat','slos_booknotes','slos_conselho','slos_view','slos_marcas','slos_leitura','slos_marcadores','slos_lendo_off'];
 let lsAvisou=false;
 function lsSet(k,v){
   try{localStorage.setItem(k,v);return true;}
@@ -761,7 +774,7 @@ function renderGrid(){
   if(!list.length){el.innerHTML='<div class="empty">Nada encontrado.</div>';return;}
   // só favoritos
   if(favOnly){el.innerHTML=sectionHTML('★ Favoritos',list,true);return;}
-  let html='';
+  let html=lendoMostra()?'<div id="lendo">'+lendoInner()+'</div>':'';
   const catsInView=[...new Set(list.map(b=>b.cat))];
   const favBooks=list.filter(b=>favs[b.hash]);
   // favoritos como primeira seção (quando há mais de uma categoria à vista)
@@ -771,7 +784,7 @@ function renderGrid(){
   ordered.forEach(c=>{const bs=list.filter(b=>b.cat===c);if(bs.length)html+=sectionHTML(c,bs,false);});
   // categorias fora dos grupos (ex: livros adicionados com categoria nova) — não somem
   catsInView.filter(c=>ordered.indexOf(c)<0).forEach(c=>{const bs=list.filter(b=>b.cat===c);if(bs.length)html+=sectionHTML(c||'Outros',bs,false);});
-  el.innerHTML=html;
+  el.innerHTML=html;lendoLargura();
 }
 function menteForBook(b){const t=norm(b.titulo).slice(0,24);return MENTES.find(m=>norm(m.titulo).slice(0,24)===t||norm(m.titulo).includes(norm((b.titulo||'').split('-')[0].trim()).slice(0,18)));}
 let libBusy=false, libActive=false;
@@ -929,7 +942,48 @@ function lrPct(i,n){return n?Math.round((i+1)/n*100):0;}
 function lrCtaHTML(idx){
   const b=BOOKS[idx];if(!b||!b.hash)return '';
   const p=lrLeitura()[b.hash];
-  return `<div class="lrcta" id="lrcta"><button class="lrabre" onclick="abrirLeitor(${idx})">📖 ${p&&p.n?`Continuar lendo · ${lrPct(p.i,p.n)}%`:'Ler o livro'}</button></div>`;
+  return `<div class="lrcta" id="lrcta"><button class="lrabre" onclick="abrirLeitor(${idx})">📖 ${p&&p.n?`Continuar lendo · ${lrPct(p.i,p.n)}%`:'Ler o livro'}</button>${lendoEsta(b.hash)?`<a class="lendotira" onclick="lendoTira('${b.hash}',event)">tirar de Lendo agora</a>`:''}</div>`;
+}
+/* ===== LENDO AGORA: primeira linha da Estante (busca vazia + "Todas"), a partir de slos_leitura.
+   Entra quem tem posicao salva entre 1% e 97% (mesma conta do "Continuar lendo"), mais recente primeiro, no maximo 8.
+   98%+ sai sozinho. Tirar a mao grava slos_lendo_off {hash:ts}; se o ts da leitura ficar mais novo (voltou a ler), volta. */
+function lendoOff(){try{const o=JSON.parse(localStorage.getItem('slos_lendo_off')||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+function lendoLista(){
+  const a=lrLeitura(),off=lendoOff(),vistos=new Set(),out=[];
+  BOOKS.forEach((b,idx)=>{
+    if(!b||!b.hash||vistos.has(b.hash))return;const p=a[b.hash];if(!p||!p.n)return;
+    const pc=lrPct(p.i|0,p.n),ts=+p.ts||0;if(pc<1||pc>97)return;
+    if(off[b.hash]!=null&&ts<=off[b.hash])return;
+    vistos.add(b.hash);out.push({b,idx,pc,ts});
+  });
+  return out.sort((x,y)=>y.ts-x.ts).slice(0,8);
+}
+function lendoEsta(h){return lendoLista().some(x=>x.b.hash===h);}
+function lendoMostra(){return !wishOnly&&!favOnly&&!libActive&&sel.type==='all'&&!String(query||'').trim();}
+function lendoCardHTML(x){const b=x.b;return `<div class="bkwrap lendo" data-h="${b.hash}"><div class="bk" onclick="abrirLeitor(${x.idx})" title="Continuar lendo · ${x.pc}%"><img class="cov" loading="lazy" decoding="async" src="${b.cover||''}" alt=""><div class="lendobar"><i style="width:${x.pc}%"></i></div><div class="meta"><div class="bt">${esc(b.titulo)}</div><div class="ba">${esc(b.autor)}</div><div class="lendopc">${x.pc}%</div></div></div><button class="lendox" onclick="lendoTira('${b.hash}',event)" title="Tirar de Lendo agora" aria-label="Tirar de Lendo agora">×</button></div>`;}
+function lendoInner(){const l=lendoLista();return l.length?`<div class="catrow">Lendo agora <span class="crn">${l.length}</span></div><div class="lendostrip">${l.map(lendoCardHTML).join('')}</div>`:'';}
+/* atualiza so a linha, sem remontar a estante (mantem a rolagem) */
+function lendoAtualiza(){const el=document.getElementById('lendo');if(el){el.innerHTML=lendoMostra()?lendoInner():'';lendoLargura();return;}if(lendoMostra())renderGrid();}
+/* card da linha com a largura da coluna da estante; o ResizeObserver refaz quando a grade muda (janela, ou estante que estava escondida) */
+function lendoLargura(){
+  const g=document.getElementById('grid');if(!g)return;
+  if(!window.__lendoRO&&window.ResizeObserver){window.__lendoRO=new ResizeObserver(()=>lendoLargura());window.__lendoRO.observe(g);}
+  const st=g.querySelector('.lendostrip'),c=g.querySelector('.grid > .bkwrap');if(!st)return;
+  const w=c?c.getBoundingClientRect().width:0;st.style.gridAutoColumns=w>0?w+'px':'';
+}
+function lendoGravaOff(h,v){const o=lendoOff();if(v==null)delete o[h];else o[h]=v;lsSet('slos_lendo_off',JSON.stringify(o));lendoAtualiza();gavetaAtualiza(h);}
+function lendoTira(h,ev){
+  if(ev){ev.stopPropagation();ev.preventDefault();}
+  const ant=lendoOff()[h];lendoGravaOff(h,Date.now());
+  toastDesfaz('Tirei de Lendo agora',()=>lendoGravaOff(h,ant==null?null:ant));
+}
+function toastDesfaz(msg,fn){
+  toast(msg);const t=document.getElementById('slostoast');if(!t)return;
+  const bt=document.createElement('button');bt.textContent='desfazer';bt.className='toastdesfaz';
+  bt.style.cssText='margin-left:6px;border:0;background:none;color:var(--lime);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:2px 4px;text-decoration:underline;text-underline-offset:3px';
+  let feito=false;bt.onclick=()=>{if(feito)return;feito=true;fn();t.style.opacity='0';t.style.pointerEvents='none';};
+  t.appendChild(bt);t.style.pointerEvents='auto';
+  clearTimeout(window.__tt);window.__tt=setTimeout(()=>{t.style.opacity='0';t.style.pointerEvents='none';},6000);
 }
 function lrMotivo(e){return e&&e.name==='AbortError'?'demorou demais':String((e&&e.message)||e||'erro');}
 function lrMotivoTrad(c){return {limite:'muitas traduções nesta hora, tenta mais tarde',tempo_esgotado:'demorou demais',rede:'sem conexão com o tradutor',vazio:'veio vazia'}[c]||c;}
@@ -1189,7 +1243,7 @@ function lrFecha(){
   document.getElementById('lr').classList.remove('on');lrSeq++;lrPronto=false;lrDesobserva();
   document.removeEventListener('selectionchange',lrSelMuda);lrFlutFecha();
   const h=lrB&&lrB.hash;lrB=null;
-  gavetaAtualiza(h);
+  gavetaAtualiza(h);lendoAtualiza();
 }
 /* re-renderiza a gaveta do livro (se aberta nele) sem perder a rolagem nem o que estava digitado */
 function gavetaAtualiza(hash){
@@ -1438,7 +1492,7 @@ function resetFstatus(){const s=document.getElementById('p_fstatus');if(s)s.text
 function syncNameChk(){const n=document.getElementById('p_nome'),c=document.getElementById('p_namechk');if(c)c.style.opacity=(n&&n.value.trim())?'1':'0';}
 let pendingDocs=[], briefed=true;
 function renderPendingDocs(){const el=document.getElementById('p_docs');if(!el)return;el.innerHTML=pendingDocs.map(d=>`<span class="docchip">📄 ${esc(d.name)} <span class="dz">${(d.chars/1000).toFixed(1)}k</span></span>`).join('');}
-function toast(msg){let t=document.getElementById('slostoast');if(!t){t=document.createElement('div');t.id='slostoast';t.style.cssText='position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#14150e;border:1px solid #3a4020;color:#eef3d6;padding:14px 22px;border-radius:14px;font-size:14.5px;font-weight:500;z-index:200;box-shadow:0 12px 40px rgba(0,0,0,.6);opacity:0;transition:opacity .2s;display:flex;align-items:center;gap:10px;max-width:90vw;text-align:left;pointer-events:none';document.body.appendChild(t);}t.innerHTML='<span style="color:var(--lime);font-size:17px;flex:0 0 auto">✓</span><span>'+esc(msg)+'</span>';requestAnimationFrame(()=>t.style.opacity='1');clearTimeout(window.__tt);window.__tt=setTimeout(()=>{t.style.opacity='0';},3600);}
+function toast(msg){let t=document.getElementById('slostoast');if(!t){t=document.createElement('div');t.id='slostoast';t.style.cssText='position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#14150e;border:1px solid #3a4020;color:#eef3d6;padding:14px 22px;border-radius:14px;font-size:14.5px;font-weight:500;z-index:200;box-shadow:0 12px 40px rgba(0,0,0,.6);opacity:0;transition:opacity .2s;display:flex;align-items:center;gap:10px;max-width:90vw;text-align:left;pointer-events:none';document.body.appendChild(t);}t.style.pointerEvents='none';t.innerHTML='<span style="color:var(--lime);font-size:17px;flex:0 0 auto">✓</span><span>'+esc(msg)+'</span>';requestAnimationFrame(()=>t.style.opacity='1');clearTimeout(window.__tt);window.__tt=setTimeout(()=>{t.style.opacity='0';},3600);}
 function lazyScript(src){return new Promise((res,rej)=>{if([...document.scripts].some(s=>s.src===src))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('falha ao carregar '+src));document.head.appendChild(s);});}
 async function extractFileText(file){
   const name=(file.name||'').toLowerCase();

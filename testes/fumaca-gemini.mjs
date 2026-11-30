@@ -2,12 +2,15 @@
 // uma vez cada rota que fala com o modelo. Confere que nenhuma chamada manda parametro
 // aposentado (temperature, topP, topK, thinkingBudget) e que cada resposta volta em JSON.
 //   GEMINI_API_KEY=... node testes/fumaca-gemini.mjs
+//   MOTOR_URL=https://broad-heart-33a0.rodrigobondioli.workers.dev node testes/fumaca-gemini.mjs
+//     → sem chave: chama o motor PUBLICADO (so confere as respostas; pula /pautas/gerar, que grava pautas reais)
 // Custa centavos (~13 chamadas no Flash, 1 tentativa no Pro). Nao entra no `node --test`.
 import io from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import worker from "../worker/worker.js";
 
-if (!process.env.GEMINI_API_KEY) { console.error("Falta GEMINI_API_KEY no ambiente."); process.exit(1); }
+const MOTOR = (process.env.MOTOR_URL || "").replace(/\/$/, "");
+if (!MOTOR && !process.env.GEMINI_API_KEY) { console.error("Falta GEMINI_API_KEY no ambiente."); process.exit(1); }
 const RAIZ = new URL("../", import.meta.url);
 const SITE = "https://site.local";
 const PROIBIDOS = ["temperature", "topP", "top_p", "topK", "top_k", "thinkingBudget", "thinking_budget"];
@@ -68,6 +71,7 @@ const env = { DB: d1(new DatabaseSync(":memory:")), GEMINI_API_KEY: process.env.
 const ctx = { waitUntil() {} };
 async function chama(path, body) {
   const corpo = JSON.stringify(body);
+  if (MOTOR) { const r = await fetchReal(MOTOR + path, { method: "POST", headers: { Origin: "https://superlivros.rodrigobondioli.com", "Content-Type": "application/json" }, body: corpo }); return { status: r.status, j: await r.json().catch(() => ({})) }; }
   const r = await worker.fetch(new Request("https://motor.local" + path, { method: "POST", headers: { Origin: "https://superlivros.rodrigobondioli.com", "Content-Type": "application/json", "Content-Length": String(corpo.length) }, body: corpo }), env, ctx);
   return { status: r.status, j: await r.json().catch(() => ({})) };
 }
@@ -88,10 +92,11 @@ const casos = [
 
 let falhas = 0;
 for (const [rota, body, ok] of casos) {
+  if (MOTOR && rota === "/pautas/gerar") { console.log("PULEI  /pautas/gerar  (no motor publicado grava pautas reais)"); continue; }
   const antes = chamadasGemini.length, t0 = Date.now();
   let r; try { r = await chama(rota, body); } catch (e) { r = { status: "excecao", j: { error: String(e) } }; }
   const minhas = chamadasGemini.slice(antes);
-  const passou = r.status === 200 && !!ok(r.j) && minhas.length > 0 && minhas.every((c) => !c.proibidos.length);
+  const passou = r.status === 200 && !!ok(r.j) && (MOTOR || minhas.length > 0) && minhas.every((c) => !c.proibidos.length);
   if (!passou) falhas++;
   console.log(`${passou ? "OK  " : "FALHOU"} ${rota.padEnd(14)} HTTP ${r.status}  ${((Date.now() - t0) / 1000).toFixed(1)}s  resposta: {${Object.keys(r.j).join(",")}}`);
   for (const c of minhas) console.log(`       └ ${c.modelo}  http ${c.http}  ${c.finishReason || ""}  json=${c.jsonValido}  config=${JSON.stringify(c.generationConfig)}${c.proibidos.length ? "  PROIBIDOS: " + c.proibidos : ""}${c.erro ? "  erro: " + c.erro : ""}  → {${c.chaves || ""}}`);
