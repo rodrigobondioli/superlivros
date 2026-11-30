@@ -174,8 +174,9 @@ test("6. abrir no livro abre rolado ate o bloco da marca, com a marca em destaqu
   assert.ok(a.visivel);
   await page.click("#accMarcas .mkitem:nth-child(1) .mkmeta a:has-text('abrir no livro')");
   await page.waitForFunction(() => document.getElementById("lr").classList.contains("on") && document.querySelector('.lrbloco[data-i="0"] mark.lrflash'));
-  assert.equal(await topo(page), 0, "abriu rolado ate o bloco da marca");
-  assert.equal(await page.textContent("#lrpct"), "10%");
+  const vis = await page.evaluate(() => { const sc = lrScroll().getBoundingClientRect(), r = lrBlocoEl(0).getBoundingClientRect(); return r.top >= sc.top - 1 && r.top < sc.bottom; });
+  assert.ok(vis, "abriu com o bloco da marca na tela");
+  assert.equal(await page.textContent("#lrpct"), await page.evaluate(() => lrPct(lrBlocoTopo().i, 10) + "%"), "a % e a do ponto de leitura");
   assert.equal(await page.$eval('.lrbloco[data-i="0"] mark.lrflash', (e) => e.textContent), "value of the work", "a marca em destaque");
   await page.waitForFunction(() => !document.querySelector("mark.lrflash"), null, { timeout: 4000 });
 });

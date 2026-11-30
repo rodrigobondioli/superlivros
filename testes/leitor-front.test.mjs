@@ -156,7 +156,7 @@ test("4. EN, PT e EN+PT", async () => {
 });
 
 test("5. fechar e reabrir volta no mesmo ponto, com 'voce parou aqui' por 3 s; o botao vira 'Continuar lendo · X%'", async () => {
-  await page.$eval("#lrscroll", (sc) => { const el = document.querySelector('.lrbloco[data-i="5"]'); sc.scrollTop += el.getBoundingClientRect().top - sc.getBoundingClientRect().top - 72 + 137; });
+  await page.$eval("#lrscroll", (sc) => { const el = document.querySelector('.lrbloco[data-i="5"]'); sc.scrollTop += el.getBoundingClientRect().top - sc.getBoundingClientRect().top - lrOff() + 137; });
   await espera(700);   // debounce de 500 ms
   const antes = await topo(page);
   assert.equal(antes.i, 5);
@@ -240,7 +240,7 @@ test("9b. botao '↪ marcador' no topo: some sem marcador; com 1 pula direto pro
   await page.waitForFunction(() => lrPronto);
   assert.equal(await visivel(page, "#lrbmir"), false, "sem marcador, sem botao");
   const vaiE = async (i, f) => { await page.evaluate(([i, f]) => lrIrPara(i, f), [i, f]); await page.waitForFunction((i) => { const t = lrBlocoTopo(); return lrPronto && t && t.i === i && t.el.querySelector(".lrtxt"); }, i); await espera(250); };
-  const linhaDe = (sel) => page.$eval(sel, (el) => Math.round(el.getBoundingClientRect().top - (document.getElementById("lrscroll").getBoundingClientRect().top + 72)));
+  const linhaDe = (sel) => page.$eval(sel, (el) => Math.round(el.getBoundingClientRect().top - (document.getElementById("lrscroll").getBoundingClientRect().top + lrOff())));
   // marca no meio do bloco 12: guarda o ponto exato
   await vaiE(12, 0.4);
   await page.click("#lrbmbtn");
@@ -376,7 +376,7 @@ test("12c. abrir num bloco do meio poe o comeco dele na linha de leitura (comput
     await page.click("#lrcta .lrabre");
     await page.waitForFunction(() => lrPronto && document.querySelector('.lrbloco[data-i="20"] .lrcel.tr .lrtxt[data-lado="trad"]') && document.querySelector('.lrbloco[data-i="17"] .lrtxt'));
     await espera(400);
-    const d = await page.evaluate(() => { const sc = lrScroll().getBoundingClientRect(), b = lrBlocoEl(20).getBoundingClientRect(); return Math.round(b.top - (sc.top + 72)); });
+    const d = await page.evaluate(() => { const sc = lrScroll().getBoundingClientRect(), b = lrBlocoEl(20).getBoundingClientRect(); return Math.round(b.top - (sc.top + lrOff())); });
     assert.ok(Math.abs(d) <= 2, w + "px: comeco do bloco na linha de leitura, nao " + d + "px fora");
     const t = await topo(page);
     assert.ok(t.i === 20 && t.px <= 2, w + "px: " + JSON.stringify(t));
@@ -386,6 +386,29 @@ test("12c. abrir num bloco do meio poe o comeco dele na linha de leitura (comput
     await page.evaluate(() => closeSheet());
   }
   await page.setViewportSize({ width: 1280, height: 800 });
+});
+
+test("12d. 'voce parou aqui' fica onde a pessoa lia (meio da tela), nao na primeira linha; e a tela volta igual", async () => {
+  // caso real (30/11/2026, #100M Offers): ele lia no meio da tela e a linha apareceu no topo, a 12% do bloco, quando o trecho dele estava a 57%
+  await page.evaluate(() => { localStorage.setItem("slos_lerlang", "pt"); openBook(0); });
+  await page.click("#lrcta .lrabre");
+  await page.waitForFunction(() => lrPronto);
+  await page.evaluate(() => lrIrPara(14, 0.3));
+  await page.waitForFunction(() => { const t = lrBlocoTopo(); return lrPronto && t && t.i === 14 && t.el.querySelector('.lrtxt[data-lado="trad"]'); });
+  await espera(800);
+  // onde esta, na tela, o comeco do bloco 15 antes de sair
+  const yAntes = await page.$eval('.lrbloco[data-i="14"]', (e) => Math.round(e.getBoundingClientRect().top));
+  await page.keyboard.press("Escape");
+  await page.click("#lrcta .lrabre");
+  await page.waitForSelector(".lrparou");
+  await page.waitForFunction(() => document.querySelector('.lrbloco[data-i="14"] .lrtxt[data-lado="trad"]'));
+  await espera(300);
+  const tela = await page.evaluate(() => { const sc = lrScroll().getBoundingClientRect(), l = document.querySelector(".lrparou").getBoundingClientRect(); return { alt: sc.height, y: l.top - sc.top }; });
+  assert.ok(tela.y > tela.alt * 0.3 && tela.y < tela.alt * 0.5, "a linha fica perto do meio da tela, nao no topo: " + JSON.stringify(tela));
+  const yDepois = await page.$eval('.lrbloco[data-i="14"]', (e) => Math.round(e.getBoundingClientRect().top));
+  assert.ok(Math.abs(yDepois - yAntes) <= 3, "a tela volta igual: " + JSON.stringify({ yAntes, yDepois }));
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => closeSheet());
 });
 
 test("13. marcadores e leitura entram no backup; nenhum erro na pagina", async () => {

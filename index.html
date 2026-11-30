@@ -340,7 +340,7 @@
   .lrflow.enpt{max-width:1400px}
   .lrsent{height:1px}
   #lrsentBot{min-height:100vh}#lrsentBot.fim{min-height:0}
-  #lrsentTop{min-height:42px}  /* 34px de respiro + 42 = o primeiro bloco do fluxo comeca logo abaixo da linha de leitura (LR_OFF 72); sem isso lrRolaAte nao alcanca a linha (scrollTop nao fica negativo) e a posicao nasce torta */
+  #lrsentTop{min-height:42px}  /* o JS (lrFolgaTopo) troca pela altura da linha de leitura (40% da tela) ao montar o fluxo; sem isso lrRolaAte nao alcanca a linha (scrollTop nao fica negativo) e a posicao nasce torta */
   .lrsent.fim#lrsentBot::after{content:'fim do livro';display:block;text-align:center;color:var(--faint);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:34px 0 0}
   .lrbloco{position:relative;display:grid;grid-template-columns:minmax(0,1fr);column-gap:56px;font-size:var(--lrfs);margin-bottom:1.1em}
   .lrflow.enpt .lrbloco{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -1077,24 +1077,29 @@ function lrPinta(i){
   if(bm&&mx)bm.style.top=mx.f>0?'calc('+(mx.f*100).toFixed(2)+'% - .6em)':'';   // no ponto exato da marcacao (marcador antigo: comeco do bloco)
   if(lrFlashMk){const mk=el.querySelector('mark[data-mk="'+lrFlashMk+'"]');if(mk){lrFlashMk='';mk.classList.add('lrflash');setTimeout(()=>mk.classList.remove('lrflash'),2100);}}
 }
-/* a linha de leitura fica LR_OFF px abaixo do topo: e por ela que se salva, se volta, se marca e se mede a %.
-   Mesma regua pra salvar e pra voltar, entao reabrir nao escorrega; e a linha "voce parou aqui" aparece inteira. */
-const LR_OFF=72;
+/* a linha de leitura fica a 40% da altura da area de leitura: e por ela que se salva, se volta, se marca e se mede a %.
+   Antes ficava no topo (72px) e o "voce parou aqui" caia na primeira linha da tela, acima de onde o leitor estava:
+   quem le rolando esta no meio da tela, nao no topo (caso real do #100M Offers, 30/11/2026: salvo a 12% do bloco, lendo a 57%).
+   Mesma regua pra salvar e pra voltar: reabrir mostra a mesma tela, sem escorregar. */
+const LR_FRAC=.4;
+function lrOff(){const sc=lrScroll();return sc&&sc.clientHeight?Math.round(sc.clientHeight*LR_FRAC):72;}
 /* bloco que esta na linha de leitura e quanto dele ja passou dela */
 function lrBlocoTopo(){
   const sc=lrScroll(),f=lrFlow();if(!sc||!f)return null;
-  const top=sc.getBoundingClientRect().top+LR_OFF;
+  const top=sc.getBoundingClientRect().top+lrOff();
   for(const el of f.querySelectorAll('.lrbloco')){const r=el.getBoundingClientRect();if(r.bottom>top+1)return {el,i:+el.dataset.i,f:Math.max(0,Math.min(1,(top-r.top)/(r.height||1)))};}
   return null;
 }
 /* muda o DOM sem a leitura pular: o ponto lido (fracao f do bloco do topo) fica no topo da tela,
    mesmo se o proprio bloco mudar de altura (a traducao chegou) ou se entrar coisa em cima */
 function lrSegura(fn){
-  const sc=lrScroll(),a=lrPronto?lrBlocoTopo():null,y0=a?a.el.getBoundingClientRect().top:0;
+  // no topo do comeco do livro, o comeco fica parado (a linha de leitura a 40% empurraria o comeco pra fora quando o bloco 1 cresce)
+  const sc=lrScroll(),fl=lrFlow(),b0=fl&&fl.querySelector('.lrbloco'),noComeco=!!(sc&&b0&&b0.dataset.i==='0'&&sc.scrollTop<=1);
+  const a=lrPronto&&!noComeco?lrBlocoTopo():null,y0=a?a.el.getBoundingClientRect().top:0;
   fn();
   if(!a||!a.el.isConnected)return;
   const r=a.el.getBoundingClientRect();
-  const d=a.f>0?(r.top+a.f*r.height)-(sc.getBoundingClientRect().top+LR_OFF):r.top-y0;
+  const d=a.f>0?(r.top+a.f*r.height)-(sc.getBoundingClientRect().top+lrOff()):r.top-y0;
   if(Math.abs(d)>.5)sc.scrollTop+=d;
 }
 function lrNovoBloco(i){const d=document.createElement('div');d.className='lrbloco';d.dataset.i=i;d.dataset.r=lrRs[i];d.innerHTML='<div class="lrcel or"></div><div class="lrcel tr"></div>';return d;}
@@ -1121,6 +1126,8 @@ function lrTraduzBloco(i,forca){
   lrSegura(()=>lrPinta(i));
   p.catch(()=>{}).then(()=>{if(lrB&&lrB.hash===h)lrSegura(()=>lrPinta(i));});
 }
+/* folga acima do primeiro bloco do fluxo: do tamanho da linha de leitura enquanto houver livro pra carregar em cima; zero no comeco do livro */
+function lrFolgaTopo(ini){const t=document.getElementById('lrsentTop'),fl=lrFlow();if(!t||!fl)return;const pad=parseFloat(getComputedStyle(fl).paddingTop)||0;t.style.minHeight=(ini>0?Math.max(0,lrOff()-pad):0)+'px';}
 async function lrMais(dir){
   if(!lrPronto||lrOcupado[dir])return;
   const n=lrRs.length;let a,b;
@@ -1128,6 +1135,7 @@ async function lrMais(dir){
   else{b=lrIni;a=Math.max(0,b-3);if(a>=b)return;lrIni=a;}
   lrOcupado[dir]=1;const seq=lrSeq;
   lrInsere(a,b,dir<0);lrAtualizaFim();
+  if(dir<0&&a===0)lrSegura(()=>lrFolgaTopo(0));   // chegou no comeco do livro: some o vazio de cima sem a leitura pular
   const ps=[];for(let i=a;i<b;i++)ps.push(lrCarregaBloco(i));
   await Promise.all(ps);
   if(seq!==lrSeq)return;
@@ -1150,7 +1158,7 @@ function lrObserva(){
 function lrDesobserva(){if(lrObs)lrObs.disconnect();if(lrObsTr)lrObsTr.disconnect();lrObs=lrObsTr=null;lrVis=new Set();}
 function lrRolaAte(i,f){
   const sc=lrScroll(),el=lrBlocoEl(i);if(!sc||!el)return;
-  sc.scrollTop=el.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop+(f||0)*el.offsetHeight-LR_OFF;
+  sc.scrollTop=el.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop+(f||0)*el.offsetHeight-lrOff();
 }
 function lrMostraParou(i,f,rot){
   const el=lrBlocoEl(i);if(!el)return;
@@ -1164,6 +1172,7 @@ async function lrAbreEm(i,f,op){
   const seq=++lrSeq;lrPronto=false;lrOcupado={};lrDesobserva();lrFlutFecha();lrFlashMk=op.mk||'';
   const fl=lrFlow();if(!fl)return;
   fl.innerHTML='<div class="lrsent" id="lrsentTop"></div><div class="lrsent" id="lrsentBot"></div>';
+  lrFolgaTopo(i);
   lrIni=i;lrFim=Math.min(n,i+4);
   lrInsere(i,lrFim,false);lrAtualizaFim();
   await lrCarregaBloco(i);
