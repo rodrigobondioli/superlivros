@@ -1,4 +1,4 @@
-// Teste do leitor no index.html, com Playwright de verdade e o motor (/ler/indice, /ler/pagina) simulado por page.route().
+// Leitor em scroll continuo (index.html), com Playwright de verdade e o motor (/ler/indice, /ler/pagina) simulado por page.route().
 //   node --test testes/leitor-front.test.mjs
 // Acha o Playwright como o pautas-front: PW_MODULO=..., ./node_modules ou qualquer projeto de ~/Developer.
 // Testa visibilidade e posicao (getBoundingClientRect / elementFromPoint), nao so presenca no DOM.
@@ -25,196 +25,266 @@ async function pegaPlaywright() {
   throw new Error("Playwright nao encontrado ou sem Chromium instalado.\n" + erros.join("\n") + "\nRode: npm i -D playwright && npx playwright install chromium   (ou PW_MODULO=...)");
 }
 
-/* ---------- motor simulado ---------- */
-const N = 10, RS = Array.from({ length: N }, (_, k) => 500 + k * 3);   // rowids fora de sequencia simples, como no indice
+/* ---------- motor simulado: 40 blocos de ~1.500 caracteres no livro em ingles, 6 no livro em portugues ---------- */
+const N = 40, RS = Array.from({ length: N }, (_, k) => 900 + k * 3);
+const RS_PT = Array.from({ length: 6 }, (_, k) => 5000 + k);
+const FRASE_EN = "The value of the work is in what you do with it, and this is not a small thing at all. ";
+const FRASE_PT = "O valor do trabalho está no que você faz com ele, e isso não é pouca coisa. ";
 let motor;
-function novoMotor(hashComTexto) { return { hash: hashComTexto, chamadas: [], falhaTrad: false, atrasoTrad: 250 }; }
+function novoMotor(h) { return { en: h.en, pt: h.pt, chamadas: [], atrasoTrad: 120 }; }
 async function instala(page) {
   await page.route(/\/ler\/(indice|pagina)$/, async (route) => {
     const r = route.request(); const u = new URL(r.url()); const b = JSON.parse(r.postData() || "{}");
-    motor.chamadas.push([u.pathname, b]);
+    motor.chamadas.push([u.pathname.endsWith("/indice") ? "indice" : "pagina", b]);
     const ok = (obj, status) => route.fulfill({ status: status || 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify(obj) });
-    if (u.pathname.endsWith("/indice")) return ok({ rs: b.livro === motor.hash ? RS : [] });
-    const i = RS.indexOf(b.r);
-    if (i < 0) return ok({ error: "trecho_desconhecido" }, 404);
-    const out = { txt: `ORIGINAL ${i + 1}. The value of the work is in what you do with it.\n\nSecond paragraph of page ${i + 1}. <b>no html</b>`, ingles: true, trad: "" };
-    if (b.traduzir) {
-      await new Promise((res) => setTimeout(res, motor.atrasoTrad));
-      if (motor.falhaTrad) out.trad_erro = "tempo_esgotado"; else out.trad = `TRADUCAO ${i + 1}. O valor do trabalho está no que você faz com ele.\n\nSegundo parágrafo.`;
-    }
+    if (u.pathname.endsWith("/indice")) return ok({ rs: b.livro === motor.en ? RS : b.livro === motor.pt ? RS_PT : [] });
+    const iPt = RS_PT.indexOf(b.r);
+    if (iPt >= 0) return ok({ txt: `PT ${iPt + 1}. ` + FRASE_PT.repeat(12), ingles: false, trad: "" });
+    const i = RS.indexOf(b.r); if (i < 0) return ok({ error: "x" }, 404);
+    const out = { txt: `BLOCO ${i + 1}. ` + FRASE_EN.repeat(16) + `\n\nFim do bloco ${i + 1}.`, ingles: true, trad: "" };
+    if (b.traduzir) { await new Promise((res) => setTimeout(res, motor.atrasoTrad)); out.trad = `TRADUCAO ${i + 1}. ` + FRASE_PT.repeat(18) + `\n\nFim da tradução ${i + 1}.`; }
     return ok(out);
   });
 }
-const caixa = (page, sel) => page.$eval(sel, (el) => { const r = el.getBoundingClientRect(); return { visivel: (!!el.offsetParent || getComputedStyle(el).position === "fixed" && getComputedStyle(el).display !== "none") && r.height > 0 && r.width > 0, dentroDaTela: r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth, top: r.top, left: r.left, right: r.right, bottom: r.bottom, w: r.width }; });
-const naFrente = (page, sel) => page.$eval(sel, (el) => { const r = el.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + Math.min(r.height / 2, 20); const t = document.elementFromPoint(x, y); return !!t && (t === el || el.contains(t)); });
-const paginas = () => motor.chamadas.filter((c) => c[0].endsWith("/pagina")).map((c) => [RS.indexOf(c[1].r) + 1, !!c[1].traduzir]);
+const caixa = (page, sel) => page.$eval(sel, (el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { visivel: cs.display !== "none" && cs.visibility !== "hidden" && (!!el.offsetParent || cs.position === "fixed") && r.height > 0 && r.width > 0, dentroDaTela: r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth, top: r.top, left: r.left, right: r.right, bottom: r.bottom, w: r.width, h: r.height }; });
+const visivel = async (page, sel) => (await page.$(sel)) ? (await caixa(page, sel)).visivel : false;
+const pedidos = (tipo, trad) => motor.chamadas.filter((c) => c[0] === tipo && (trad == null || !!c[1].traduzir === trad)).map((c) => RS.indexOf(c[1].r));
+/* bloco no topo da area de leitura e quantos px dele ja passaram */
+const topo = (page) => page.evaluate(() => { const t = lrBlocoTopo(); return t && { i: t.i, px: Math.round(t.f * t.el.offsetHeight) }; });   // a linha de leitura do app
+const blocos = (page) => page.$$eval("#lrflow .lrbloco", (els) => els.map((e) => +e.dataset.i));
+const naTela = (page) => page.evaluate(() => { const sc = document.getElementById("lrscroll").getBoundingClientRect(); return [...document.querySelectorAll("#lrflow .lrbloco")].filter((e) => { const r = e.getBoundingClientRect(); return r.bottom > sc.top && r.top < sc.bottom + 150; }).map((e) => +e.dataset.i); });
+const rola = (page, y) => page.$eval("#lrscroll", (sc, y) => { sc.scrollTop = y; }, y);
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
-let browser, context, page, erros = [], hash, hashVazio;
+let browser, page, erros = [];
 before(async () => {
   ({ browser } = await pegaPlaywright());
-  context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   page = await context.newPage();
   page.on("pageerror", (e) => erros.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error" && !/ERR_FILE_NOT_FOUND|Failed to load resource/.test(m.text())) erros.push("console: " + m.text()); });
   await page.goto(PAGINA);
-  await page.evaluate(() => { localStorage.removeItem("slos_leitura"); localStorage.removeItem("slos_lerfs"); localStorage.removeItem("slos_lertrad"); });
+  await page.evaluate(() => { ["slos_leitura", "slos_lerfs", "slos_lerlang", "slos_marcadores", "slos_marcas"].forEach((k) => localStorage.removeItem(k)); });
   await page.reload();
   await page.waitForSelector(".bk");
-  [hash, hashVazio] = await page.evaluate(() => [BOOKS[0].hash, BOOKS[1].hash]);
-  motor = novoMotor(hash);
+  const h = await page.evaluate(() => ({ en: BOOKS[0].hash, pt: BOOKS[1].hash, vazio: BOOKS[2].hash }));
+  motor = novoMotor(h);
   await instala(page);
 });
 after(async () => { if (browser) await browser.close(); });
 
-test("1. a gaveta do livro tem o botao 'Ler o livro', visivel logo abaixo da capa", async () => {
+test("1. a gaveta tem 'Ler o livro' visivel; abre em tela cheia, sem anterior/proxima, com o seletor EN · PT · EN+PT (PT por padrao)", async () => {
   await page.evaluate(() => openBook(0));
-  await page.waitForSelector("#lrcta .lrabre");
-  const b = await caixa(page, "#lrcta .lrabre"), hero = await caixa(page, ".bkhero");
-  assert.ok(b.visivel && b.dentroDaTela, "botao na tela: " + JSON.stringify(b));
-  assert.ok(b.top >= hero.bottom && b.top - hero.bottom < 40, "logo abaixo do bkhero");
-  assert.ok(await naFrente(page, "#lrcta .lrabre"), "nada por cima do botao");
+  const b = await caixa(page, "#lrcta .lrabre");
+  assert.ok(b.visivel && b.dentroDaTela);
   assert.match(await page.textContent("#lrcta"), /Ler o livro/);
-  assert.equal(await page.$eval("#lrcta .lrabre", (e) => getComputedStyle(e).backgroundColor), "rgb(231, 249, 154)", "lima");
-});
-
-test("2. abre em tela cheia por cima da gaveta: original na hora, depois a traducao; ja pre-carrega a proxima", async () => {
   await page.click("#lrcta .lrabre");
   const lr = await caixa(page, "#lr");
-  assert.ok(lr.visivel && lr.top === 0 && lr.left === 0 && lr.w === 1280, "tela cheia: " + JSON.stringify(lr));
-  await page.waitForSelector("#lrorig .lrtxt");
-  assert.match(await page.textContent("#lrorig"), /^ORIGINAL 1\./);
-  assert.match(await page.textContent("#lrtrad"), /Traduzindo/, "enquanto traduz, avisa");
-  assert.equal(await page.$eval("#lrorig .lrtxt", (e) => e.innerHTML.includes("&lt;b&gt;")), true, "texto do livro entra como texto");
-  await page.waitForSelector("#lrtrad .lrtxt");
-  assert.match(await page.textContent("#lrtrad"), /^TRADUCAO 1\./);
-  const or = await caixa(page, "#lrcolor"), tr = await caixa(page, "#lrcoltr");
-  assert.ok(or.visivel && tr.visivel && Math.abs(or.top - tr.top) < 2 && tr.left >= or.right - 1, "duas colunas lado a lado: " + JSON.stringify([or, tr]));
-  assert.ok(await naFrente(page, "#lrorig .lrtxt") && await naFrente(page, "#lrtrad .lrtxt"), "o leitor fica por cima da gaveta");
-  const st = await page.$eval("#lrtrad .lrtxt", (e) => { const c = getComputedStyle(e); return { fam: c.fontFamily, ws: c.whiteSpace, fs: c.fontSize, lh: parseFloat(c.lineHeight) / parseFloat(c.fontSize) }; });
-  assert.match(st.fam, /Georgia/); assert.equal(st.ws, "pre-line"); assert.equal(st.fs, "19px"); assert.ok(Math.abs(st.lh - 1.72) < 0.02);
-  assert.equal(await page.textContent("#lrpag"), "pág. 1 de 10 · 10%");
-  assert.equal(await page.$eval("#lrant", (e) => e.disabled), true);
-  for (const sel of ["#lrant", "#lrprox", "#lrbar", "#lrtradbtn", ".lrtop .lrb[aria-label='Fechar']"]) {
-    const c = await caixa(page, sel); assert.ok(c.visivel && c.dentroDaTela, sel + " na tela: " + JSON.stringify(c));
-  }
-  await page.waitForFunction(() => document.querySelectorAll("#lr").length && true);
-  await new Promise((r) => setTimeout(r, 400));
-  assert.deepEqual(paginas(), [[1, false], [1, true], [2, true]], "original, traducao, e a proxima ja com traducao");
+  assert.ok(lr.visivel && lr.top === 0 && lr.w === 1280, "tela cheia");
+  assert.equal(await page.$("#lrant"), null); assert.equal(await page.$("#lrprox"), null);
+  const seg = await caixa(page, "#lrlang"); assert.ok(seg.visivel && seg.dentroDaTela, "seletor na tela");
+  assert.deepEqual(await page.$$eval("#lrlang button", (els) => els.map((e) => e.textContent)), ["EN", "PT", "EN+PT"]);
+  assert.equal(await page.$eval("#lrlang button.on", (e) => e.textContent), "PT");
+  const bm = await caixa(page, "#lrbmbtn"); assert.ok(bm.visivel && bm.dentroDaTela, "botao 🔖 na tela");
 });
 
-test("3. seta pra direita vai pra proxima, que ja veio pronta; posicao salva", async () => {
-  const antes = paginas().length;
-  await page.keyboard.press("ArrowRight");
-  await page.waitForFunction(() => /^ORIGINAL 2\./.test(document.getElementById("lrorig").textContent));
-  assert.match(await page.textContent("#lrtrad"), /^TRADUCAO 2\./, "traducao na hora, do pre-carregamento");
-  assert.equal(await page.textContent("#lrpag"), "pág. 2 de 10 · 20%");
-  assert.equal(await page.$eval("#lrfill", (e) => e.style.width), "20%");
-  await new Promise((r) => setTimeout(r, 400));
-  assert.deepEqual(paginas().slice(antes), [[3, true]], "so pre-carregou a 3");
-  const pos = await page.evaluate((h) => JSON.parse(localStorage.getItem("slos_leitura"))[h], hash);
-  assert.equal(pos.i, 1); assert.equal(pos.n, 10);
-  await page.keyboard.press("ArrowLeft");
-  await page.waitForFunction(() => /^ORIGINAL 1\./.test(document.getElementById("lrorig").textContent));
-  await page.click("#lrprox");
-  await page.waitForFunction(() => /^ORIGINAL 2\./.test(document.getElementById("lrorig").textContent));
+test("2. abre no bloco 1 + 3 seguintes; PT mostra o original esmaecido com 'traduzindo…' e depois a traducao; so traduz o que esta na tela", async () => {
+  await page.waitForSelector('.lrbloco[data-i="0"] .lrcel.tr .lrpendlab');
+  assert.match(await page.textContent('.lrbloco[data-i="0"] .lrcel.tr .lrpendlab'), /traduzindo/);
+  assert.ok(Number(await page.$eval('.lrbloco[data-i="0"] .lrpend .lrtxt', (e) => getComputedStyle(e).opacity)) < 0.5, "original esmaecido");
+  assert.equal(await visivel(page, '.lrbloco[data-i="0"] .lrcel.or'), false, "no PT a coluna do original some");
+  await page.waitForSelector('.lrbloco[data-i="0"] .lrcel.tr .lrtxt[data-lado="trad"]');
+  assert.match(await page.textContent('.lrbloco[data-i="0"] .lrcel.tr'), /^TRADUCAO 1\./);
+  await espera(400);
+  const carregados = await blocos(page);
+  assert.ok(carregados.slice(0, 4).join() === "0,1,2,3", "bloco salvo + 3: " + carregados);
+  const vistos = await naTela(page), traduzidos = pedidos("pagina", true);
+  assert.ok(traduzidos.length >= 1 && traduzidos.every((i) => vistos.includes(i)), "so traduz bloco na tela: " + JSON.stringify({ traduzidos, vistos }));
+  assert.ok(!traduzidos.includes(3), "o bloco 4, fora da tela, nao foi traduzido");
+  const t = await caixa(page, '.lrbloco[data-i="0"] .lrcel.tr .lrtxt');
+  assert.ok(t.w <= 720 && t.left > 200, "uma coluna limpa no centro: " + JSON.stringify(t));
+  const st = await page.$eval('.lrbloco[data-i="0"] .lrcel.tr .lrtxt', (e) => getComputedStyle(e).fontFamily);
+  assert.match(st, /Georgia/);
+  assert.match(await page.textContent("#lrpct"), /^3%$/);
 });
 
-test("4. A+ / A- mudam a letra (14 a 28) e salvam", async () => {
-  await page.click(".lrtop .lrb[aria-label='Letra maior']");
-  assert.equal(await page.$eval("#lrorig .lrtxt", (e) => getComputedStyle(e).fontSize), "21px");
-  assert.equal(await page.evaluate(() => localStorage.getItem("slos_lerfs")), "21");
-  for (let k = 0; k < 10; k++) await page.click(".lrtop .lrb[aria-label='Letra maior']");
-  assert.equal(await page.evaluate(() => localStorage.getItem("slos_lerfs")), "28", "teto 28");
-  for (let k = 0; k < 10; k++) await page.click(".lrtop .lrb[aria-label='Letra menor']");
-  assert.equal(await page.evaluate(() => localStorage.getItem("slos_lerfs")), "14", "piso 14");
-  await page.evaluate(() => { localStorage.setItem("slos_lerfs", "19"); document.getElementById("lr").style.setProperty("--lrfs", "19px"); });
+test("3. rolar ate o fim carrega mais blocos, sem rebuscar nenhum; a % do rodape acompanha", async () => {
+  for (let k = 0; k < 6; k++) { await page.$eval("#lrscroll", (sc) => { sc.scrollTop = sc.scrollHeight; }); await espera(250); }
+  const carregados = await blocos(page);
+  assert.ok(carregados.length >= 10, "carregou mais: " + carregados.length);
+  assert.deepEqual(carregados, [...carregados].sort((a, b) => a - b), "em ordem");
+  assert.deepEqual(carregados, carregados.map((_, k) => k), "sem buraco");
+  const orig = pedidos("pagina", false);
+  assert.equal(new Set(orig).size, orig.length, "nenhum bloco pedido duas vezes");
+  const tr = pedidos("pagina", true);
+  assert.equal(new Set(tr).size, tr.length, "nenhuma traducao pedida duas vezes");
+  assert.ok(tr.length < carregados.length, "nao traduziu tudo o que carregou");
+  const t = await topo(page);
+  assert.equal(await page.textContent("#lrpct"), Math.round((t.i + 1) / N * 100) + "%");
+  assert.equal(await page.$eval("#lrfill", (e) => e.style.width), Math.round((t.i + 1) / N * 100) + "%");
+  const bar = await caixa(page, "#lrbar"); assert.ok(bar.visivel && bar.dentroDaTela && bar.w > 900, "barra fina e larga");
 });
 
-test("5. clicar na barra pula pro ponto do livro", async () => {
-  const bar = await caixa(page, "#lrbar");
-  await page.mouse.click(bar.left + bar.w * 0.75, (bar.top + bar.bottom) / 2);
-  await page.waitForFunction(() => /^ORIGINAL 8\./.test(document.getElementById("lrorig").textContent));
-  assert.equal(await page.textContent("#lrpag"), "pág. 8 de 10 · 80%");
-  await page.waitForSelector("#lrtrad .lrtxt");
+test("4. EN, PT e EN+PT", async () => {
+  await rola(page, 0); await espera(300);
+  await page.click("#lrlang button[data-l='en']");
+  assert.equal(await page.evaluate(() => localStorage.getItem("slos_lerlang")), "en");
+  assert.equal(await visivel(page, '.lrbloco[data-i="0"] .lrcel.tr'), false);
+  const or = await caixa(page, '.lrbloco[data-i="0"] .lrcel.or');
+  assert.ok(or.visivel && or.w <= 720, "EN: so o original, uma coluna");
+  const antes = pedidos("pagina", true).length;
+  await rola(page, 3000); await espera(400);
+  assert.equal(pedidos("pagina", true).length, antes, "no EN nao pede traducao");
+  await rola(page, 0); await espera(200);
+  await page.click("#lrlang button[data-l='enpt']");
+  await page.waitForSelector('.lrbloco[data-i="1"] .lrcel.tr .lrtxt[data-lado="trad"]');
+  const a = await caixa(page, '.lrbloco[data-i="0"] .lrcel.or'), b = await caixa(page, '.lrbloco[data-i="0"] .lrcel.tr');
+  assert.ok(a.visivel && b.visivel && Math.abs(a.top - b.top) < 1 && b.left > a.right, "EN+PT: lado a lado, alinhados no bloco: " + JSON.stringify([a, b]));
+  const b1o = await caixa(page, '.lrbloco[data-i="1"] .lrcel.or'), b1t = await caixa(page, '.lrbloco[data-i="1"] .lrcel.tr');
+  assert.ok(Math.abs(b1o.top - b1t.top) < 1, "o bloco seguinte comeca na mesma linha nas duas colunas");
+  await page.click("#lrlang button[data-l='pt']");
+  assert.equal(await visivel(page, '.lrbloco[data-i="0"] .lrcel.or'), false);
+  assert.ok(await visivel(page, '.lrbloco[data-i="0"] .lrcel.tr'));
+  assert.equal(await page.$eval("#lrlang button.on", (e) => e.dataset.l), "pt");
 });
 
-test("6. traducao que falha mostra o motivo e 'tentar de novo' funciona", async () => {
-  motor.falhaTrad = true;
-  await page.mouse.click(1, 1);   // nada
-  await page.click("#lrprox");    // pag 9 (o pre-carregamento ja tinha vindo com traducao ok antes de ligar a falha?)
-  await page.waitForFunction(() => /^ORIGINAL 9\./.test(document.getElementById("lrorig").textContent));
-  await page.click("#lrprox");    // pag 10: pre-carregada ja com a falha
-  await page.waitForFunction(() => /^ORIGINAL 10\./.test(document.getElementById("lrorig").textContent));
-  await page.waitForFunction(() => /não veio/.test(document.getElementById("lrtrad").textContent), null, { timeout: 5000 });
-  assert.match(await page.textContent("#lrtrad"), /demorou demais/);
-  const a = await caixa(page, "#lrtrad .lrmsg a"); assert.ok(a.visivel && a.dentroDaTela);
-  motor.falhaTrad = false;
-  await page.click("#lrtrad .lrmsg a");
-  assert.match(await page.textContent("#lrtrad"), /Traduzindo/);
-  await page.waitForSelector("#lrtrad .lrtxt");
-  assert.match(await page.textContent("#lrtrad"), /^TRADUCAO 10\./);
-  assert.equal(await page.$eval("#lrprox", (e) => e.disabled), true, "ultima pagina: sem proxima");
-});
-
-test("7. desligar a Traducao deixa uma coluna so, e lembra", async () => {
-  await page.click("#lrtradbtn");
-  assert.equal(await page.evaluate(() => localStorage.getItem("slos_lertrad")), "0");
-  const tr = await page.$eval("#lrcoltr", (e) => !!e.offsetParent);
-  assert.equal(tr, false, "coluna da traducao some");
-  const or = await caixa(page, "#lrcolor");
-  assert.ok(or.visivel && or.left > 100 && 1280 - or.right > 100, "original centralizado: " + JSON.stringify(or));
-  await page.click("#lrtradbtn");
-  assert.equal(await page.evaluate(() => localStorage.getItem("slos_lertrad")), "1");
-  await page.waitForSelector("#lrtrad .lrtxt");
-});
-
-test("8. Esc fecha e a gaveta mostra 'Continuar lendo' com a pagina e o percentual", async () => {
+test("5. fechar e reabrir volta no mesmo ponto, com 'voce parou aqui' por 3 s; o botao vira 'Continuar lendo · X%'", async () => {
+  await page.$eval("#lrscroll", (sc) => { const el = document.querySelector('.lrbloco[data-i="5"]'); sc.scrollTop += el.getBoundingClientRect().top - sc.getBoundingClientRect().top - 72 + 137; });
+  await espera(700);   // debounce de 500 ms
+  const antes = await topo(page);
+  assert.equal(antes.i, 5);
+  const pos = await page.evaluate((h) => JSON.parse(localStorage.getItem("slos_leitura"))[h], motor.en);
+  assert.equal(pos.i, 5); assert.equal(pos.n, N); assert.ok(pos.f > 0 && pos.f < 1, "guarda o deslocamento dentro do bloco: " + pos.f);
   await page.keyboard.press("Escape");
-  assert.equal(await page.$eval("#lr", (e) => getComputedStyle(e).display !== "none" && e.getBoundingClientRect().height > 0), false, "leitor fechado");
-  assert.ok((await caixa(page, "#sheet")).visivel, "a gaveta continua aberta embaixo");
-  assert.match(await page.textContent("#lrcta"), /Continuar lendo/);
-  assert.match(await page.textContent("#lrcta"), /parou na pág\. 10 de 10 · 100%/);
-  const p = await caixa(page, "#lrcta .lrpos"); assert.ok(p.visivel && p.dentroDaTela);
-  // reabrir volta na pagina salva, sem pedir o indice de novo
-  const nIdx = motor.chamadas.filter((c) => c[0].endsWith("/indice")).length;
+  assert.equal(await page.$eval("#lr", (e) => e.classList.contains("on")), false);
+  assert.equal((await page.textContent("#lrcta .lrabre")).trim(), "📖 Continuar lendo · 15%");
   await page.click("#lrcta .lrabre");
-  await page.waitForFunction(() => /^ORIGINAL 10\./.test(document.getElementById("lrorig").textContent));
-  assert.equal(motor.chamadas.filter((c) => c[0].endsWith("/indice")).length, nIdx, "indice em cache");
-  await page.click(".lrtop .lrb[aria-label='Fechar']");
+  await page.waitForSelector(".lrparou");
+  const depois = await topo(page);
+  assert.equal(depois.i, 5);
+  assert.ok(Math.abs(depois.px - antes.px) <= 4, "mesmo ponto dentro do bloco: " + JSON.stringify({ antes, depois }));
+  const linha = await caixa(page, ".lrparou span");
+  assert.ok(linha.visivel && linha.dentroDaTela, "linha 'voce parou aqui' na tela");
+  assert.equal((await page.textContent(".lrparou span")).trim(), "você parou aqui");
+  await page.waitForSelector(".lrparou", { state: "detached", timeout: 5000 });
 });
 
-test("9. livro sem trechos no indice: mensagem do PDF escaneado", async () => {
+test("6. reabriu no meio: carrega os blocos de cima sem a leitura pular", async () => {
+  await page.waitForFunction(() => document.querySelector('#lrflow .lrbloco[data-i="2"] .lrtxt'));
+  const carregados = await blocos(page);
+  assert.ok(carregados[0] <= 2, "carregou os anteriores: " + carregados);
+  const t = await topo(page);
+  assert.equal(t.i, 5, "continua no mesmo bloco depois de carregar o que vem antes");
+  await page.$eval("#lrscroll", (sc) => { sc.scrollTop = 0; });
+  await espera(400);
+  assert.equal((await blocos(page))[0], 0, "rolando pra cima chega no comeco");
+});
+
+test("7. clicar na barra pula pro ponto do livro", async () => {
+  const bar = await caixa(page, "#lrbar");
+  await page.mouse.click(bar.left + bar.w * 0.75, bar.top + bar.h / 2);
+  await page.waitForFunction(() => { const t = lrBlocoTopo(); return t && t.i === 30 && t.el.querySelector(".lrtxt"); });
+  assert.equal(await page.textContent("#lrpct"), "78%");
+});
+
+test("8. espaco rola o livro mesmo com o foco num botao do topo", async () => {
+  await page.focus("#lrlang button[data-l='pt']");
+  const y0 = await page.$eval("#lrscroll", (sc) => sc.scrollTop);
+  await page.keyboard.press(" ");
+  await espera(300);
+  assert.ok((await page.$eval("#lrscroll", (sc) => sc.scrollTop)) > y0 + 200, "rolou");
+  assert.equal(await page.$eval("#lrlang button.on", (e) => e.dataset.l), "pt", "nao apertou o botao focado");
+});
+
+test("9. marcador 🔖: salva no bloco do topo, aparece na margem, na gaveta, e abre no lugar certo; clicar no 🔖 da margem tira", async () => {
+  const t = await topo(page);
+  await page.click("#lrbmbtn");
+  await page.waitForFunction(() => /Marcador salvo/.test((document.getElementById("slostoast") || {}).textContent || ""));
+  const mk = await page.evaluate((h) => JSON.parse(localStorage.getItem("slos_marcadores"))[h], motor.en);
+  assert.equal(mk.length, 1); assert.equal(mk[0].r, RS[t.i]); assert.equal(mk[0].pg, t.i);
+  assert.match(mk[0].trecho, /^TRADUCAO \d+\./, "no PT guarda o comeco do que esta lendo"); assert.ok(mk[0].trecho.length <= 80);
+  const margem = await caixa(page, `.lrbloco[data-i="${t.i}"] .lrbm`);
+  assert.ok(margem.visivel && margem.left >= 0, "🔖 na margem: " + JSON.stringify(margem));
+  await page.click("#lrbmbtn");
+  assert.equal((await page.evaluate((h) => JSON.parse(localStorage.getItem("slos_marcadores"))[h], motor.en)).length, 1, "nao duplica");
+  await rola(page, 0); await espera(700);
+  await page.keyboard.press("Escape");
+  const head = await caixa(page, "#accMarcadoresHead"), marc = await caixa(page, "#accMarcasHead");
+  assert.ok(head.visivel && head.top < marc.top, "Marcadores antes de Marcacoes");
+  assert.match(await page.textContent("#accMarcadoresHead"), /Marcadores · 1/);
+  assert.equal(await page.$eval("#accMarcadoresBody", (e) => e.hidden), true, "fechada por padrao");
+  await page.$eval("#accMarcadoresHead", (e) => e.scrollIntoView());
+  await page.click("#accMarcadoresHead");
+  const meta = await page.textContent("#accMarcadores .mkmeta span");
+  assert.match(meta, new RegExp(new Date().toLocaleDateString("pt-BR").replace(/\//g, "\\/") + " · " + Math.round((t.i + 1) / N * 100) + "%"));
+  assert.match(await page.textContent("#accMarcadores .mptx"), /^TRADUCAO/);
+  await page.click("#accMarcadores .mptx");
+  await page.waitForFunction((i) => { const t = document.getElementById("lrscroll") && lrBlocoTopo(); return t && t.i === i && t.el.querySelector(".lrtxt"); }, t.i);
+  await page.click(`.lrbloco[data-i="${t.i}"] .lrbm`);
+  assert.equal(await page.$(`.lrbloco[data-i="${t.i}"] .lrbm`), null, "saiu da margem");
+  assert.equal(await page.evaluate((h) => h in JSON.parse(localStorage.getItem("slos_marcadores") || "{}"), motor.en), false);
+  await page.keyboard.press("Escape");
+  assert.match(await page.textContent("#accMarcadoresHead"), /Marcadores · 0/);
+});
+
+test("10. livro que ja e em portugues: some o seletor, uma coluna so", async () => {
   await page.evaluate(() => openBook(1));
   await page.click("#lrcta .lrabre");
-  await page.waitForFunction(() => /PDF escaneado/.test(document.getElementById("lrorig").textContent));
-  assert.ok((await caixa(page, "#lrorig .lrmsg")).dentroDaTela);
-  assert.equal(await page.textContent("#lrpag"), "");
-  assert.equal(await page.$eval("#lrcoltr", (e) => !!e.offsetParent), false, "sem coluna de traducao");
+  await page.waitForFunction(() => document.getElementById("lr").classList.contains("ptlivro"));
+  assert.equal(await visivel(page, "#lrlang"), false, "sem seletor");
+  const or = await caixa(page, '.lrbloco[data-i="0"] .lrcel.or');
+  assert.ok(or.visivel && or.w <= 720);
+  assert.equal(await visivel(page, '.lrbloco[data-i="0"] .lrcel.tr'), false);
+  assert.equal(pedidos("pagina", true).filter((i) => i < 0).length, 0, "nao pede traducao de livro em portugues");
   await page.keyboard.press("Escape");
-  assert.match(await page.textContent("#lrcta"), /Ler o livro/, "nao virou 'continuar'");
 });
 
-test("10. celular: uma coluna, abas Original | Traducao, sem A-/A+", async () => {
-  await page.setViewportSize({ width: 375, height: 760 });
-  await page.evaluate(() => openBook(0));
+test("11. livro sem trechos: mensagem do PDF escaneado, sem seletor nem barra", async () => {
+  await page.evaluate(() => openBook(2));
   await page.click("#lrcta .lrabre");
-  await page.waitForSelector("#lrtrad .lrtxt");
-  assert.equal(await page.$eval(".lrtop .lrb[aria-label='Letra maior']", (e) => !!e.offsetParent), false, "A+ escondido");
-  const abas = await caixa(page, ".lrabas"); assert.ok(abas.visivel && abas.dentroDaTela, "abas na tela");
-  assert.equal(await page.$eval("#lrcolor", (e) => !!e.offsetParent), false, "abre na aba Traducao");
-  const tr = await caixa(page, "#lrcoltr"); assert.ok(tr.visivel && tr.w > 360, "traducao ocupa a largura: " + JSON.stringify(tr));
-  await page.click(".lrabas button[data-a='orig']");
-  assert.equal(await page.$eval("#lrcoltr", (e) => !!e.offsetParent), false);
-  assert.ok((await caixa(page, "#lrcolor")).visivel);
-  for (const sel of ["#lrant", "#lrprox", "#lrtradbtn"]) { const c = await caixa(page, sel); assert.ok(c.visivel && c.dentroDaTela, sel + " na tela do celular: " + JSON.stringify(c)); }
-  const larg = await page.evaluate(() => document.getElementById("lr").scrollWidth);
-  assert.ok(larg <= 375, "nada vaza pro lado: " + larg);
+  await page.waitForFunction(() => /PDF escaneado/.test(document.getElementById("lrflow").textContent));
+  assert.equal(await visivel(page, "#lrlang"), false);
+  assert.equal(await visivel(page, "#lrbar"), false);
+  await page.keyboard.press("Escape");
+});
+
+test("12. celular: EN+PT empilha por bloco; sem A-/A+; seletor e 🔖 na tela", async () => {
+  await page.setViewportSize({ width: 375, height: 760 });
+  await page.evaluate(() => { localStorage.setItem("slos_lerlang", "enpt"); openBook(0); });
+  await page.click("#lrcta .lrabre");
+  await page.waitForSelector('.lrbloco .lrcel.tr .lrtxt[data-lado="trad"]');
+  assert.equal(await visivel(page, ".lrtop .lrb[aria-label='Letra maior']"), false);
+  for (const sel of ["#lrlang", "#lrbmbtn", "#lrbar"]) { const c = await caixa(page, sel); assert.ok(c.visivel && c.dentroDaTela, sel + " na tela: " + JSON.stringify(c)); }
+  const i = (await topo(page)).i;
+  const o = await caixa(page, `.lrbloco[data-i="${i}"] .lrcel.or`), tr = await caixa(page, `.lrbloco[data-i="${i}"] .lrcel.tr`);
+  assert.ok(tr.top >= o.bottom - 1 && Math.abs(tr.left - o.left) < 1, "traducao embaixo do original: " + JSON.stringify([o, tr]));
+  assert.ok((await page.evaluate(() => document.getElementById("lr").scrollWidth)) <= 375, "nada vaza pro lado");
   await page.keyboard.press("Escape");
   await page.setViewportSize({ width: 1280, height: 800 });
+  await page.evaluate(() => localStorage.setItem("slos_lerlang", "pt"));
 });
 
-test("11. leitura e marcas entram no backup; nenhum erro na pagina", async () => {
+test("12b. fechar e reabrir 3 vezes nao faz a posicao escorregar", async () => {
+  await page.evaluate(() => openBook(0));
+  await page.click("#lrcta .lrabre");
+  await page.waitForFunction(() => lrPronto);
+  await page.$eval("#lrscroll", (sc) => { sc.scrollTop += 900; });
+  await espera(700);
+  const salvo = await page.evaluate((h) => JSON.parse(localStorage.getItem("slos_leitura"))[h], motor.en);
+  for (let k = 0; k < 3; k++) {
+    await page.keyboard.press("Escape");
+    await page.click("#lrcta .lrabre");
+    await page.waitForFunction(() => lrPronto);
+    await espera(700);
+  }
+  await page.keyboard.press("Escape");
+  const depois = await page.evaluate((h) => JSON.parse(localStorage.getItem("slos_leitura"))[h], motor.en);
+  assert.equal(depois.i, salvo.i);
+  assert.ok(Math.abs(depois.f - salvo.f) < 0.01, "mesma fracao: " + JSON.stringify({ salvo, depois }));
+});
+
+test("13. marcadores e leitura entram no backup; nenhum erro na pagina", async () => {
   const keys = await page.evaluate(() => LS_KEYS);
-  assert.ok(keys.includes("slos_leitura") && keys.includes("slos_marcas"));
+  for (const k of ["slos_marcadores", "slos_marcas", "slos_leitura"]) assert.ok(keys.includes(k), k);
   assert.deepEqual(erros, []);
 });

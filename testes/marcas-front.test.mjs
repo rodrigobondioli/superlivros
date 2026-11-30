@@ -46,7 +46,7 @@ const seleciona = (page, sel, trecho) => page.evaluate(([sel, trecho]) => {
   throw new Error("trecho nao achado: " + trecho);
 }, [sel, trecho]);
 const esperaBotao = (page, id, on = true) => page.waitForFunction(([id, on]) => { const b = document.getElementById(id); return !!b && b.classList.contains("on") === on; }, [id, on], { timeout: 3000 });
-const pagAtual = (page) => page.$eval("#lrorig", (e) => (e.textContent.match(/^ORIGINAL (\d+)/) || [])[1]);
+const topo = (page) => page.evaluate(() => { const t = lrBlocoTopo(); return t ? t.i : null; });   // a linha de leitura do app
 
 let browser, page, erros = [];
 before(async () => {
@@ -57,21 +57,21 @@ before(async () => {
   page.on("pageerror", (e) => erros.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error" && !/ERR_FILE_NOT_FOUND|Failed to load resource/.test(m.text())) erros.push("console: " + m.text()); });
   await page.goto(PAGINA);
-  await page.evaluate(() => { ["slos_marcas", "slos_leitura", "slos_lertrad", "slos_lerfs"].forEach((k) => localStorage.removeItem(k)); });
+  await page.evaluate(() => { ["slos_marcas", "slos_leitura", "slos_lerfs", "slos_marcadores"].forEach((k) => localStorage.removeItem(k)); localStorage.setItem("slos_lerlang", "enpt"); });
   await page.reload();
   await page.waitForSelector(".bk");
   hashComTexto = await page.evaluate(() => BOOKS[0].hash);
   await instala(page);
   await page.evaluate(() => openBook(0));
   await page.click("#lrcta .lrabre");
-  await page.waitForSelector("#lrtrad .lrtxt");
+  await page.waitForSelector('.lrbloco[data-i="0"] .lrcel.tr .lrtxt[data-lado="trad"]');
 });
 after(async () => { if (browser) await browser.close(); });
 
 test("1. selecionar no original mostra '✎ marcar' em cima da selecao; clicar marca e limpa a selecao", async () => {
-  assert.equal(await page.$eval("#lrorig .lrtxt", (e) => e.dataset.lado), "orig");
-  assert.equal(await page.$eval("#lrtrad .lrtxt", (e) => e.dataset.lado), "trad");
-  const r = await seleciona(page, "#lrorig .lrtxt", "value of the work");
+  assert.equal(await page.$eval('.lrbloco[data-i="0"] .lrcel.or .lrtxt', (e) => e.dataset.lado), "orig");
+  assert.equal(await page.$eval('.lrbloco[data-i="0"] .lrcel.tr .lrtxt', (e) => e.dataset.lado), "trad");
+  const r = await seleciona(page, '.lrbloco[data-i="0"] .lrcel.or .lrtxt', "value of the work");
   await esperaBotao(page, "lrmkbtn");
   const b = await caixa(page, "#lrmkbtn");
   assert.ok(b.visivel && b.dentroDaTela, "botao na tela: " + JSON.stringify(b));
@@ -80,63 +80,65 @@ test("1. selecionar no original mostra '✎ marcar' em cima da selecao; clicar m
   assert.ok(await naFrente(page, "#lrmkbtn"));
   assert.equal(await page.$eval("#lrmkbtn", (e) => getComputedStyle(e).backgroundColor), "rgb(231, 249, 154)");
   await page.click("#lrmkbtn");
-  assert.equal(await page.$eval("#lrorig mark", (e) => e.textContent), "value of the work");
+  assert.equal(await page.$eval('.lrbloco[data-i="0"] .lrcel.or mark', (e) => e.textContent), "value of the work");
   assert.equal(await page.evaluate(() => getSelection().toString()), "", "selecao limpa");
   assert.equal(await visivel(page, "#lrmkbtn"), false, "botao some");
   const m = await marcas(page);
   assert.equal(m.length, 1);
   assert.deepEqual({ r: m[0].r, pg: m[0].pg, lado: m[0].lado, txt: m[0].txt }, { r: RS[0], pg: 0, lado: "orig", txt: "value of the work" });
   assert.ok(m[0].id && m[0].ts);
-  const bg = await page.$eval("#lrorig mark", (e) => getComputedStyle(e).backgroundColor);
+  const bg = await page.$eval('.lrbloco[data-i="0"] .lrcel.or mark', (e) => getComputedStyle(e).backgroundColor);
   assert.equal(bg, "rgba(231, 249, 154, 0.26)");
-  assert.equal(await page.$eval("#lrorig .lrtxt", (e) => e.innerHTML.includes("&amp; &lt;tags&gt;")), true, "o resto do texto continua escapado");
+  assert.equal(await page.$eval('.lrbloco[data-i="0"] .lrcel.or .lrtxt', (e) => e.innerHTML.includes("&amp; &lt;tags&gt;")), true, "o resto do texto continua escapado");
 });
 
 test("2. nao duplica a mesma marca; selecao curta ou entre as duas colunas nao mostra o botao", async () => {
-  await seleciona(page, "#lrorig .lrtxt", "is in what");   // no de texto depois do <mark> tambem vale
+  await seleciona(page, '.lrbloco[data-i="0"] .lrcel.or .lrtxt', "is in what");   // no de texto depois do <mark> tambem vale
   await esperaBotao(page, "lrmkbtn");
   await page.evaluate(() => getSelection().removeAllRanges());
   await esperaBotao(page, "lrmkbtn", false);
   // repete exatamente a mesma: seleciona o texto do <mark>
-  await seleciona(page, "#lrorig mark", "value of the work");
+  await seleciona(page, '.lrbloco[data-i="0"] .lrcel.or mark', "value of the work");
   await esperaBotao(page, "lrmkbtn");
   await page.click("#lrmkbtn");
   assert.equal((await marcas(page)).length, 1, "a mesma marca nao duplica");
-  await seleciona(page, "#lrorig .lrtxt", "is");
+  await seleciona(page, '.lrbloco[data-i="0"] .lrcel.or .lrtxt', "is");
   await new Promise((r) => setTimeout(r, 150));
   assert.equal(await visivel(page, "#lrmkbtn"), false, "2 caracteres nao vale");
-  await page.evaluate(() => { const a = document.querySelector("#lrorig .lrtxt").lastChild, b = document.querySelector("#lrtrad .lrtxt").firstChild; const rg = document.createRange(); rg.setStart(a, 2); rg.setEnd(b, 5); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); });
+  await page.evaluate(() => { const a = document.querySelector('.lrbloco[data-i="0"] .lrcel.or .lrtxt').lastChild, b = document.querySelector('.lrbloco[data-i="0"] .lrcel.tr .lrtxt').firstChild; const rg = document.createRange(); rg.setStart(a, 2); rg.setEnd(b, 5); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); });
   await new Promise((r) => setTimeout(r, 150));
   assert.equal(await visivel(page, "#lrmkbtn"), false, "pegando as duas colunas nao vale");
   await page.evaluate(() => getSelection().removeAllRanges());
 });
 
-test("3. marca na traducao; virar a pagina e voltar mantem as marcas", async () => {
-  await seleciona(page, "#lrtrad .lrtxt", "valor do trabalho");
+test("3. marca na traducao; rolar pro fim e reabrir mantem as marcas", async () => {
+  await seleciona(page, '.lrbloco[data-i="0"] .lrcel.tr .lrtxt', "valor do trabalho");
   await esperaBotao(page, "lrmkbtn");
   await page.click("#lrmkbtn");
-  assert.equal(await page.$eval("#lrtrad mark", (e) => e.textContent), "valor do trabalho");
+  assert.equal(await page.$eval('.lrbloco[data-i="0"] .lrcel.tr mark', (e) => e.textContent), "valor do trabalho");
   assert.equal((await marcas(page)).filter((m) => m.lado === "trad").length, 1);
-  await page.keyboard.press("ArrowRight");
-  await page.waitForFunction(() => /^ORIGINAL 2/.test(document.getElementById("lrorig").textContent));
-  assert.equal(await page.$$eval("#lr mark", (e) => e.length), 0, "pagina 2 sem marcas");
-  await page.keyboard.press("ArrowLeft");
-  await page.waitForFunction(() => /^ORIGINAL 1/.test(document.getElementById("lrorig").textContent));
-  await page.waitForSelector("#lrtrad mark");
+  await page.$eval("#lrscroll", (sc) => { sc.scrollTop = sc.scrollHeight; });   // rola pro fim
+  await page.waitForFunction(() => document.querySelector('.lrbloco[data-i="9"] .lrtxt'));
+  assert.equal(await page.$$eval('.lrbloco[data-i="9"] mark', (e) => e.length), 0, "no fim do livro, sem marcas");
+  await page.keyboard.press("Escape");                     // fecha e reabre: o fluxo e montado de novo
+  await page.click("#lrcta .lrabre");
+  await page.waitForSelector('.lrbloco[data-i="0"] .lrcel.tr mark');
+  await page.$eval("#lrscroll", (sc) => { sc.scrollTop = 0; });
+  await page.waitForSelector(".lrparou", { state: "detached", timeout: 5000 });
   assert.deepEqual(await page.$$eval("#lr mark", (e) => e.map((x) => x.textContent)), ["value of the work", "valor do trabalho"]);
 });
 
 test("4. clicar numa marca mostra 'desmarcar' em cima dela; Esc fecha o botao e nao o leitor; clicar fora fecha", async () => {
-  await page.click("#lrorig mark");
+  await page.click('.lrbloco[data-i="0"] .lrcel.or mark');
   await esperaBotao(page, "lrdesbtn");
-  const d = await caixa(page, "#lrdesbtn"), mk = await caixa(page, "#lrorig mark");
+  const d = await caixa(page, "#lrdesbtn"), mk = await caixa(page, '.lrbloco[data-i="0"] .lrcel.or mark');
   assert.ok(d.visivel && d.dentroDaTela && d.bottom <= mk.top + 1 && Math.abs(d.cx - mk.cx) < 2, "em cima da marca: " + JSON.stringify([d, mk]));
   assert.ok(await naFrente(page, "#lrdesbtn"));
   assert.equal(await visivel(page, "#lrmkbtn"), false);
   await page.keyboard.press("Escape");
   assert.equal(await visivel(page, "#lrdesbtn"), false, "Esc fechou o botao");
   assert.equal(await page.$eval("#lr", (e) => e.classList.contains("on")), true, "o leitor continua aberto");
-  await page.click("#lrorig mark");
+  await page.click('.lrbloco[data-i="0"] .lrcel.or mark');
   await esperaBotao(page, "lrdesbtn");
   await page.mouse.click(640, 700);   // clique fora, no corpo do leitor
   assert.equal(await visivel(page, "#lrdesbtn"), false, "clicar fora fecha");
@@ -155,34 +157,36 @@ test("5. fechar o leitor re-renderiza a gaveta: secao 'Marcacoes · 2' fechada, 
   await page.click("#accMarcasHead");
   assert.equal(await page.$eval("#accMarcasBody", (e) => e.hidden), false);
   const itens = await page.$$eval("#accMarcas .mkitem", (els) => els.map((e) => ({ tx: e.querySelector(".mktx").textContent, meta: e.querySelector(".mkmeta span").textContent })));
-  assert.deepEqual(itens, [{ tx: "value of the work", meta: "pág. 1" }, { tx: "valor do trabalho", meta: "pág. 1 · tradução" }]);
+  assert.deepEqual(itens, [{ tx: "value of the work", meta: "10%" }, { tx: "valor do trabalho", meta: "10% · tradução" }]);
   const st = await page.$eval("#accMarcas .mktx", (e) => { const c = getComputedStyle(e); return { fam: c.fontFamily, borda: c.borderLeftColor, w: c.borderLeftWidth }; });
   assert.match(st.fam, /Georgia/); assert.equal(st.borda, "rgb(231, 249, 154)"); assert.equal(st.w, "3px");
   const titulo = await page.evaluate(() => BOOKS[0].titulo + ", " + BOOKS[0].autor);
   await page.click("#accMarcas .mkitem:nth-child(1) .mkmeta a:has-text('copiar')");
-  assert.equal(await page.evaluate(() => window.__copiado), `“value of the work” — ${titulo} (pág. 1)`);
+  assert.equal(await page.evaluate(() => window.__copiado), `“value of the work” — ${titulo} (10% do livro)`);
   const todas = await caixa(page, "#accMarcas .mkall a"); assert.ok(todas.visivel);
   await page.click("#accMarcas .mkall a");
-  assert.equal(await page.evaluate(() => window.__copiado), `“value of the work” — ${titulo} (pág. 1)\n\n“valor do trabalho” — ${titulo} (pág. 1)`);
+  assert.equal(await page.evaluate(() => window.__copiado), `“value of the work” — ${titulo} (10% do livro)\n\n“valor do trabalho” — ${titulo} (10% do livro)`);
 });
 
-test("6. 'abrir no livro' abre o leitor na pagina da marca, mesmo tendo parado em outra", async () => {
+test("6. abrir no livro abre rolado ate o bloco da marca, com a marca em destaque por 2 s", async () => {
   await page.evaluate((h) => { const a = JSON.parse(localStorage.getItem("slos_leitura") || "{}"); a[h] = { i: 6, n: 10, ts: 1 }; localStorage.setItem("slos_leitura", JSON.stringify(a)); }, hashComTexto);
   const a = await caixa(page, "#accMarcas .mkitem:nth-child(1) .mkmeta a:has-text('abrir no livro')");
   assert.ok(a.visivel);
   await page.click("#accMarcas .mkitem:nth-child(1) .mkmeta a:has-text('abrir no livro')");
-  await page.waitForFunction(() => document.getElementById("lr").classList.contains("on") && /^ORIGINAL/.test(document.getElementById("lrorig").textContent));
-  assert.equal(await pagAtual(page), "1");
-  assert.equal(await page.textContent("#lrpag"), "pág. 1 de 10 · 10%");
+  await page.waitForFunction(() => document.getElementById("lr").classList.contains("on") && document.querySelector('.lrbloco[data-i="0"] mark.lrflash'));
+  assert.equal(await topo(page), 0, "abriu rolado ate o bloco da marca");
+  assert.equal(await page.textContent("#lrpct"), "10%");
+  assert.equal(await page.$eval('.lrbloco[data-i="0"] mark.lrflash', (e) => e.textContent), "value of the work", "a marca em destaque");
+  await page.waitForFunction(() => !document.querySelector("mark.lrflash"), null, { timeout: 4000 });
 });
 
 test("7. desmarcar remove do leitor e a gaveta conta 1 ao fechar; apagar na gaveta zera e mostra o vazio", async () => {
-  await page.waitForSelector("#lrtrad mark");
-  await page.click("#lrtrad mark");
+  await page.waitForSelector('.lrbloco[data-i="0"] .lrcel.tr mark');
+  await page.click('.lrbloco[data-i="0"] .lrcel.tr mark');
   await esperaBotao(page, "lrdesbtn");
   await page.click("#lrdesbtn");
-  assert.equal(await page.$$eval("#lrtrad mark", (e) => e.length), 0, "sumiu da traducao");
-  assert.equal(await page.$$eval("#lrorig mark", (e) => e.length), 1, "a do original fica");
+  assert.equal(await page.$$eval('.lrbloco[data-i="0"] .lrcel.tr mark', (e) => e.length), 0, "sumiu da traducao");
+  assert.equal(await page.$$eval('.lrbloco[data-i="0"] .lrcel.or mark', (e) => e.length), 1, "a do original fica");
   assert.equal(await visivel(page, "#lrdesbtn"), false);
   assert.equal((await marcas(page)).length, 1);
   await page.keyboard.press("Escape");
@@ -198,9 +202,20 @@ test("7. desmarcar remove do leitor e a gaveta conta 1 ao fechar; apagar na gave
 test("8. marca com espacos diferentes do texto (quebra de paragrafo) ainda acha, pela regex", async () => {
   await page.evaluate((h) => localStorage.setItem("slos_marcas", JSON.stringify({ [h]: [{ id: "mx1", r: 700, pg: 0, lado: "orig", txt: "with it. Second paragraph", ts: 1 }] })), hashComTexto);
   await page.click("#lrcta .lrabre");
-  await page.waitForSelector("#lrorig mark");
-  assert.equal(await page.$eval("#lrorig mark", (e) => e.textContent), "with it.\n\nSecond paragraph");
-  assert.equal(await page.$eval("#lrorig mark", (e) => e.dataset.mk), "mx1");
+  await page.waitForSelector('.lrbloco[data-i="0"] .lrcel.or mark');
+  assert.equal(await page.$eval('.lrbloco[data-i="0"] .lrcel.or mark', (e) => e.textContent), "with it.\n\nSecond paragraph");
+  assert.equal(await page.$eval('.lrbloco[data-i="0"] .lrcel.or mark', (e) => e.dataset.mk), "mx1");
+  await page.keyboard.press("Escape");
+});
+
+test("8b. marca de um lado que nao aparece no idioma atual: 'abrir no livro' troca pra EN+PT", async () => {
+  await page.evaluate((h) => { localStorage.setItem("slos_lerlang", "pt"); localStorage.setItem("slos_marcas", JSON.stringify({ [h]: [{ id: "mo1", r: 700, pg: 0, n: 10, lado: "orig", txt: "value of the work", ts: 1 }] })); }, hashComTexto);
+  await page.evaluate(() => { marcasOpen = true; gavetaAtualiza(); });
+  await page.click("#accMarcas .mkmeta a:has-text('abrir no livro')");
+  await page.waitForSelector('.lrbloco[data-i="0"] .lrcel.or mark');
+  assert.equal(await page.evaluate(() => localStorage.getItem("slos_lerlang")), "enpt");
+  assert.equal(await page.$eval("#lrlang button.on", (e) => e.dataset.l), "enpt");
+  assert.ok((await caixa(page, '.lrbloco[data-i="0"] .lrcel.or mark')).visivel, "a marca do original aparece");
   await page.keyboard.press("Escape");
 });
 

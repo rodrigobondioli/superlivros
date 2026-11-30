@@ -1116,6 +1116,14 @@ function tiraSobreposicao(ant, txt) {
   for (let k = Math.min(700, ant.length, txt.length); k >= 25; k--) if (ant.endsWith(txt.slice(0, k))) return txt.slice(k);
   return txt;
 }
+/* primeiro bloco do livro (sem anterior): se comeca no meio de uma frase, pula ate o inicio da primeira frase
+   (depois de ". ", "? " ou "! " seguido de maiuscula, nos primeiros 300 caracteres). Se ja comeca numa frase, fica. */
+function cortaComeco(txt) {
+  const t = String(txt || "");
+  if (/^\s*[\p{Lu}\d"“'‘(\[]/u.test(t)) return t;
+  const m = /[.?!]["”’)]?\s+(?=["“]?\p{Lu})/u.exec(t.slice(0, 300));
+  return m ? t.slice(m.index + m[0].length) : t;
+}
 const PALAVRAS_EN = { the: 1, and: 1, of: 1, to: 1, is: 1, that: 1, it: 1, you: 1, for: 1, with: 1, are: 1, this: 1, was: 1, be: 1, not: 1, they: 1, have: 1, what: 1, which: 1, from: 1, will: 1, can: 1 };
 const PALAVRAS_PT = { que: 1, "não": 1, uma: 1, um: 1, para: 1, com: 1, os: 1, dos: 1, das: 1, da: 1, em: 1, por: 1, mais: 1, como: 1, mas: 1, "é": 1, ao: 1, pela: 1, pelo: 1, isso: 1, ser: 1, "são": 1, "também": 1, "você": 1 };
 function emIngles(t) {
@@ -1141,7 +1149,7 @@ async function lerPagina(req, env, cors, ip, ctx) {
   const q = await st.bind.apply(st, ids).all();
   const porId = {}; (((q && q.results) || [])).forEach(function (x) { porId[x.r] = String(x.txt || ""); });
   if (porId[r] == null) return json({ error: "trecho_desconhecido" }, 404, cors);
-  const txt = tiraSobreposicao(porId[ant] || "", porId[r]);
+  const txt = ant > 0 ? tiraSobreposicao(porId[ant] || "", porId[r]) : cortaComeco(porId[r]);
   const ingles = emIngles(txt);
   const out = { txt: txt, ingles: ingles, trad: "" };
   if (!(b.traduzir && ingles && txt.trim())) return json(out, 200, cors);

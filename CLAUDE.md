@@ -175,20 +175,31 @@ Todo dia às 6h de São Paulo (`crons = ["0 9 * * *"]`) o `scheduled` sorteia **
 - No front, texto do modelo entra só por `textContent` (ao contrário do conselho). Copiar manda `gancho + insight + "— livro, autor"`. Descartada some da lista mas fica no banco.
 - **Ler o log do cron** (terminal interativo): `... FROM log WHERE rota='cron:pautas'`.
 
-## Leitor (livro inteiro, original | tradução)
+## Leitor (livro inteiro, scroll contínuo, EN · PT · EN+PT)
 
-Botão lima "📖 Ler o livro" na gaveta (`lrCtaHTML`, logo abaixo do `bkhero`) abre `#lr` em tela cheia. Cada trecho do índice é uma página (~1.800 caracteres).
+Botão lima "📖 Ler o livro" na gaveta (`lrCtaHTML`, logo abaixo do `bkhero`; vira "Continuar lendo · X%") abre `#lr` em tela cheia. Cada trecho do índice (~1.800 caracteres) é um **bloco**; o livro é um fluxo único de blocos dentro de `#lrscroll`.
+
+**Motor**
 - `POST /ler/indice {livro}` → `{rs}`: rowids na ordem do livro (`rowidsDoLivro`, a mesma consulta do `trechosPautas`). Sem `TRECHOS` ou livro escaneado → `rs: []` e a tela diz "PDF escaneado".
-- `POST /ler/pagina {r, ant, traduzir}` → `{txt, ingles, trad, trad_erro?}`. Tira do começo de `r` a sobreposição com o fim de `ant` (`tiraSobreposicao`; nos dados reais acha 100% dos pares). Inglês por contagem de palavras comuns.
-- Só portão de origem, fora da `CUSTA`: ler é de graça. A tradução nova chama o Flash, grava na tabela `traducao` do banco `TRECHOS` (cache eterno por rowid), tem limite de 400/hora por IP (`rl`, chave `ler:<ip>`) e vai pro `log` como `/ler/traduz`. Cache não conta no limite nem no log.
-- Front: original na hora, depois a tradução, e já pré-carrega a próxima com tradução. Posição em `slos_leitura` `{hash:{i,n,ts}}` (no backup), letra em `slos_lerfs` (14–28), tradução ligada em `slos_lertrad`. O `lrRender` só reescreve a coluna que mudou (`lrPoe`), pra não apagar a seleção quando a tradução chega.
-- **Marca-texto:** com o leitor aberto (e só aí) escuta `selectionchange`. Seleção de 3+ caracteres dentro de **uma** `.lrtxt` (cada coluna tem `data-lado="orig"|"trad"`) mostra o botão flutuante "✎ marcar" (`#lrmkbtn`, `mousedown` com `preventDefault` pra não perder a seleção). Grava em `slos_marcas` `{hash:[{id, r, pg, lado, txt, ts}]}` (no backup), sem duplicar `r`+`lado`+`txt`. `mkPinta` pinta as marcas da página como `<mark data-mk>`: acha o `txt` exato, senão regex com `\s+` entre as palavras; todo o resto passa por `esc`. Clicar numa marca → "desmarcar" (`#lrdesbtn`); Esc fecha o botão antes de fechar o leitor.
-- **Gaveta:** acordeão "Marcações · N" (`mkSecaoHTML`) depois do "Melhor conselho": abrir no livro (`abrirLeitor(idx, rowid)`), copiar (`“texto” — título, autor (pág. X)`), apagar, copiar todas. Fechar o leitor e apagar chamam `gavetaAtualiza()`, que re-renderiza a gaveta guardando a rolagem e o que estava digitado.
-- Testes: `testes/leitor-motor.test.mjs`, `testes/leitor-front.test.mjs` e `testes/marcas-front.test.mjs`.
+- `POST /ler/pagina {r, ant, traduzir}` → `{txt, ingles, trad, trad_erro?}`. Com `ant`, tira do começo a sobreposição com o anterior (`tiraSobreposicao`; nos dados reais acha 100% dos pares). Sem `ant` (primeiro bloco do livro), `cortaComeco` pula até a primeira frase inteira se o bloco começa no meio de uma (minúscula); se já começa numa frase, fica.
+- Só portão de origem, fora da `CUSTA`: ler é de graça. Tradução nova chama o Flash, grava na tabela `traducao` do banco `TRECHOS` (cache eterno por rowid), tem limite de 400/hora por IP (`rl`, chave `ler:<ip>`) e vai pro `log` como `/ler/traduz`.
+- Rota desconhecida dá 404. Antes ela caía no sync de estado e **gravava o corpo em `state`** (linha `default`).
+
+**Front**
+- Abre no bloco salvo + 3. Um `IntersectionObserver` em cada sentinela (`#lrsentTop`, `#lrsentBot`, margem de 900px) carrega mais 3; em cima, segurando a posição. Bloco carregado nunca é rebuscado (`lrPag` por rowid + `lrVoando`).
+- **Não quebre a âncora:** toda mudança de DOM passa por `lrSegura(fn)`, que mantém o ponto lido (fração `f` do bloco na linha de leitura) no mesmo lugar, mesmo se o próprio bloco mudar de altura (tradução chegou) ou se entrar bloco em cima. `#lrsentBot` tem `min-height:100vh` enquanto o livro continua: sem essa folga o navegador não consegue rolar até o ponto salvo nem compensar o que entra em cima (bug que já aconteceu).
+- Linha de leitura = `LR_OFF` (72px) abaixo do topo. É por ela que se salva (`slos_leitura {hash:{i,n,f,ts}}`, debounce de 500ms), se volta, se marca e se mede a %. Mesma régua pra salvar e pra voltar, senão a posição escorrega a cada reabertura.
+- Reabrir rola até o ponto e mostra por 3 s a linha lima "você parou aqui" (`top` em % do bloco).
+- Idioma em `slos_lerlang`: `en` (só original), `pt` (só tradução, padrão) ou `enpt` (cada bloco é uma linha de grid, original | tradução; no celular empilha). Tradução só de bloco que está na tela: observer próprio + `lrNaTela` na hora de pedir, porque o observer pode estar um passo atrás. Enquanto não chega, PT mostra o original esmaecido com "traduzindo…". Livro em português (todos os blocos iniciais `ingles:false`) → classe `ptlivro`, sem seletor.
+- Rodapé: barra fina + "X%". Clicar pula (`lrIrPara`: rola se o bloco já está carregado, senão remonta o fluxo lá). Esc fecha. Setas, espaço e PageUp/Down rolam, mesmo com o foco num botão do topo.
+- **Marcadores 🔖:** o botão do topo salva o bloco da linha de leitura em `slos_marcadores {hash:[{id,r,pg,n,ts,trecho}]}` (no backup). Aparece um 🔖 na margem do bloco, e clicar nele remove. Na gaveta, acordeão "Marcadores · N" (`mpSecaoHTML`) antes de "Marcações".
+- **Marca-texto:** com o leitor aberto (e só aí) escuta `selectionchange`. Seleção de 3+ caracteres dentro de **uma** `.lrtxt` (cada coluna tem `data-lado="orig"|"trad"`) mostra "✎ marcar" (`#lrmkbtn`, `mousedown` com `preventDefault`). Grava em `slos_marcas {hash:[{id, r, pg, n, lado, txt, ts}]}` sem duplicar. `mkPinta` pinta como `<mark data-mk>`: `txt` exato, senão regex com `\s+`; o resto passa por `esc`. Clicar numa marca → "desmarcar"; Esc fecha o botão antes do leitor. "abrir no livro" rola até o bloco com a marca piscando 2 s (`.lrflash`), e troca pra EN+PT se o lado da marca não aparece no idioma atual.
+- Na gaveta, marcas e marcadores mostram a posição em % (não há mais página). Copiar: `“texto” — título, autor (X% do livro)`. Fechar o leitor e apagar chamam `gavetaAtualiza()`, que re-renderiza a gaveta guardando a rolagem e o que estava digitado.
+- Testes: `testes/leitor-motor.test.mjs`, `testes/leitor-front.test.mjs`, `testes/marcas-front.test.mjs`.
 
 ## Estado do usuário
 
-Tudo em `localStorage`, 11 chaves no backup (`LS_KEYS`) com prefixo `slos_`. Sem conta, sem servidor. Gravação passa por `lsSet()`, que avisa na tela se a cota estourar. Tem backup/restaurar em JSON na lateral.
+Tudo em `localStorage`, 12 chaves no backup (`LS_KEYS`) com prefixo `slos_`. Sem conta, sem servidor. Gravação passa por `lsSet()`, que avisa na tela se a cota estourar. Tem backup/restaurar em JSON na lateral.
 
 **Não existe sync no `index.html`** — o `classic.html` tem o padrão pronto (raiz do Worker, `SYNC_KEY`, debounce 800ms, merge ao carregar). Portar é fácil; o difícil é decidir a semântica de merge de projetos e conversas.
 
