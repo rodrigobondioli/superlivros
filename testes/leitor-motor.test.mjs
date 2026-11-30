@@ -181,8 +181,8 @@ test("10. primeiro bloco (sem anterior) que comeca no meio da frase pula ate a p
   const ins2 = dbT.prepare("INSERT INTO trechos (id, livro, txt) VALUES (?,?,?)");
   const r1 = Number(ins2.run("cortado4-0", "cortado4", "of the chapter that came before. The real start of the book is here, and the work goes on with the and of.").lastInsertRowid);
   const r2 = Number(ins2.run("inteiro5-0", "inteiro5", "Chapter One. The book starts clean with the and of it.").lastInsertRowid);
-  const r3 = Number(ins2.run("semponto6-0", "semponto6", "and nothing here has a full stop in the first part " + "x ".repeat(200) + ". The end.").lastInsertRowid);
+  const r3 = Number(ins2.run("semponto6-0", "semponto6", "and nothing here has a full stop in the first part " + "x ".repeat(350) + ". The end.").lastInsertRowid);
   assert.equal((await chama("/ler/pagina", { r: r1 })).j.txt, "The real start of the book is here, and the work goes on with the and of.");
   assert.equal((await chama("/ler/pagina", { r: r2 })).j.txt, "Chapter One. The book starts clean with the and of it.", "ja comeca numa frase: fica");
-  assert.match((await chama("/ler/pagina", { r: r3 })).j.txt, /^and nothing/, "sem frase nos 300 primeiros: fica como esta");
+  assert.match((await chama("/ler/pagina", { r: r3 })).j.txt, /^and nothing/, "sem frase nos 600 primeiros: fica como esta");
 });

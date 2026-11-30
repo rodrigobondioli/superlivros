@@ -181,7 +181,7 @@ Botão lima "📖 Ler o livro" na gaveta (`lrCtaHTML`, logo abaixo do `bkhero`; 
 
 **Motor**
 - `POST /ler/indice {livro}` → `{rs}`: rowids na ordem do livro (`rowidsDoLivro`, a mesma consulta do `trechosPautas`). Sem `TRECHOS` ou livro escaneado → `rs: []` e a tela diz "PDF escaneado".
-- `POST /ler/pagina {r, ant, traduzir}` → `{txt, ingles, trad, trad_erro?}`. Com `ant`, tira do começo a sobreposição com o anterior (`tiraSobreposicao`; nos dados reais acha 100% dos pares). Sem `ant` (primeiro bloco do livro), `cortaComeco` pula até a primeira frase inteira se o bloco começa no meio de uma (minúscula); se já começa numa frase, fica.
+- `POST /ler/pagina {r, ant, traduzir}` → `{txt, ingles, trad, trad_erro?}`. Com `ant`, tira do começo a sobreposição com o anterior (`tiraSobreposicao`; nos dados reais acha 100% dos pares). Sem `ant` (primeiro bloco do livro), `cortaComeco` pula até a primeira frase inteira (nos primeiros 600 caracteres) se o bloco começa no meio de uma (minúscula; é o caso de 300 dos 329 livros); se já começa numa frase, fica.
 - Só portão de origem, fora da `CUSTA`: ler é de graça. Tradução nova chama o Flash, grava na tabela `traducao` do banco `TRECHOS` (cache eterno por rowid), tem limite de 400/hora por IP (`rl`, chave `ler:<ip>`) e vai pro `log` como `/ler/traduz`.
 - Rota desconhecida dá 404. Antes ela caía no sync de estado e **gravava o corpo em `state`** (linha `default`).
 

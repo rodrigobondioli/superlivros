@@ -1117,11 +1117,11 @@ function tiraSobreposicao(ant, txt) {
   return txt;
 }
 /* primeiro bloco do livro (sem anterior): se comeca no meio de uma frase, pula ate o inicio da primeira frase
-   (depois de ". ", "? " ou "! " seguido de maiuscula, nos primeiros 300 caracteres). Se ja comeca numa frase, fica. */
+   (depois de ". ", "? " ou "! " seguido de maiuscula, nos primeiros 600 caracteres: com 300, 9 livros ficavam cortados). Se ja comeca numa frase, fica. */
 function cortaComeco(txt) {
   const t = String(txt || "");
   if (/^\s*[\p{Lu}\d"“'‘(\[]/u.test(t)) return t;
-  const m = /[.?!]["”’)]?\s+(?=["“]?\p{Lu})/u.exec(t.slice(0, 300));
+  const m = /[.?!]["”’)]?\s+(?=["“]?\p{Lu})/u.exec(t.slice(0, 600));
   return m ? t.slice(m.index + m[0].length) : t;
 }
 const PALAVRAS_EN = { the: 1, and: 1, of: 1, to: 1, is: 1, that: 1, it: 1, you: 1, for: 1, with: 1, are: 1, this: 1, was: 1, be: 1, not: 1, they: 1, have: 1, what: 1, which: 1, from: 1, will: 1, can: 1 };
