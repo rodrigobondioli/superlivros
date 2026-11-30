@@ -283,6 +283,26 @@ test("12b. fechar e reabrir 3 vezes nao faz a posicao escorregar", async () => {
   assert.ok(Math.abs(depois.f - salvo.f) < 0.01, "mesma fracao: " + JSON.stringify({ salvo, depois }));
 });
 
+test("12c. abrir num bloco do meio poe o comeco dele na linha de leitura (computador e celular), e a posicao nao nasce torta", async () => {
+  // antes: o bloco aberto era o primeiro do fluxo e ficava 37px acima da linha (o scrollTop nao fica negativo); o lrSegura preservava a fracao errada e a posicao salva herdava
+  for (const [w, h] of [[1280, 800], [375, 760]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.evaluate((hh) => { const a = JSON.parse(localStorage.getItem("slos_leitura") || "{}"); a[hh] = { i: 20, n: 40, f: 0, ts: Date.now() }; localStorage.setItem("slos_leitura", JSON.stringify(a)); localStorage.setItem("slos_lerlang", "pt"); openBook(0); }, motor.en);
+    await page.click("#lrcta .lrabre");
+    await page.waitForFunction(() => lrPronto && document.querySelector('.lrbloco[data-i="20"] .lrcel.tr .lrtxt[data-lado="trad"]') && document.querySelector('.lrbloco[data-i="17"] .lrtxt'));
+    await espera(400);
+    const d = await page.evaluate(() => { const sc = lrScroll().getBoundingClientRect(), b = lrBlocoEl(20).getBoundingClientRect(); return Math.round(b.top - (sc.top + 72)); });
+    assert.ok(Math.abs(d) <= 2, w + "px: comeco do bloco na linha de leitura, nao " + d + "px fora");
+    const t = await topo(page);
+    assert.ok(t.i === 20 && t.px <= 2, w + "px: " + JSON.stringify(t));
+    await page.keyboard.press("Escape");
+    const p = await page.evaluate((hh) => JSON.parse(localStorage.getItem("slos_leitura"))[hh], motor.en);
+    assert.ok(p.i === 20 && p.f < 0.02, w + "px: posicao salva sem escorregar: " + JSON.stringify(p));
+    await page.evaluate(() => closeSheet());
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
+});
+
 test("13. marcadores e leitura entram no backup; nenhum erro na pagina", async () => {
   const keys = await page.evaluate(() => LS_KEYS);
   for (const k of ["slos_marcadores", "slos_marcas", "slos_leitura"]) assert.ok(keys.includes(k), k);
