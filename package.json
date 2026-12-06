@@ -1,0 +1,13 @@
+{
+  "name": "superlivros",
+  "private": true,
+  "description": "Site estático do Superlivros servido por um Node sem dependências (Hostinger).",
+  "main": "server.js",
+  "scripts": {
+    "build": "node -e \"console.log('Site estático: nada para compilar.')\"",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
