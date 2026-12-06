@@ -83,7 +83,7 @@ io.open('/tmp/chk.js','w',encoding='utf-8').write(re.findall(r'<script>(.*?)</sc
 
 ## Publicar — quem publica é o Rodrigo
 
-**Site** (Vercel publica sozinho a cada push em `main`):
+**Site** (a Hostinger publica sozinha a cada push em `main`, desde 06/12/2026; a Vercel não é mais usada):
 ```
 cd ~/Developer/superlivros && git add -A && git commit -m "mensagem" && git push
 ```
