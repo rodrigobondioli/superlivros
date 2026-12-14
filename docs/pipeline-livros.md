@@ -43,6 +43,18 @@ Também dá para disparar isso de dentro de uma conversa: o card "Livros que for
 
 7. **Catálogo das pautas** — ao adicionar (ou tirar) livro, rode `python3 scripts/catalogo-pautas.py`. Ele regrava `data/catalogo-pautas.json` (hash, título, autor, categoria — é daí que o motor sorteia o livro do dia) e `data/catalogo-pautas-texto.ndjson` (o `txt`/ganchos/muda, usado só quando o livro não tem trechos no índice). Os dois arquivos vão no mesmo commit do `index.html`; o motor guarda o catálogo em cache por 6 horas, então um livro novo pode levar até isso pra entrar no sorteio.
 
+**Ferramentas no Mac:** o `ingest.py` e o `trechos.py` precisam do poppler (`brew install poppler`: `pdftotext`, `pdfinfo`, `pdftoppm`) e o `ingest.py` do Pillow. Instalado em 14/12/2026; o Pillow roda num venv à parte (`python3 -m venv … && pip install pillow`).
+
+**Antes de ingerir, cheque duplicata pelo arquivo também, não só pelo autor.** Compare tamanho e número de páginas com o PDF que já está na pasta da categoria: em 14/12/2026 o *Setting the Table* chegou de novo na `_Entrada`, idêntico (mesmos bytes) ao que já estava na estante, e foi só pro `_processados`.
+
+**PDF que perde as ligaduras (fi, fl, ff).** Confira um trecho do `pdftotext`: se aparecer "nd" no lugar de "find" e "rst" no lugar de "first", o PDF codifica as ligaduras como letras do IPA e o poppler as descarta. O PyMuPDF lê essas letras, e aí basta trocar: ɹ→fi, ʃ→ff, ɽ→ffi, ɻ→fl, ʀ→ffl. Foi o caso do *Ogilvy on Advertising* completo: extraído com PyMuPDF + essa troca, aplicando os mesmos algoritmos do `ingest.py` (trecho) e do `trechos.py` (`limpa` + `corta`).
+
+**Trocar um livro por uma versão melhor do PDF** (ex.: o *Ogilvy on Advertising*, 14/12/2026: a versão antiga era de um site de resumos, 240 páginas e 96 trechos; a nova tem 484 páginas e 242 trechos). Mantenha o mesmo `hash` (mesma categoria e mesmo nome de arquivo), pra posição de leitura, marcas e gosto da mesa continuarem ligados. Mova o PDF antigo pra `_to_delete/` e ponha o novo no lugar com o mesmo nome. No `index.html`, troque por substituição exata só o `txt` do BOOK e o `md` da MENTE (e os ganchos, se quiser), e sobrescreva `capas/<hash>.jpg`. No índice de busca, **apague os trechos antigos antes de mandar os novos**, senão os dois conjuntos se misturam na ordem do livro (mesmos ids `<hash>-<n>`). A tabela `busca` é FTS5 de conteúdo externo, então o apagamento passa por ela:
+```
+npx wrangler d1 execute superlivros-trechos --remote --command "CREATE TABLE IF NOT EXISTS traducao (r INTEGER PRIMARY KEY, txt TEXT, ts INTEGER); DELETE FROM traducao WHERE r IN (SELECT rowid FROM trechos WHERE livro='<hash>'); INSERT INTO busca(busca, rowid, livro, txt) SELECT 'delete', rowid, livro, txt FROM trechos WHERE livro='<hash>'; DELETE FROM trechos WHERE livro='<hash>';"
+```
+Depois, os trechos novos entram no fim do `.indice/trechos.ndjson` (nunca apague linhas dele: o `enviados.txt` é uma contagem de linhas) e o `node docs/scripts/indexar.mjs` manda só eles.
+
 **Antes de ingerir, cheque duplicata por autor.** "O Mito do Empreendedor" foi recusado porque é a tradução de "The E-Myth Revisited", que já estava lá — e como a mesa deduplica por autor, a segunda entrada nunca seria convocada.
 
 ## Esquema do hash — inconsistência histórica
