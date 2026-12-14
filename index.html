@@ -540,6 +540,18 @@
   .backupbar{margin-top:auto;display:flex;gap:6px;padding:10px 8px;border-top:1px solid var(--line)}
   .backupbar button,.backupbar label{flex:1;border:1px solid var(--line2);background:transparent;color:var(--mut);font-size:11px;font-family:inherit;padding:6px 4px;border-radius:8px;cursor:pointer;text-align:center;margin:0}
   .backupbar button:hover,.backupbar label:hover{border-color:var(--lime);color:var(--lime)}
+  .backupbar .syncbtn.on{border-color:#3d4a1c;color:var(--lime)}
+  .syncov{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+  .syncpn{width:440px;max-width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .syncpn h3{margin:0 0 6px;font-size:17px;text-wrap:balance}.syncpn p{margin:0 0 14px;color:var(--mut);font-size:13.5px;line-height:1.55;text-wrap:pretty}
+  .syncpn .cod{font-family:ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:.04em;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;word-break:break-all;margin:0 0 12px;color:var(--txt);user-select:all;-webkit-user-select:all}
+  .syncpn input{width:100%;box-sizing:border-box;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;color:var(--txt);font:14px ui-monospace,Menlo,monospace;padding:11px 12px;margin:0 0 10px}
+  .syncpn .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .syncpn .acoes button{flex:1 1 auto;min-height:40px;border:1px solid var(--line2);background:transparent;color:var(--txt);border-radius:10px;font-size:13px;padding:8px 12px}
+  .syncpn .acoes button.prim{background:var(--lime);color:#0f0f10;border-color:transparent;font-weight:700}
+  .syncpn .acoes button.peri{color:#e08a8d}
+  .syncpn .st{font-size:12px;color:var(--faint);margin:12px 0 0}.syncpn .st.erro{color:#e08a8d}
+  .syncpn hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   .conselho{font-size:14px;line-height:1.68;color:#e6e6ea}
   .conselho b:first-child{display:block;color:var(--lime);font-size:16px;line-height:1.4;margin-bottom:12px}
   .conswait{font-size:12.5px;color:var(--faint);font-style:italic}
@@ -581,6 +593,7 @@
     </div>
     <div class="backupbar">
       <button onclick="exportState()" title="Baixa um arquivo com seus projetos, conversas, favoritos, anotacoes e livros adicionados">⬇ backup</button>
+      <button class="syncbtn" id="syncbtn" onclick="syncPainel()" title="Onde parou, marcações e marcadores iguais no desktop e no iPad">⇅ sincronizar</button>
       <label title="Restaura de um arquivo de backup">⬆ restaurar<input type="file" id="impfile" accept=".json,application/json" style="display:none"></label>
     </div>
   </aside>
@@ -729,7 +742,7 @@ let favs={}, favOnly=false, wishOnly=false, query='', sel={type:'all'}, expanded
 const LS_KEYS=['slos_projects','slos_active','slos_favs','slos_wishlist','slos_userlib','slos_bookchat','slos_booknotes','slos_conselho','slos_view','slos_marcas','slos_leitura','slos_marcadores','slos_lendo_off'];
 let lsAvisou=false;
 function lsSet(k,v){
-  try{localStorage.setItem(k,v);return true;}
+  try{localStorage.setItem(k,v);if(SYNC_KEYS&&SYNC_KEYS[k]&&!syncGravando)syncAgenda();return true;}
   catch(e){
     if(!lsAvisou){lsAvisou=true;toast('\u26a0 Nao consegui salvar \u2014 o armazenamento do navegador encheu. Faz um backup (\u2b07 na lateral) e apaga conversas antigas.');}
     return false;
@@ -1011,11 +1024,12 @@ function lendoLargura(){
   const st=g.querySelector('.lendostrip'),c=g.querySelector('.grid > .bkwrap');if(!st)return;
   const w=c?c.getBoundingClientRect().width:0;st.style.gridAutoColumns=w>0?w+'px':'';
 }
-function lendoGravaOff(h,v){const o=lendoOff();if(v==null)delete o[h];else o[h]=v;lsSet('slos_lendo_off',JSON.stringify(o));lendoAtualiza();gavetaAtualiza(h);}
+function lendoGravaOff(h,v){const o=lendoOff();if(v==null)o[h]=-Date.now();else o[h]=v;  // desfazer grava -ts: no sync vence a acao mais nova (tirar ou desfazer)
+lsSet('slos_lendo_off',JSON.stringify(o));lendoAtualiza();gavetaAtualiza(h);}
 function lendoTira(h,ev){
   if(ev){ev.stopPropagation();ev.preventDefault();}
   const ant=lendoOff()[h];lendoGravaOff(h,Date.now());
-  toastDesfaz('Tirei de Lendo agora',()=>lendoGravaOff(h,ant==null?null:ant));
+  toastDesfaz('Tirei de Lendo agora',()=>lendoGravaOff(h,null));
 }
 function toastDesfaz(msg,fn){
   toast(msg);const t=document.getElementById('slostoast');if(!t)return;
@@ -1242,6 +1256,7 @@ async function abrirLeitor(idx,alvo){
   }
   lrRs=lrIdx[b.hash];
   if(!lrRs.length){document.getElementById('lr').classList.add('vazio');lrFlow().innerHTML='<div class="lrmsg">Este livro está sem texto inteiro no índice (PDF escaneado). Dá pra conversar com ele e ler o resumo na gaveta, mas não dá pra ler aqui.</div>';return;}
+  if(!alvo){await syncAntesDeAbrir();if(seq!==lrSeq)return;}   // continuou no outro aparelho? abre la
   const p=lrLeitura()[b.hash];let i=0,f=0,parou=false;
   if(alvo&&alvo.r!=null){i=lrRs.indexOf(alvo.r);if(i<0)i=alvo.pg|0;f=Math.max(0,Math.min(1,+alvo.f||0));}
   else if(p){i=Math.max(0,Math.min(p.i|0,lrRs.length-1));f=Math.max(0,Math.min(1,+p.f||0));parou=true;}
@@ -1281,7 +1296,7 @@ function lrTrocaLang(l){
 }
 /* ---- marcadores manuais ---- */
 function lrMarcadores(h){try{const o=JSON.parse(localStorage.getItem('slos_marcadores')||'{}');return Array.isArray(o&&o[h])?o[h].filter(x=>x&&x.r!=null):[];}catch(e){return [];}}
-function lrSalvaMarcadores(h,arr){let o={};try{o=JSON.parse(localStorage.getItem('slos_marcadores')||'{}')||{};}catch(e){}if(typeof o!=='object')o={};if(arr.length)o[h]=arr;else delete o[h];lsSet('slos_marcadores',JSON.stringify(o));}
+function lrSalvaMarcadores(h,arr){syncApagou(lrMarcadores(h),arr);let o={};try{o=JSON.parse(localStorage.getItem('slos_marcadores')||'{}')||{};}catch(e){}if(typeof o!=='object')o={};if(arr.length)o[h]=arr;else delete o[h];lsSet('slos_marcadores',JSON.stringify(o));}
 function lrMarcaPonto(){
   if(!lrB||!lrPronto)return;const t=lrBlocoTopo();if(!t)return;
   const r=lrRs[t.i],c=lrPag[r],arr=lrMarcadores(lrB.hash);
@@ -1319,7 +1334,7 @@ function lrBmVai(id){
 document.addEventListener('pointerdown',e=>{const m=document.getElementById('lrbmmenu');if(m&&m.classList.contains('on')&&!e.target.closest('#lrbmmenu,#lrbmir'))lrBmFecha();},true);  // pointerdown: no iPad tocar no texto nao dispara mousedown
 /* iPad: o Safari congela ou mata a aba sem aviso. Salva o ponto ao sair do app, trocar de aba ou travar a tela */
 function lrSalvaJa(){if(lrB&&lrPronto){clearTimeout(lrTimerPos);lrSalvaPos();}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')lrSalvaJa();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){lrSalvaJa();syncAgora({saindo:true});}else syncAgora();});
 addEventListener('pagehide',lrSalvaJa);
 /* temas de leitura: slos_lertema = escuro | sepia | claro */
 const LR_TEMAS=['escuro','sepia','claro'],LR_TEMA_NOME={escuro:'escuro',sepia:'sépia',claro:'claro'};
@@ -1358,7 +1373,7 @@ function gavetaAtualiza(hash){
 /* ===== MARCA-TEXTO: slos_marcas = {hash:[{id, r, pg, n, lado:'orig'|'trad', txt, ts}]} — por bloco (r) e lado ===== */
 function mkTodas(){try{const o=JSON.parse(localStorage.getItem('slos_marcas')||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
 function mkDoLivro(h){const a=mkTodas()[h];return Array.isArray(a)?a.filter(m=>m&&m.txt):[];}
-function mkSalva(h,arr){const t=mkTodas();if(arr.length)t[h]=arr;else delete t[h];lsSet('slos_marcas',JSON.stringify(t));}
+function mkSalva(h,arr){syncApagou(mkDoLivro(h),arr);const t=mkTodas();if(arr.length)t[h]=arr;else delete t[h];lsSet('slos_marcas',JSON.stringify(t));}
 function mkNorm(t){return String(t||'').replace(/\s+/g,' ').trim();}
 function mkId(m){return String((m&&m.id)||'').replace(/[^a-z0-9]/gi,'');}
 function lrPoe(el,h){if(el&&el._h!==h){el._h=h;el.innerHTML=h;}}
@@ -2108,7 +2123,91 @@ document.getElementById('impfile').addEventListener('change',e=>{importState(e.t
 (function(){const bd=document.getElementById('bdrop');['dragover','dragenter'].forEach(ev=>bd.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();bd.classList.add('hot');}));['dragleave','dragend'].forEach(ev=>bd.addEventListener(ev,e=>{e.preventDefault();bd.classList.remove('hot');}));bd.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();bd.classList.remove('hot');if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length)setBookFile(e.dataTransfer.files[0]);});})();
 loadUserLib();
 (function(){const mc=document.getElementById('menteCount');if(mc)mc.textContent=MENTES.length;})();
+/* ===== SINCRONIZAR O LEITOR ENTRE APARELHOS (desktop e iPad) =====
+   Vai pro motor (POST /leitura/sync): onde parou, marcas, marcadores, "Lendo agora" e os apagados
+   (slos_apagados {id: ts}, pra marca tirada num aparelho nao voltar pelo outro). O motor junta e devolve.
+   Sem conta: o codigo slos_synccod e a chave. Liga num aparelho, abre o link no outro (…/#sync=<codigo>). */
+var SYNC_KEYS={slos_leitura:'leitura',slos_marcas:'marcas',slos_marcadores:'marcadores',slos_lendo_off:'lendo_off',slos_apagados:'apagados'};
+var syncGravando=false,syncTimer=0,syncVoando=false,syncDeNovo=false,syncErro='';
+const SYNC_URL=LER_URL.replace(/\/ler$/,'')+'/leitura/sync';
+function syncCod(){const c=localStorage.getItem('slos_synccod')||'';return /^[a-z0-9]{16,64}$/.test(c)?c:'';}
+function syncJson(k){try{const o=JSON.parse(localStorage.getItem(k)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{};}catch(e){return {};}}
+function syncApagou(antes,depois){
+  const fica=new Set((depois||[]).map(mkId)),o=syncJson('slos_apagados');let n=0;
+  (antes||[]).forEach(x=>{const id=mkId(x);if(id&&!fica.has(id)){o[id]=Date.now();n++;}});
+  if(n)lsSet('slos_apagados',JSON.stringify(o));
+}
+function syncAgenda(ms){if(!syncCod())return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncAgora(),ms==null?2500:ms);}
+async function syncAgora(op){
+  op=op||{};const cod=syncCod();if(!cod)return false;
+  if(syncVoando&&!op.saindo){syncDeNovo=true;return false;}
+  clearTimeout(syncTimer);
+  const enviado={},dados={};
+  for(const k in SYNC_KEYS){enviado[k]=localStorage.getItem(k);dados[SYNC_KEYS[k]]=syncJson(k);}
+  const corpo=JSON.stringify({cod,dados});
+  if(op.saindo){try{fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:corpo,keepalive:corpo.length<60000});}catch(e){}return true;}
+  syncVoando=true;
+  try{
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),op.prazo||15000);
+    let r;try{r=await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:corpo,signal:ctl.signal});}finally{clearTimeout(tm);}
+    if(!r.ok)throw new Error(r.status===429?'muitas sincronizações nesta hora':'o motor respondeu '+r.status);
+    const j=await r.json();if(!j||!j.dados)throw new Error('resposta estranha do motor');
+    let mudou=false;syncGravando=true;
+    try{
+      for(const k in SYNC_KEYS){
+        if(localStorage.getItem(k)!==enviado[k]){syncDeNovo=true;continue;}   // mudou enquanto ia e voltava: manda de novo, nao pisa
+        const v=JSON.stringify(j.dados[SYNC_KEYS[k]]||{});
+        if(v!==(enviado[k]||'{}')){lsSet(k,v);mudou=true;}
+      }
+    }finally{syncGravando=false;}
+    localStorage.setItem('slos_syncts',String(Date.now()));syncErro='';
+    if(mudou)syncAtualizaTela();
+    return true;
+  }catch(e){syncErro=e&&e.name==='AbortError'?'o motor demorou demais':String((e&&e.message)||e);return false;}
+  finally{syncVoando=false;syncPainelAtualiza();if(syncDeNovo){syncDeNovo=false;syncAgenda(800);}}
+}
+/* ao abrir um livro: se faz tempo que nao sincroniza, espera no maximo 2,5 s pra abrir onde o outro aparelho parou */
+async function syncAntesDeAbrir(){
+  if(!syncCod())return;const ult=+localStorage.getItem('slos_syncts')||0;if(Date.now()-ult<20000)return;
+  await Promise.race([syncAgora({prazo:2500}),new Promise(r=>setTimeout(r,2600))]);
+}
+function syncAtualizaTela(){
+  try{lendoAtualiza();}catch(e){}
+  const b=BOOKS[curBookIdx];if(b&&document.getElementById('ov').classList.contains('on'))try{gavetaAtualiza(b.hash);}catch(e){}
+  if(lrB&&lrPronto){try{lrBmAtualiza();lrSegura(()=>{for(let i=lrIni;i<lrFim;i++)lrPinta(i);});}catch(e){}}
+}
+function syncNovoCod(){const a=new Uint8Array(24);crypto.getRandomValues(a);return Array.from(a,x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('');}   // 24 de 32 simbolos = 120 bits
+function syncLink(){return location.origin+location.pathname+'#sync='+syncCod();}
+function syncLiga(cod){
+  cod=String(cod||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(!/^[a-z0-9]{16,64}$/.test(cod)){toast('Esse código não parece certo: confere se colou inteiro.');return false;}
+  lsSet('slos_synccod',cod);syncPainelAtualiza();syncAgora().then(ok=>{if(ok)toast('Sincronização ligada neste aparelho.');});
+  return true;
+}
+function syncDesliga(){if(!confirm('Desligar a sincronização neste aparelho?\n\nO que já está aqui continua aqui. Só para de trocar com os outros aparelhos.'))return;localStorage.removeItem('slos_synccod');localStorage.removeItem('slos_syncts');syncPainelAtualiza();syncPainelFecha();}
+function syncPainelFecha(){const o=document.getElementById('syncov');if(o)o.remove();}
+function syncPainel(){syncPainelFecha();const o=document.createElement('div');o.className='syncov';o.id='syncov';o.onclick=e=>{if(e.target===o)syncPainelFecha();};document.body.appendChild(o);syncPainelAtualiza();}
+function syncPainelAtualiza(e){
+  const btn=document.getElementById('syncbtn');if(btn){btn.classList.toggle('on',!!syncCod());btn.textContent=syncCod()?'⇅ sincronizado':'⇅ sincronizar';}
+  const o=document.getElementById('syncov');if(!o)return;
+  const cod=syncCod(),ult=+localStorage.getItem('slos_syncts')||0;
+  const st=syncErro?`<div class="st erro">Não sincronizou agora (${esc(syncErro)}). Tenta de novo daqui a pouco: nada se perde, fica guardado aqui até dar certo.</div>`
+    :(ult?`<div class="st">Última sincronização: ${new Date(ult).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>`:'');
+  o.innerHTML=`<div class="syncpn" role="dialog" aria-modal="true" aria-label="Sincronizar aparelhos">`+(cod
+    ?`<h3>Sincronização ligada</h3><p>Onde você parou, as marcações e os marcadores seguem iguais em todo aparelho com este código. Pra ligar em outro, abra este link nele (manda pra você mesmo por AirDrop ou mensagem):</p>
+      <div class="cod">${esc(syncLink())}</div>
+      <div class="acoes"><button class="prim" onclick="copiarTexto(syncLink(),this,'copiar link')">copiar link</button><button onclick="syncAgora()">sincronizar agora</button></div>${st}
+      <hr><div class="acoes"><button class="peri" onclick="syncDesliga()">desligar neste aparelho</button><button onclick="syncPainelFecha()">fechar</button></div>`
+    :`<h3>Ler no desktop e no iPad</h3><p>Liga aqui e abre o link que aparecer no outro aparelho. Daí em diante, onde você parou, as marcações e os marcadores ficam iguais nos dois. Não precisa de conta: o código do link é a chave, então não compartilha com ninguém.</p>
+      <div class="acoes"><button class="prim" onclick="syncLiga(syncNovoCod())">ligar neste aparelho</button></div>
+      <hr><p style="margin-bottom:8px">Já ligou em outro aparelho? Cola aqui o link ou o código:</p>
+      <input id="synccodin" placeholder="…#sync=abcde… ou só o código" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="acoes"><button onclick="const v=document.getElementById('synccodin').value;syncLiga(v.includes('#sync=')?v.split('#sync=')[1]:v)">usar este código</button><button onclick="syncPainelFecha()">fechar</button></div>${st}`)+`</div>`;
+}
+/* link …/#sync=<codigo>: liga neste aparelho e limpa o endereco */
+(function(){const m=location.hash.match(/^#sync=([a-z0-9]{16,64})$/i);if(!m)return;history.replaceState(null,'',location.pathname+location.search);if(m[1].toLowerCase()!==syncCod())syncLiga(m[1]);})();
 loadFavs();loadWishlist();renderCats();renderGrid();loadP();renderProjects();
+syncPainelAtualiza();syncAgora();
 try{const v=localStorage.getItem('slos_view');if(v==='conselheiros'||v==='pautas')showView(v);}catch(e){}
 </script>
 </body>

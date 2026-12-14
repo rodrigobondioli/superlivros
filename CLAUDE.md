@@ -204,7 +204,7 @@ Botão lima "📖 Ler o livro" na gaveta (`lrCtaHTML`, logo abaixo do `bkhero`; 
 
 Tudo em `localStorage`, 13 chaves no backup (`LS_KEYS`) com prefixo `slos_`. Sem conta, sem servidor. Gravação passa por `lsSet()`, que avisa na tela se a cota estourar. Tem backup/restaurar em JSON na lateral.
 
-**Não existe sync no `index.html`** — o `classic.html` tem o padrão pronto (raiz do Worker, `SYNC_KEY`, debounce 800ms, merge ao carregar). Portar é fácil; o difícil é decidir a semântica de merge de projetos e conversas.
+**Sync do leitor entre aparelhos (14/12/2026)** — só o leitor sincroniza: `slos_leitura`, `slos_marcas`, `slos_marcadores`, `slos_lendo_off` e `slos_apagados` (`SYNC_KEYS`). Projetos, conversas e o resto continuam só no navegador. `POST /leitura/sync {cod, dados}` no motor junta e devolve (`juntaLeitor`): posição com `ts` mais novo; marcas e marcadores por união de `id`, tirando os `apagados` (marca ou marcador tirado grava `{id: ts}` em `slos_apagados` via `syncApagou`, senão o outro aparelho devolve); `lendo_off` pela ação mais nova em módulo (desfazer grava `-ts`). Sem conta: o código `slos_synccod` (24 letras/números) é a chave da linha em `leitura_sync` no D1. Liga em "⇅ sincronizar" na lateral e abre o link `…/#sync=<código>` no outro aparelho. Quando sincroniza: `lsSet` numa dessas chaves agenda (2,5 s), ao voltar ao app, ao sair (`keepalive`) e ao abrir um livro (`syncAntesDeAbrir` espera até 2,5 s se faz mais de 20 s, pra abrir onde o outro aparelho parou). Chave que mudou enquanto a resposta voltava não é sobrescrita: manda de novo. Limite de 600 por IP por hora. Testes: `testes/leitura-sync.test.mjs`. O `classic.html` segue com o sync antigo dele na raiz.
 
 ## Como uma conversa funciona
 

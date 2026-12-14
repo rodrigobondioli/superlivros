@@ -1187,6 +1187,84 @@ Responda APENAS com JSON: {"t": "..."}`;
   return json(out, 200, cors);
 }
 
+/* ===== SINCRONIZAR O LEITOR ENTRE APARELHOS (desktop e iPad) =====
+   POST /leitura/sync {cod, dados:{leitura, marcas, marcadores, lendo_off, apagados}} -> {dados} juntados.
+   Sem conta: o codigo (gerado no primeiro aparelho, 16 a 64 letras/numeros) e a chave da linha na tabela leitura_sync.
+   Regras da juncao (as mesmas pros dois lados, entao a ordem dos aparelhos nao importa):
+   - leitura {hash:{i,n,f,ts}}: fica a posicao com ts mais novo.
+   - lendo_off {hash: ts | -ts}: fica a acao mais nova pelo modulo (positivo = tirou de Lendo agora, negativo = desfez).
+   - apagados {id: ts}: uniao. Marca ou marcador com id apagado nao volta de nenhum aparelho.
+   - marcas e marcadores {hash:[{id,...}]}: uniao por id, sem os apagados. */
+const SYNC_MAX = 1024 * 1024;
+const SYNC_RL = 600;                 // chamadas por IP por hora (salvar posicao, voltar ao app, marcar...)
+function syncObj(o) { return o && typeof o === "object" && !Array.isArray(o) ? o : {}; }
+function syncId(x) { return String((x && x.id) || "").replace(/[^a-z0-9]/gi, ""); }
+function juntaLeitura(a, b) {
+  const o = {}; const aa = syncObj(a), bb = syncObj(b);
+  for (const fonte of [aa, bb]) for (const h in fonte) {
+    const x = fonte[h]; if (!x || typeof x !== "object") continue;
+    if (!o[h] || (+x.ts || 0) > (+o[h].ts || 0)) o[h] = x;
+  }
+  return o;
+}
+function juntaLendoOff(a, b) {
+  const o = {}; const aa = syncObj(a), bb = syncObj(b);
+  for (const fonte of [aa, bb]) for (const h in fonte) {
+    const v = +fonte[h]; if (!isFinite(v) || !v) continue;
+    if (!(h in o) || Math.abs(v) > Math.abs(o[h])) o[h] = v;
+  }
+  return o;
+}
+function juntaApagados(a, b) {
+  const o = {}; const aa = syncObj(a), bb = syncObj(b);
+  for (const fonte of [aa, bb]) for (const k in fonte) { const id = k.replace(/[^a-z0-9]/gi, ""); const v = +fonte[k] || 1; if (id && (!o[id] || v > o[id])) o[id] = v; }
+  return o;
+}
+function juntaListas(a, b, apagados) {
+  const o = {}; const aa = syncObj(a), bb = syncObj(b);
+  new Set(Object.keys(aa).concat(Object.keys(bb))).forEach(function (h) {
+    const m = new Map();
+    [].concat(Array.isArray(aa[h]) ? aa[h] : [], Array.isArray(bb[h]) ? bb[h] : []).forEach(function (x) {
+      if (!x || typeof x !== "object") return;
+      const id = syncId(x) || ((x.r != null ? x.r : "") + "|" + (x.ts || 0) + "|" + String(x.txt || x.trecho || "").slice(0, 40));
+      if (apagados[id]) return;
+      const ant = m.get(id); if (!ant || (+x.ts || 0) > (+ant.ts || 0)) m.set(id, x);
+    });
+    if (m.size) o[h] = Array.from(m.values());
+  });
+  return o;
+}
+function juntaLeitor(a, b) {
+  const aa = syncObj(a), bb = syncObj(b);
+  const apagados = juntaApagados(aa.apagados, bb.apagados);
+  return {
+    leitura: juntaLeitura(aa.leitura, bb.leitura),
+    lendo_off: juntaLendoOff(aa.lendo_off, bb.lendo_off),
+    apagados: apagados,
+    marcas: juntaListas(aa.marcas, bb.marcas, apagados),
+    marcadores: juntaListas(aa.marcadores, bb.marcadores, apagados)
+  };
+}
+async function leituraSync(req, env, cors, ip) {
+  if (!env.DB) return json({ error: "sem_banco" }, 503, cors);
+  if ((parseInt(req.headers.get("Content-Length") || "0", 10) || 0) > SYNC_MAX) return json({ error: "corpo_grande_demais" }, 413, cors);
+  let b; try { b = await req.json(); } catch (e) { return json({ error: "json" }, 400, cors); }
+  const cod = String((b && b.cod) || "");
+  if (!/^[a-z0-9]{16,64}$/.test(cod)) return json({ error: "codigo" }, 400, cors);
+  await ensureSchema(env);
+  const lim = await limite(env, "sync:" + ip, SYNC_RL, 3600);
+  if (!lim.ok) return json({ error: "limite" }, 429, cors);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS leitura_sync (id TEXT PRIMARY KEY, data TEXT, ts INTEGER)").run();
+  const row = await env.DB.prepare("SELECT data FROM leitura_sync WHERE id=?").bind(cod).first();
+  let antes = {}; try { antes = row && row.data ? JSON.parse(row.data) : {}; } catch (e) { antes = {}; }
+  const dados = juntaLeitor(antes, b.dados);
+  const txt = JSON.stringify(dados);
+  if (txt.length > SYNC_MAX) return json({ error: "grande_demais" }, 413, cors);
+  if (!row || row.data !== txt)
+    await env.DB.prepare("INSERT INTO leitura_sync (id,data,ts) VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data, ts=excluded.ts").bind(cod, txt, Date.now()).run();
+  return json({ dados: dados }, 200, cors);
+}
+
 function json(obj, status, cors) {
   return new Response(JSON.stringify(obj), { status: status || 200, headers: Object.assign({ "Content-Type": "application/json" }, cors) });
 }
@@ -1222,6 +1300,11 @@ export default {
       const dD = { rota: "/trechos", ip: ip, entrada: entradaD, ms: Date.now() - t0D, status: resD.status, modelo: resD.headers.get("X-Modelo") || "" };
       if (ctx && ctx.waitUntil) ctx.waitUntil(registra(env, dD)); else await registra(env, dD);
       return resD;
+    }
+    // sincronizar o leitor entre aparelhos: portao de origem, limite proprio por IP, nunca chama IA
+    if (rota === "/leitura/sync" && req.method === "POST") {
+      if (!origemOk(req)) return json({ error: "origem_nao_autorizada" }, 403, cors);
+      try { return await leituraSync(req, env, cors, ip); } catch (e) { return json({ error: String(e) }, 500, cors); }
     }
     // leitor: so o portao de origem. Ler e de graca; a traducao nova tem limite proprio por IP e vai pro log.
     if (rota.indexOf("/ler/") === 0 && req.method === "POST") {
