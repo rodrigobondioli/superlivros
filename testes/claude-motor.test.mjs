@@ -8,7 +8,7 @@ import worker from "../worker/worker.js";
 
 const ORIGEM = "https://superlivros.rodrigobondioli.com";
 const SITE = "https://site.teste";
-const SONNET = "claude-sonnet-5-5", OPUS = "claude-opus-5-5";
+const SONNET = "claude-sonnet-5-5", OPUS = "claude-opus-5-6";
 const FLASH = "gemini-3.8-flash", PRO = "gemini-3.1-pro-preview";
 
 function d1(db) {

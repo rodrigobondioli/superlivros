@@ -5,7 +5,7 @@ const ALIAS_SEGURO = "gemini-flash-latest";   // so se o nome fixo sumir (404)
 const COUNCIL_MODEL = FLASH;
 /* Claude (docs/claude-no-motor-prompt.md): so nas rotas em que o texto e o produto. IDs conferidos em platform.claude.com em 11/10/2026. */
 const SONNET = "claude-sonnet-5-5";
-const OPUS = "claude-opus-5-5";
+const OPUS = "claude-opus-5-6";
 
 /* ===== PORTAO: origem, limite de uso e log (D1) ===== */
 const ORIGENS_OK = [
