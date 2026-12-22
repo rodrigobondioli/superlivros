@@ -118,15 +118,15 @@ São dois comandos separados: mexeu em `index.html` → `git push`. Mexeu em `wo
 
 ## O motor
 
-`broad-heart-33a0.rodrigobondioli.workers.dev` · Gemini (`gemini-3.8-flash`, `gemini-3.1-pro-preview`) + Codex (`Codex-sonnet-5-5`, `Codex-opus-5-5`) · D1 `superlivros-db` no binding `DB` · `GEMINI_API_KEY` e `ANTHROPIC_API_KEY` como Secrets (não vão no `wrangler.toml`, sobrevivem a deploy).
+`broad-heart-33a0.rodrigobondioli.workers.dev` · Gemini (`gemini-3.8-flash`, `gemini-3.1-pro-preview`) + Codex (`Codex-sonnet-5-5`, `Codex-opus-5-6`) · D1 `superlivros-db` no binding `DB` · `GEMINI_API_KEY` e `ANTHROPIC_API_KEY` como Secrets (não vão no `wrangler.toml`, sobrevivem a deploy).
 
 **Quem responde cada rota** (`docs/Codex-no-motor-prompt.md`): o Codex entra só onde o texto é o produto.
 
 | rota | Codex (padrão) | Gemini equivalente |
 |---|---|---|
 | `/council` | Sonnet 5.5, esforço `medium`, espera 80 s | Flash |
-| `/council` com ⚡ (`pro: true`) | Opus 5.5, esforço `high`, espera 140 s | Pro (→ Flash) |
-| `/verdict` | Opus 5.5, esforço `medium`, espera 90 s | Pro (→ Flash) |
+| `/council` com ⚡ (`pro: true`) | Opus 5.6, esforço `high`, espera 140 s | Pro (→ Flash) |
+| `/verdict` | Opus 5.6, esforço `medium`, espera 90 s | Pro (→ Flash) |
 | pautas (candidatas e crítico) | Sonnet 5.5, esforço `medium`, espera 70 s | Flash |
 | todo o resto, inclusive `termosDeBusca` | — | Gemini, como antes |
 
@@ -155,7 +155,7 @@ npx wrangler d1 execute superlivros-db --remote --command "SELECT modelo, COUNT(
 ```
 Conta, com os preços conferidos em platform.claude.com/docs/en/about-claude/pricing em **11/10/2026** (US$ por milhão de tokens):
 - `Codex-sonnet-5-5`: entrada 2, saída 10 → **US$ = (tin × 2 + tout × 10) / 1.000.000**
-- `Codex-opus-5-5`: entrada 4, saída 20 → **US$ = (tin × 4 + tout × 20) / 1.000.000**
+- `Codex-opus-5-6` (e `Codex-opus-5-5`, usado até 21/12/2026, mesmo preço): entrada 4, saída 20 → **US$ = (tin × 4 + tout × 20) / 1.000.000**
 - `tout` já inclui o pensamento (é cobrado como saída). Cache não está ligado (ver Pendências), então `tin` é tudo preço cheio.
 
 ## Pautas (aba + cron)
@@ -204,6 +204,6 @@ Dois caminhos, propósitos diferentes — ver `docs/pipeline-livros.md`.
 1. `/ask` não aceita `images[]` — o front já manda, o Worker precisa do patch.
 2. **Retrieval** — no plano gratuito, com busca por texto no D1 (FTS5), não Vectorize. Código pronto e testado, trechos extraídos; falta o Rodrigo ligar (`docs/plano-retrieval.md`, bloco "Estado"). **O Rodrigo não vai assinar Workers Paid** — não proponha nada que dependa dele.
 3. Saída do modelo entra no DOM sem sanitização (é proposital para permitir `<b>`, mas é HTML livre).
-4. Custo por turno cresce sem controle: `/council` remonta dossiês + histórico inteiros a cada turno, sem cache. **Cache de prompt do Codex não foi ligado** (out/2026): dá pra separar o prompt em blocos sem mudar o texto, mas a parte que se repete entre turnos é pequena, porque os trechos do retrieval (que mudam a cada pergunta) estão grudados em cada dossiê e o `@` (DIRECIONADO) entra antes do contexto. Pra valer a pena: no `councilPrompt`, mover os trechos e a linha DIRECIONADO pra depois dos dossiês (instruções + contexto + dossiês viram o bloco com `cache_control`; trechos + conversa vão no bloco seguinte). Isso muda a ordem do prompt, então passa pelo banco de teste antes. Leitura de cache no Sonnet/Opus 5.5 custa 5% da entrada.
+4. Custo por turno cresce sem controle: `/council` remonta dossiês + histórico inteiros a cada turno, sem cache. **Cache de prompt do Codex não foi ligado** (out/2026): dá pra separar o prompt em blocos sem mudar o texto, mas a parte que se repete entre turnos é pequena, porque os trechos do retrieval (que mudam a cada pergunta) estão grudados em cada dossiê e o `@` (DIRECIONADO) entra antes do contexto. Pra valer a pena: no `councilPrompt`, mover os trechos e a linha DIRECIONADO pra depois dos dossiês (instruções + contexto + dossiês viram o bloco com `cache_control`; trechos + conversa vão no bloco seguinte). Isso muda a ordem do prompt, então passa pelo banco de teste antes. Leitura de cache no Sonnet 5.5/Opus 5.6 custa 5% da entrada.
 5. ~~Não existe avaliação~~ → `docs/evals/` (ver "Banco de teste"). O baseline precisa ser rodado no Mac antes de ligar o retrieval.
 6. `classic.html` (9,5 MB) — decidir se fica.
